@@ -1,3 +1,5 @@
+import { PAGE_CLASSES_CSS, classForPage } from "./classes.mjs";
+
 // Builds a real HTML/CSS page bundle from the active design page. Every top
 // level frame becomes an interactive page, its elements become absolute HTML
 // elements, and per element CSS (metadata.css) is applied as written.
@@ -83,8 +85,9 @@ function elementHtml(node, origin, cssOut) {
   const p = node.properties.resolved;
   const meta = p.metadata && typeof p.metadata === "object" ? p.metadata : undefined;
   if (meta && typeof meta.css === "string" && meta.css.trim()) cssOut.push(meta.css);
+  const picked = meta ? classForPage(meta.class) : "";
   const attrs = [
-    `class="oc-el"`,
+    `class="oc-el${picked ? ` ${picked}` : ``}"`,
     `data-id="${escapeHtml(node.id)}"`,
     `data-type="${escapeHtml(node.type)}"`,
   ];
@@ -170,7 +173,8 @@ html,body{margin:0;height:100%;background:#111;overflow:hidden}
 .oc-el{position:absolute;box-sizing:border-box}
 .oc-nav{position:fixed;top:10px;right:10px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;z-index:10;max-width:70vw}
 .oc-nav button{font:12px system-ui,sans-serif;padding:4px 10px;border-radius:999px;border:1px solid #3a3a3a;background:#1c1c1c;color:#ddd;cursor:pointer}
-.oc-nav button.oc-current{background:#fff;color:#000}`;
+.oc-nav button.oc-current{background:#fff;color:#000}
+${PAGE_CLASSES_CSS}`;
   const script = `
 (function(){
   var pages = Array.prototype.slice.call(document.querySelectorAll(".oc-page"));

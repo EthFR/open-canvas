@@ -2,7 +2,12 @@ import {
   AlignmentButton,
   BH,
   Button,
+  ChevronsUpDownIcon,
   DialogDescriptionSlot,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
   FormattedMessage,
   J,
   LH,
@@ -27,6 +32,7 @@ import {
   wL,
 } from "../runtime.js";
 import { buildPagesHtml } from "../../../engine/own/page.mjs";
+import { PAGE_CLASSES } from "../../../engine/own/classes.mjs";
 
 var metadataSectionLogger = new Logger(`editor:MetadataSection`);
 var pPn = new Set([`type`, `sourceUrl`, `tag`, `htmlId`, `href`]);
@@ -332,11 +338,35 @@ function CssSection() {
   React.useEffect(() => {
     setText(typeof meta.css === "string" ? meta.css : "");
   }, [meta.css]);
-  let commit = (next) => {
+  let remap = (patch) => {
     let base = meta && typeof meta === "object" ? { ...meta } : {};
-    next.trim() ? (base.css = next) : delete base.css;
-    value2(Object.keys(base).length ? base : void 0);
+    text.trim() ? (base.css = text) : delete base.css;
+    for (let [key, next] of Object.entries(patch)) {
+      next == null || next === `` ? delete base[key] : (base[key] = next);
+    }
+    return Object.keys(base).length ? base : void 0;
   };
+  let commit = () => {
+    value2(remap({}));
+  };
+  let pickedClass = meta && typeof meta.class === "string" ? meta.class : ``;
+  let pickedGoto = meta && typeof meta.goto === "string" ? meta.goto : ``;
+  let classLabel =
+    PAGE_CLASSES.find((item) => item.id === pickedClass)?.label ?? "None";
+  let frameNames = [];
+  for (let node of sceneManager?.activePage?.children ?? []) {
+    if (
+      node &&
+      !node.destroyed &&
+      (node.type === "frame" || node.type === "group") &&
+      node.properties?.resolved?.enabled !== false &&
+      (node.children?.length ?? 0) > 0
+    ) {
+      let name = node.properties?.name ?? node.properties?.resolved?.name;
+      name && frameNames.push(name);
+    }
+  }
+  pickedGoto && frameNames.includes(pickedGoto) === false && frameNames.push(pickedGoto);
   return (
     <PropertyGroup>
       <PropertyRow
@@ -346,10 +376,79 @@ function CssSection() {
           description: `Custom CSS for the selected element`,
         })}
       />
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <span className="text-muted-foreground">
+          <FormattedMessage id="properties.css.class" defaultMessage="Class" />
+        </span>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <button
+              type="button"
+              className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-[7px] border border-border bg-background pr-2 pl-2.5 text-xs font-medium transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+            >
+              {classLabel}
+              <ChevronsUpDownIcon className="size-3 text-muted-foreground/70" />
+            </button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent
+            align="end"
+            className="max-h-72 min-w-[10rem] overflow-y-auto dark:bg-[color-mix(in_oklab,var(--accent)_60%,var(--popover))]"
+          >
+            <DropdownMenuItem onSelect={() => value2(remap({ class: `` }))}>
+              None
+            </DropdownMenuItem>
+            {PAGE_CLASSES.map((item) => (
+              <DropdownMenuItem
+                onSelect={() => value2(remap({ class: item.id }))}
+                key={item.id}
+              >
+                <span className="flex flex-col">
+                  <span>{item.label}</span>
+                  <span className="text-xxs text-muted-foreground">{item.description}</span>
+                </span>
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+      {frameNames.length > 0 && (
+        <div className="mb-2 flex items-center justify-between gap-2">
+          <span className="text-muted-foreground">
+            <FormattedMessage id="properties.css.goto" defaultMessage="Opens page" />
+          </span>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button
+                type="button"
+                className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-[7px] border border-border bg-background pr-2 pl-2.5 text-xs font-medium transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+              >
+                {pickedGoto || "None"}
+                <ChevronsUpDownIcon className="size-3 text-muted-foreground/70" />
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent
+              align="end"
+              className="min-w-[10rem] dark:bg-[color-mix(in_oklab,var(--accent)_60%,var(--popover))]"
+            >
+              <DropdownMenuItem onSelect={() => value2(remap({ goto: `` }))}>
+                None
+              </DropdownMenuItem>
+              {frameNames.map((name) => (
+                <DropdownMenuItem
+                  onSelect={() => value2(remap({ goto: name }))}
+                  key={name}
+                >
+                  {name}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+      )}
       <textarea
         value={text}
         onChange={(event) => setText(event.target.value)}
-        onBlur={() => commit(text)}
+        onBlur={commit}
         spellCheck={false}
         rows={5}
         placeholder={intl.formatMessage({
@@ -367,7 +466,7 @@ function CssSection() {
       <PropertyButton
         className="w-full"
         onClick={() => {
-          commit(text);
+          commit();
           wL.emit(`openModal`, <PagePreviewDialog html={buildPagesHtml(sceneManager)} />);
         }}
       >
