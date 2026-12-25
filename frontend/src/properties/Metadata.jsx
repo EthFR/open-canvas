@@ -1,13 +1,20 @@
 import {
   AlignmentButton,
   BH,
+  Button,
+  DialogDescriptionSlot,
   FormattedMessage,
   J,
   LH,
   Logger,
   MinusIcon,
+  ModalContent,
+  ModalHeader,
+  ModalTitle,
+  PropertyButton,
   PropertyGroup,
   PropertyRow,
+  React,
   Tooltip,
   defineMessages,
   fQe,
@@ -15,7 +22,11 @@ import {
   rw,
   useIntl,
   useProperty,
+  useModal,
+  useSceneManager,
+  wL,
 } from "../runtime.js";
+import { buildPagesHtml } from "../../../engine/own/page.mjs";
 
 var metadataSectionLogger = new Logger(`editor:MetadataSection`);
 var pPn = new Set([`type`, `sourceUrl`, `tag`, `htmlId`, `href`]);
@@ -284,4 +295,96 @@ var xPn = [
   },
 ];
 
-export { bPn, xPn };
+
+function PagePreviewDialog({ html }) {
+  let { closeModal } = useModal();
+  return (
+    <DialogDescriptionSlot
+      open
+      onOpenChange={(open) => {
+        open || closeModal();
+      }}
+    >
+      <ModalContent className="!max-w-[min(1200px,calc(100vw-32px))] w-full gap-3 p-3">
+        <ModalHeader className="flex items-center justify-between text-left">
+          <ModalTitle className="text-base">Interactive page preview</ModalTitle>
+          <Button type="button" variant="outline" className="h-7 text-xs" onClick={onClose}>
+            Close
+          </Button>
+        </ModalHeader>
+        <iframe
+          title="Interactive page preview"
+          srcDoc={html}
+          sandbox="allow-scripts"
+          className="h-[75vh] w-full rounded-lg border border-border bg-white"
+        />
+      </ModalContent>
+    </DialogDescriptionSlot>
+  );
+}
+
+function CssSection() {
+  let intl = useIntl(),
+    sceneManager = useSceneManager(),
+    [value, value2] = useProperty(J.metadata),
+    meta = value?.resolved && typeof value.resolved === "object" ? value.resolved : {},
+    [text, setText] = React.useState(typeof meta.css === "string" ? meta.css : "");
+  React.useEffect(() => {
+    setText(typeof meta.css === "string" ? meta.css : "");
+  }, [meta.css]);
+  let commit = (next) => {
+    let base = meta && typeof meta === "object" ? { ...meta } : {};
+    next.trim() ? (base.css = next) : delete base.css;
+    value2(Object.keys(base).length ? base : void 0);
+  };
+  return (
+    <PropertyGroup>
+      <PropertyRow
+        title={intl.formatMessage({
+          id: `properties.css.title`,
+          defaultMessage: `CSS & Animation`,
+          description: `Custom CSS for the selected element`,
+        })}
+      />
+      <textarea
+        value={text}
+        onChange={(event) => setText(event.target.value)}
+        onBlur={() => commit(text)}
+        spellCheck={false}
+        rows={5}
+        placeholder={intl.formatMessage({
+          id: `properties.css.placeholder`,
+          defaultMessage: `[data-name="Button"]:hover { transform: scale(1.05); }`,
+        })}
+        className="w-full resize-y rounded-md border border-border bg-background px-2 py-1.5 font-mono text-[11px] text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+      />
+      <div className="mt-1.5 mb-2 text-xxs leading-[1.4] text-muted-foreground">
+        <FormattedMessage
+          id="properties.css.tip"
+          defaultMessage={`Use selectors like [data-name="Button"]:hover { ... }, transitions and @keyframes. Elements with metadata goto switch pages on click.`}
+        />
+      </div>
+      <PropertyButton
+        className="w-full"
+        onClick={() => {
+          commit(text);
+          wL.emit(`openModal`, <PagePreviewDialog html={buildPagesHtml(sceneManager)} />);
+        }}
+      >
+        <FormattedMessage id="properties.css.preview" defaultMessage="Preview interactive page" />
+      </PropertyButton>
+    </PropertyGroup>
+  );
+}
+
+var cPn = {
+  name: `CSS & Animation`,
+  useAvailable() {
+    let result = BH(),
+      available = zH(J.metadata);
+    return result === 1 && available;
+  },
+  Panel: CssSection,
+};
+
+export { bPn, xPn, cPn };
