@@ -1160,6 +1160,7 @@ class AppWindow {
             webPreferences: {
                 nodeIntegration: false,
                 contextIsolation: true,
+                backgroundThrottling: false,
                 preload: path.join(__dirname, "preload.js"),
             },
         };
@@ -1299,6 +1300,7 @@ class AppWindow {
             webPreferences: {
                 nodeIntegration: false,
                 contextIsolation: true,
+                backgroundThrottling: false,
                 preload: path.join(__dirname, "preload.js"),
             },
         });

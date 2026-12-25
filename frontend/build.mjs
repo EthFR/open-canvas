@@ -28,6 +28,8 @@ const options = {
   outfile: `${output}/assets/index.js`,
   format: "esm",
   bundle: true,
+  minify: true,
+  legalComments: "none",
   treeShaking: false,
   target: "esnext",
   jsx: "automatic",

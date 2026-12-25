@@ -131,6 +131,17 @@ electron_1.protocol.registerSchemesAsPrivileged([
 ]);
 // `image-animation: paused` (browser-node stills) is behind this flag.
 electron_1.app.commandLine.appendSwitch("enable-blink-features", "CSSImageAnimation");
+// Smoother scrolling, clicking and animations: keep renderers at full speed,
+// prefer the fast GPU path and do not throttle occluded windows.
+electron_1.app.commandLine.appendSwitch("enable-smooth-scrolling");
+electron_1.app.commandLine.appendSwitch("disable-background-timer-throttling");
+electron_1.app.commandLine.appendSwitch("disable-renderer-backgrounding");
+electron_1.app.commandLine.appendSwitch("disable-backgrounding-occluded-windows");
+electron_1.app.commandLine.appendSwitch("disable-features", "CalculateNativeWinOcclusion");
+electron_1.app.commandLine.appendSwitch("enable-gpu-rasterization");
+electron_1.app.commandLine.appendSwitch("enable-zero-copy");
+electron_1.app.commandLine.appendSwitch("ignore-gpu-blocklist");
+electron_1.app.commandLine.appendSwitch("force_high_performance_gpu");
 electron_1.app.whenReady().then(async () => {
     logger_1.logger.info(`[app] ready - version: ${electron_1.app.getVersion()}, platform: ${process.platform} ${process.getSystemVersion()} ${process.arch}, IS_DEV: ${constants_1.IS_DEV}, NODE_ENV: ${process.env.NODE_ENV}`);
     // Before any document reopens and re-stamps its folder.
