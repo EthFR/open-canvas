@@ -3,9 +3,20 @@ import RBush from "rbush";
 // Each sibling list has its own z order and clip stack. Weak ownership lets
 // closing a page release all its indexes without a document-wide teardown.
 const indexes = new WeakMap();
+const draws = new WeakMap();
 const threshold = 64;
 
+// Compiled paint record per node, owned by the block painter.
+export function drawRecord(node) {
+  return draws.get(node);
+}
+
+export function setDrawRecord(node, record) {
+  draws.set(node, record);
+}
+
 export function invalidate(node) {
+  draws.delete(node);
   indexes.get(node.parent)?.dirty.add(node);
 }
 
@@ -79,7 +90,10 @@ class SiblingIndex {
     for (const entry of this.unbounded) hits.push(entry);
     // Dense overviews are cheaper in native paint order than sorting.
     if (hits.length > children.length / 3) return children;
-    return hits.sort((a, b) => a.order - b.order).map((entry) => entry.node);
+    hits.sort((a, b) => a.order - b.order);
+    const nodes = new Array(hits.length);
+    for (let i = 0; i < hits.length; i++) nodes[i] = hits[i].node;
+    return nodes;
   }
 }
 
