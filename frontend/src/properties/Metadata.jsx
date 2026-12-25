@@ -2,12 +2,12 @@ import {
   AlignmentButton,
   BH,
   Button,
-  ChevronsUpDownIcon,
   DialogDescriptionSlot,
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
+  PropertySelect,
+  TabsContent,
+  TabsContentSlot,
+  TabsList,
+  TabsTrigger,
   FormattedMessage,
   J,
   LH,
@@ -30,6 +30,7 @@ import {
   useModal,
   useSceneManager,
   wL,
+  zH,
 } from "../runtime.js";
 import { buildPagesHtml } from "../../../engine/own/page.mjs";
 import { PAGE_CLASSES } from "../../../engine/own/classes.mjs";
@@ -334,7 +335,8 @@ function CssSection() {
     sceneManager = useSceneManager(),
     [value, value2] = useProperty(J.metadata),
     meta = value?.resolved && typeof value.resolved === "object" ? value.resolved : {},
-    [text, setText] = React.useState(typeof meta.css === "string" ? meta.css : "");
+    [text, setText] = React.useState(typeof meta.css === "string" ? meta.css : ""),
+    [tab, setTab] = React.useState(`class`);
   React.useEffect(() => {
     setText(typeof meta.css === "string" ? meta.css : "");
   }, [meta.css]);
@@ -351,8 +353,15 @@ function CssSection() {
   };
   let pickedClass = meta && typeof meta.class === "string" ? meta.class : ``;
   let pickedGoto = meta && typeof meta.goto === "string" ? meta.goto : ``;
-  let classLabel =
-    PAGE_CLASSES.find((item) => item.id === pickedClass)?.label ?? "None";
+  let classInfo = PAGE_CLASSES.find((item) => item.id === pickedClass);
+  let noneLabel = intl.formatMessage({
+    id: `properties.css.none`,
+    defaultMessage: `None`,
+  });
+  let classOptions = [
+    { value: `__none__`, label: noneLabel },
+    ...PAGE_CLASSES.map((item) => ({ value: item.id, label: item.label })),
+  ];
   let frameNames = [];
   for (let node of sceneManager?.activePage?.children ?? []) {
     if (
@@ -367,6 +376,11 @@ function CssSection() {
     }
   }
   pickedGoto && frameNames.includes(pickedGoto) === false && frameNames.push(pickedGoto);
+  let pageOptions = [
+    { value: `__none__`, label: noneLabel },
+    ...frameNames.map((name) => ({ value: name, label: name })),
+  ];
+  let triggerClass = `h-6 min-w-0 flex-auto rounded-sm px-2 py-0 text-xxs font-medium text-muted-foreground data-[state=active]:bg-accent data-[state=active]:text-foreground data-[state=active]:shadow-none`;
   return (
     <PropertyGroup>
       <PropertyRow
@@ -376,93 +390,77 @@ function CssSection() {
           description: `Custom CSS for the selected element`,
         })}
       />
-      <div className="mb-2 flex items-center justify-between gap-2">
-        <span className="text-muted-foreground">
-          <FormattedMessage id="properties.css.class" defaultMessage="Class" />
-        </span>
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <button
-              type="button"
-              className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-[7px] border border-border bg-background pr-2 pl-2.5 text-xs font-medium transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
-            >
-              {classLabel}
-              <ChevronsUpDownIcon className="size-3 text-muted-foreground/70" />
-            </button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent
-            align="end"
-            className="max-h-72 min-w-[10rem] overflow-y-auto dark:bg-[color-mix(in_oklab,var(--accent)_60%,var(--popover))]"
+      <TabsContentSlot defaultValue="class" value={tab} onValueChange={setTab} className="grid gap-1.5">
+        <TabsList className="grid h-7 w-full grid-cols-2 items-center justify-center gap-0.5 rounded-md border border-border bg-muted p-0.5">
+          <TabsTrigger value="class" className={triggerClass}>
+            <FormattedMessage id="properties.css.tabClass" defaultMessage="Class" />
+          </TabsTrigger>
+          <TabsTrigger value="code" className={triggerClass}>
+            <FormattedMessage id="properties.css.tabCode" defaultMessage="Code" />
+          </TabsTrigger>
+        </TabsList>
+        <TabsContent value="class" className="mt-0 grid gap-1.5 outline-none">
+          <PropertyRow
+            title={
+              <FormattedMessage id="properties.css.classLabel" defaultMessage="Class" />
+            }
           >
-            <DropdownMenuItem onSelect={() => value2(remap({ class: `` }))}>
-              None
-            </DropdownMenuItem>
-            {PAGE_CLASSES.map((item) => (
-              <DropdownMenuItem
-                onSelect={() => value2(remap({ class: item.id }))}
-                key={item.id}
-              >
-                <span className="flex flex-col">
-                  <span>{item.label}</span>
-                  <span className="text-xxs text-muted-foreground">{item.description}</span>
-                </span>
-              </DropdownMenuItem>
-            ))}
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </div>
-      {frameNames.length > 0 && (
-        <div className="mb-2 flex items-center justify-between gap-2">
-          <span className="text-muted-foreground">
-            <FormattedMessage id="properties.css.goto" defaultMessage="Opens page" />
-          </span>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <button
-                type="button"
-                className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-[7px] border border-border bg-background pr-2 pl-2.5 text-xs font-medium transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
-              >
-                {pickedGoto || "None"}
-                <ChevronsUpDownIcon className="size-3 text-muted-foreground/70" />
-              </button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent
-              align="end"
-              className="min-w-[10rem] dark:bg-[color-mix(in_oklab,var(--accent)_60%,var(--popover))]"
+            <PropertySelect
+              aria-label={intl.formatMessage({
+                id: `properties.css.classAria`,
+                defaultMessage: `Element class`,
+              })}
+              className="h-6 w-[9.5rem] min-w-0"
+              value={pickedClass || `__none__`}
+              options={classOptions}
+              onChange={(next) => value2(remap({ class: next === `__none__` ? `` : next }))}
+            />
+          </PropertyRow>
+          {classInfo && (
+            <div className="text-xxs leading-[1.4] text-muted-foreground">
+              {classInfo.description}
+            </div>
+          )}
+          {frameNames.length > 0 && (
+            <PropertyRow
+              title={
+                <FormattedMessage id="properties.css.goto" defaultMessage="Opens page" />
+              }
             >
-              <DropdownMenuItem onSelect={() => value2(remap({ goto: `` }))}>
-                None
-              </DropdownMenuItem>
-              {frameNames.map((name) => (
-                <DropdownMenuItem
-                  onSelect={() => value2(remap({ goto: name }))}
-                  key={name}
-                >
-                  {name}
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </div>
-      )}
-      <textarea
-        value={text}
-        onChange={(event) => setText(event.target.value)}
-        onBlur={commit}
-        spellCheck={false}
-        rows={5}
-        placeholder={intl.formatMessage({
-          id: `properties.css.placeholder`,
-          defaultMessage: `[data-name="Button"]:hover { transform: scale(1.05); }`,
-        })}
-        className="w-full resize-y rounded-md border border-border bg-background px-2 py-1.5 font-mono text-[11px] text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
-      />
-      <div className="mt-1.5 mb-2 text-xxs leading-[1.4] text-muted-foreground">
-        <FormattedMessage
-          id="properties.css.tip"
-          defaultMessage={`Use selectors like [data-name="Button"]:hover { ... }, transitions and @keyframes. Elements with metadata goto switch pages on click.`}
-        />
-      </div>
+              <PropertySelect
+                aria-label={intl.formatMessage({
+                  id: `properties.css.gotoAria`,
+                  defaultMessage: `Opens page`,
+                })}
+                className="h-6 w-[9.5rem] min-w-0"
+                value={pickedGoto || `__none__`}
+                options={pageOptions}
+                onChange={(next) => value2(remap({ goto: next === `__none__` ? `` : next }))}
+              />
+            </PropertyRow>
+          )}
+        </TabsContent>
+        <TabsContent value="code" className="mt-0 outline-none">
+          <textarea
+            value={text}
+            onChange={(event) => setText(event.target.value)}
+            onBlur={commit}
+            spellCheck={false}
+            rows={6}
+            placeholder={intl.formatMessage({
+              id: `properties.css.placeholder`,
+              defaultMessage: `[data-name="Button"]:hover { transform: scale(1.05); }`,
+            })}
+            className="w-full resize-y rounded-md border border-border bg-background px-2 py-1.5 font-mono text-[11px] text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+          />
+          <div className="mt-1.5 text-xxs leading-[1.4] text-muted-foreground">
+            <FormattedMessage
+              id="properties.css.tip"
+              defaultMessage={`Use selectors like [data-name="Button"]:hover { ... }, transitions and @keyframes. Elements with metadata goto switch pages on click.`}
+            />
+          </div>
+        </TabsContent>
+      </TabsContentSlot>
       <PropertyButton
         className="w-full"
         onClick={() => {
