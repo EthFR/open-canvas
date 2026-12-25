@@ -191,8 +191,11 @@ function MetadataDetails({ metadata }) {
         </span>
       );
     }
+    case `canvas-css`:
+      return;
     default:
-      metadataSectionLogger.warn(`Unhandled metadata type in display: ${metadata.type}`);
+      metadata.type &&
+        metadataSectionLogger.warn(`Unhandled metadata type in display: ${metadata.type}`);
   }
 }
 
@@ -342,6 +345,7 @@ function CssSection() {
   }, [meta.css]);
   let remap = (patch) => {
     let base = meta && typeof meta === "object" ? { ...meta } : {};
+    base.type = typeof base.type === "string" ? base.type : `canvas-css`;
     text.trim() ? (base.css = text) : delete base.css;
     for (let [key, next] of Object.entries(patch)) {
       next == null || next === `` ? delete base[key] : (base[key] = next);
@@ -447,17 +451,11 @@ function CssSection() {
             onBlur={commit}
             spellCheck={false}
             rows={6}
-            placeholder={intl.formatMessage({
-              id: `properties.css.placeholder`,
-              defaultMessage: `[data-name="Button"]:hover { transform: scale(1.05); }`,
-            })}
+            placeholder={`[data-name="Button"]:hover { transform: scale(1.05); }`}
             className="w-full resize-y rounded-md border border-border bg-background px-2 py-1.5 font-mono text-[11px] text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
           />
           <div className="mt-1.5 text-xxs leading-[1.4] text-muted-foreground">
-            <FormattedMessage
-              id="properties.css.tip"
-              defaultMessage={`Use selectors like [data-name="Button"]:hover { ... }, transitions and @keyframes. Elements with metadata goto switch pages on click.`}
-            />
+            {`Use selectors like [data-name="Button"]:hover { ... }, transitions and @keyframes. Elements with metadata goto switch pages on click.`}
           </div>
         </TabsContent>
       </TabsContentSlot>
@@ -474,6 +472,30 @@ function CssSection() {
   );
 }
 
+class CssErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { failed: false };
+  }
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch(error) {
+    metadataSectionLogger.warn(`CSS panel failed: ${error?.message ?? error}`);
+  }
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
+
+function CssPanel() {
+  return (
+    <CssErrorBoundary>
+      <CssSection />
+    </CssErrorBoundary>
+  );
+}
+
 var cPn = {
   name: `CSS & Animation`,
   useAvailable() {
@@ -481,7 +503,7 @@ var cPn = {
       available = zH(J.metadata);
     return result === 1 && available;
   },
-  Panel: CssSection,
+  Panel: CssPanel,
 };
 
 export { bPn, xPn, cPn };
