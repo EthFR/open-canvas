@@ -1489,13 +1489,23 @@ function ConversationList({
 }
 
 function NewConversationButton({ onClick, disabled }) {
-  let intl = useIntl();
+  let intl = useIntl(),
+    handleClick = (event) => {
+      if (platform.isElectron) {
+        let { x, y, width, height } = event.currentTarget.getBoundingClientRect();
+        IpcSingleton.getIPC().notify(`tabs:new-menu`, {
+          anchor: { x, y, width, height },
+        });
+        return;
+      }
+      onClick?.();
+    };
   return (
     <Tooltip side="bottom" content={intl.formatMessage(FJ.newAgent)} shortcut={[platform.cmdKey, `T`]}>
       <Button
         variant="outline"
         size="default"
-        onClick={onClick}
+        onClick={handleClick}
         disabled={disabled}
         className={`h-[28px] gap-1 pl-[9px] pr-[11px] has-[>svg]:pl-[9px] has-[>svg]:pr-[11px] text-[13px] border-zinc-300/80 dark:bg-transparent no-drag shrink-0`}
         aria-label={intl.formatMessage({
