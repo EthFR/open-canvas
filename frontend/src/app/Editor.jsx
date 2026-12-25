@@ -10,6 +10,7 @@ import {
   AppDialogs,
   AppMenu,
   AppShell,
+  B6,
   BS,
   BrowserLayer,
   BrowserView,
@@ -18,6 +19,7 @@ import {
   C_t,
   CanvasTextEditor,
   CircleAlertIcon,
+  CircleIcon,
   CloudEditLockBanner,
   CloudStatusBanner,
   CommandPalette,
@@ -83,13 +85,16 @@ import {
   SidebarResizeHandle,
   SnapshotExportDialog,
   SquareDashedIcon,
+  SquareIcon,
   StartupError,
   T_t,
   Ti,
+  T6,
   Titlebar,
   Toolbar,
   Tooltip,
   TriangleAlertIcon,
+  TypeIcon,
   U2t,
   VP,
   VS,
@@ -125,6 +130,7 @@ import {
   jgn,
   jsxRuntime,
   kL,
+  lb,
   lft,
   mNt,
   mgn,
@@ -157,6 +163,7 @@ import {
   xmn,
   xrn,
   y_t,
+  z6,
   zi,
 } from "../runtime.js";
 var editorLogger2 = new Logger(`editor:editor`);
@@ -2117,10 +2124,14 @@ function EmptyCanvasState() {
           };
           sceneManager.eventEmitter.on(`activePageChange`, onChange);
           sceneManager.scenegraph.on(`pagesChange`, onChange);
+          sceneManager.scenegraph.on(`nodeAdded`, onChange);
+          sceneManager.scenegraph.on(`nodeRemoved`, onChange);
           sceneManager.scenegraph.on(`nodePropertyChange`, handlePropertyChange);
           return () => {
             sceneManager.eventEmitter.off(`activePageChange`, onChange);
             sceneManager.scenegraph.off(`pagesChange`, onChange);
+            sceneManager.scenegraph.off(`nodeAdded`, onChange);
+            sceneManager.scenegraph.off(`nodeRemoved`, onChange);
             sceneManager.scenegraph.off(`nodePropertyChange`, handlePropertyChange);
           };
         },
@@ -2129,15 +2140,168 @@ function EmptyCanvasState() {
       () => !(sceneManager?.activePage?.children.some((child) => !child.destroyed) ?? false),
     );
   if (!isEmpty) return null;
+  let addElement = (kind) => {
+      if (!sceneManager) return;
+      let page = sceneManager.activePage;
+      if (!page) return;
+      let center = sceneManager.camera.toWorld(
+          sceneManager.camera.screenWidth / 2,
+          sceneManager.camera.screenHeight / 2,
+        ),
+        local = page.worldToLocal(center.x, center.y),
+        type,
+        options;
+      switch (kind) {
+        case `frame`:
+          type = `frame`;
+          options = {
+            x: local.x - 320,
+            y: local.y - 240,
+            width: 640,
+            height: 480,
+            name: `Frame ${sceneManager.scenegraph.getNextFrameNumber(page)}`,
+            fills: [
+              {
+                type: T6.Color,
+                enabled: true,
+                color: `#ffffff`,
+              },
+            ],
+            clip: true,
+            layoutMode: z6.None,
+            horizontalSizing: B6.Fixed,
+            verticalSizing: B6.Fixed,
+          };
+          break;
+        case `rectangle`:
+          type = `rectangle`;
+          options = {
+            x: local.x - 160,
+            y: local.y - 100,
+            width: 320,
+            height: 200,
+            fills: [
+              {
+                type: T6.Color,
+                enabled: true,
+                color: `#cccccc`,
+              },
+            ],
+          };
+          break;
+        case `ellipse`:
+          type = `ellipse`;
+          options = {
+            x: local.x - 100,
+            y: local.y - 100,
+            width: 200,
+            height: 200,
+            fills: [
+              {
+                type: T6.Color,
+                enabled: true,
+                color: `#cccccc`,
+              },
+            ],
+          };
+          break;
+        case `text`:
+          type = `text`;
+          options = {
+            x: local.x - 80,
+            y: local.y - 18,
+            textContent: `Text`,
+            fontSize: 24,
+            fills: [
+              {
+                type: T6.Color,
+                enabled: true,
+                color: `#000000`,
+              },
+            ],
+          };
+          break;
+        default:
+          return;
+      }
+      let block = sceneManager.scenegraph.beginUpdate();
+      if (!block) return;
+      let node = sceneManager.scenegraph.createAndInsertNode(
+        block,
+        void 0,
+        type,
+        lb(type, options),
+        page,
+      );
+      if (!node) return;
+      sceneManager.trackCreatedNodes([node], `tool`);
+      sceneManager.scenegraph.commitBlock(block, {
+        undo: true,
+      });
+      sceneManager.selectionManager.selectNode(node);
+    },
+    suggestions = [
+      {
+        kind: `frame`,
+        icon: SquareDashedIcon,
+        labelId: `canvas.empty.suggest.frame`,
+        label: `Frame`,
+      },
+      {
+        kind: `rectangle`,
+        icon: SquareIcon,
+        labelId: `canvas.empty.suggest.rectangle`,
+        label: `Rectangle`,
+      },
+      {
+        kind: `ellipse`,
+        icon: CircleIcon,
+        labelId: `canvas.empty.suggest.ellipse`,
+        label: `Circle`,
+      },
+      {
+        kind: `text`,
+        icon: TypeIcon,
+        labelId: `canvas.empty.suggest.text`,
+        label: `Text`,
+      },
+    ];
   return (
     <div
       data-pencil-empty-canvas
-      className="pointer-events-none select-none absolute inset-0 flex flex-col items-center justify-center gap-2 text-muted-foreground"
+      className="pointer-events-none select-none absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 text-muted-foreground"
     >
       <SquareDashedIcon className="size-8 stroke-[1.5] opacity-60" aria-hidden="true" />
       <p className="text-sm font-medium">
-        <FormattedMessage id="canvas.empty.title" defaultMessage="This design file is empty" />
+        <FormattedMessage
+          id="canvas.empty.title"
+          defaultMessage="No design elements in this file"
+        />
       </p>
+      <p className="text-xs opacity-70">
+        <FormattedMessage
+          id="canvas.empty.subtitle"
+          defaultMessage="Start with one of these suggestions:"
+        />
+      </p>
+      <div className="pointer-events-auto flex flex-wrap items-center justify-center gap-2">
+        {suggestions.map((item) => {
+          let Icon = item.icon;
+          return (
+            <Button
+              key={item.kind}
+              type="button"
+              variant="outline"
+              size="sm"
+              className="h-8 gap-1.5 bg-background px-3 text-xs text-foreground shadow-xs"
+              onClick={() => addElement(item.kind)}
+            >
+              <Icon className="size-3.5" aria-hidden="true" />
+              <FormattedMessage id={item.labelId} defaultMessage={item.label} />
+            </Button>
+          );
+        })}
+      </div>
     </div>
   );
 }
