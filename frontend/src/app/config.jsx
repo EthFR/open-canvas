@@ -110,6 +110,15 @@ var oM = {
     defaultValue: `legacy`,
     allowedValues: [`legacy`, `experimental`],
   },
+  appTheme: {
+    kind: 2,
+    defaultValue: `default`,
+    allowedValues: [`default`, `ocean`, `forest`, `sunset`, `violet`],
+  },
+  squareSidebar: {
+    kind: 0,
+    defaultValue: false,
+  },
   agentTextSize: {
     kind: 2,
     defaultValue: `small`,

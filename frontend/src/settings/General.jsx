@@ -1,4 +1,5 @@
 import {
+  APP_THEMES,
   ChevronsUpDownIcon,
   DropdownMenu,
   DropdownMenuContent,
@@ -21,6 +22,7 @@ import {
   l8r,
   lo,
   o8r,
+  applyUiTheme,
   platform,
   u8r,
   useConfig,
@@ -389,4 +391,110 @@ function ExperiencesSettings() {
   );
 }
 
-export { ExperiencesSettings, GeneralSettings };
+function ThemesSettings() {
+  let intl = useIntl(),
+    [appTheme, setAppTheme] = cM(`appTheme`),
+    [squareSidebar, setSquareSidebar] = cM(`squareSidebar`),
+    current = APP_THEMES.some((item) => item.id === appTheme) ? appTheme : `default`,
+    shapeOptions = [
+      {
+        value: `rounded`,
+        label: intl.formatMessage({
+          id: `settings.themes.shapeRounded`,
+          defaultMessage: `Rounded`,
+        }),
+      },
+      {
+        value: `square`,
+        label: intl.formatMessage({
+          id: `settings.themes.shapeSquare`,
+          defaultMessage: `Square`,
+        }),
+      },
+    ];
+  return (
+    <div className="pb-12">
+      <h3 className="pb-8 text-[22px] font-medium">
+        <FormattedMessage id="settings.themes.title" defaultMessage="Themes" />
+      </h3>
+      <div className="flex flex-col gap-5">
+        <section>
+          <div className="flex flex-col gap-2 pb-2">
+            <h4 className="text-sm font-medium">
+              <FormattedMessage id="settings.themes.colorGroup" defaultMessage="Color theme" />
+            </h4>
+            <p className="text-[13px] text-muted-foreground">
+              <FormattedMessage
+                id="settings.themes.colorGroupDescription"
+                defaultMessage="Pick the colors of the app. Light and Dark mode still apply."
+              />
+            </p>
+          </div>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            {APP_THEMES.map((item) => (
+              <button
+                type="button"
+                key={item.id}
+                onClick={() => {
+                  setAppTheme(item.id);
+                  applyUiTheme();
+                }}
+                className={classNames(
+                  `flex items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-colors`,
+                  current === item.id
+                    ? `border-foreground/40 bg-accent`
+                    : `border-border hover:bg-accent/50`,
+                )}
+                aria-pressed={current === item.id}
+              >
+                <span className="flex shrink-0 -space-x-1">
+                  {item.swatches.map((color) => (
+                    <span
+                      key={color}
+                      className="size-4 rounded-full border border-black/10"
+                      style={{ background: color }}
+                    />
+                  ))}
+                </span>
+                <span className="flex min-w-0 flex-col">
+                  <span className="truncate text-[13px] font-medium">{item.label}</span>
+                  <span className="truncate text-xxs text-muted-foreground">{item.description}</span>
+                </span>
+              </button>
+            ))}
+          </div>
+        </section>
+        <section>
+          <div className="flex flex-col gap-2 pb-2">
+            <h4 className="text-sm font-medium">
+              <FormattedMessage id="settings.themes.shapeGroup" defaultMessage="Shape" />
+            </h4>
+          </div>
+          <div className="[&>*:last-child]:border-b-0">
+            <SettingsRow
+              label={intl.formatMessage({
+                id: `settings.themes.sidebarCorners`,
+                defaultMessage: `Sidebar corners`,
+              })}
+              description={intl.formatMessage({
+                id: `settings.themes.sidebarCornersDescription`,
+                defaultMessage: `Square makes the sidebars, toolbar and inspector corners sharp.`,
+              })}
+            >
+              <SettingsSelect
+                value={squareSidebar === true ? `square` : `rounded`}
+                options={shapeOptions}
+                onValueChange={(next) => {
+                  setSquareSidebar(next === `square`);
+                  applyUiTheme();
+                }}
+              />
+            </SettingsRow>
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+}
+
+export { ExperiencesSettings, GeneralSettings, ThemesSettings };

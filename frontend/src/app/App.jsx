@@ -25,6 +25,9 @@ import {
   sentryRelease,
 } from "../runtime.js";
 
+import { watchUiTheme } from "./ui-theme.js";
+
+watchUiTheme();
 if (__PEN_PREVIEW__) startPreview(IpcSingleton.getHostIPC());
 
 function AppRoutes() {

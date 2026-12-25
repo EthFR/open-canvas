@@ -240,4 +240,5 @@ export * from "./layout/DesktopTabBar.jsx";
 export * from "./app/HomePage.jsx";
 export * from "./app/TabBarPage.jsx";
 export * from "./app/EditorPage.jsx";
+export * from "./app/ui-theme.js";
 import "./app/App.jsx";

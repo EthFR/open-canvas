@@ -25,6 +25,7 @@ import {
   Kqt,
   MessageSquareIcon,
   ModalContent,
+  PaletteIcon,
   ModalTitle,
   Qa,
   RYt,
@@ -33,6 +34,7 @@ import {
   SettingsIcon,
   SparklesIcon,
   TerminalIcon,
+  ThemesSettings,
   UsageSettings,
   Vmr,
   Vrn,
@@ -124,6 +126,14 @@ function SettingsDialog({
       ? [
           options,
           {
+            id: `themes`,
+            label: intl.formatMessage({
+              id: `settings.nav.themes`,
+              defaultMessage: `Themes`,
+            }),
+            icon: PaletteIcon,
+          },
+          {
             id: `experiences`,
             label: intl.formatMessage({
               id: `settings.nav.experiences`,
@@ -158,6 +168,13 @@ function SettingsDialog({
           options2,
         ]
       : [options, {
+            id: `themes`,
+            label: intl.formatMessage({
+              id: `settings.nav.themes`,
+              defaultMessage: `Themes`,
+            }),
+            icon: PaletteIcon,
+          }, {
             id: `experiences`,
             label: intl.formatMessage({
               id: `settings.nav.experiences`,
@@ -513,6 +530,7 @@ function SettingsPage({
           onUpgradeFeature={onUpgradeFeature}
         />
       )}
+      {displayedSection === `themes` && <ThemesSettings />}
       {displayedSection === `experiences` && <ExperiencesSettings />}
       {displayedSection === `usage` && (
         <UsageSettings
