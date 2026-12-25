@@ -8,6 +8,8 @@ export class BlockPainter {
     this.roundedRect = roundedRect;
     this.paint = new skia.Paint();
     this.paint.setAntiAlias(true);
+    // Scratch RRect for drawRRect: the binding copies it, so reuse it.
+    this.rrectScratch = new Float32Array(12);
     this.draws = 0;
     this.blocks = 0;
   }
@@ -25,7 +27,7 @@ export class BlockPainter {
       if (!start) canvas.clear(job.backgroundColor);
       canvas.concat(job.transform.toArray(renderer.matrixArrayScratch));
       for (let i = start; i < job.nodes.length; i++) {
-        if (i > start && performance.now() > deadline) return i;
+        if (i > start && (i & 63) === 0 && performance.now() > deadline) return i;
         const node = job.nodes[i];
         if (node.destroyed) continue;
         node.render(renderer, canvas, job.cullBounds, scale, mode);
@@ -71,10 +73,17 @@ export class BlockPainter {
     if (translated && type === "rectangle" && width > 0 && height > 0) {
       const radii = props.cornerRadius;
       if (radii?.some((radius) => radius !== 0)) {
-        canvas.drawRRect(
-          this.roundedRect(tx, ty, width, height, radii),
-          this.paint,
-        );
+        const rrect = this.rrectScratch;
+        rrect[0] = tx;
+        rrect[1] = ty;
+        rrect[2] = tx + width;
+        rrect[3] = ty + height;
+        for (let corner = 0; corner < 4; corner++) {
+          const radius = radii[corner] ?? 0;
+          rrect[4 + corner * 2] = radius;
+          rrect[5 + corner * 2] = radius;
+        }
+        canvas.drawRRect(rrect, this.paint);
       } else {
         canvas.drawRect4f(tx, ty, tx + width, ty + height, this.paint);
       }
@@ -85,11 +94,18 @@ export class BlockPainter {
       width > 0 &&
       height > 0
     ) {
-      const rect = this.skia.XYWHRect(tx, ty, width, height);
-      canvas.drawRRect(
-        this.skia.RRectXY(rect, width / 2, height / 2),
-        this.paint,
-      );
+      const oval = this.rrectScratch;
+      const rx = width / 2;
+      const ry = height / 2;
+      oval[0] = tx;
+      oval[1] = ty;
+      oval[2] = tx + width;
+      oval[3] = ty + height;
+      for (let i = 4; i < 12; i += 2) {
+        oval[i] = rx;
+        oval[i + 1] = ry;
+      }
+      canvas.drawRRect(oval, this.paint);
     } else {
       const saved = canvas.save();
       try {

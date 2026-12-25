@@ -734,7 +734,53 @@ var Hyt = class {
   syncWithScene() {
     this.manager.scenegraph.updateLayout();
     this.invalidateChangedFields();
-    this.selectionDirty && ((this.selectionDirty = false), this.rebuildSelectedNodes());
+    this.selectionDirty &&
+      ((this.selectionDirty = false),
+      this.rebuildSelectedNodes(),
+      this.recomputeNumericFieldsBatch());
+  }
+  recomputeNumericFieldsBatch() {
+    const nodes = this.nodes;
+    if (nodes.length < 512) return;
+    const batch = [];
+    for (const [key, field] of this.fields)
+      if (typeof key == `number` && field.dirty) {
+        field.dirty = false;
+        batch.push({ field, key, first: null, value: void 0, numeric: false, mixed: false });
+      }
+    const count = batch.length;
+    if (count === 0) return;
+    for (let i = 0; i < nodes.length; i++) {
+      const node = nodes[i],
+        values = node.properties.values,
+        supported = node.supportedProperties;
+      for (let j = 0; j < count; j++) {
+        const item = batch[j];
+        if (item.mixed || !supported[item.key]) continue;
+        const value = values[item.key];
+        if (item.first === null)
+          (item.first = node), (item.value = value), (item.numeric = typeof value === `number`);
+        else if (item.numeric && typeof value === `number`) {
+          if (Math.abs(item.value - value) > 0.01) item.mixed = true;
+        } else if (!Wyt(item.value, value)) item.mixed = true;
+      }
+    }
+    for (let j = 0; j < count; j++) {
+      const item = batch[j],
+        field = item.field,
+        node = item.first;
+      field.supported = node != null;
+      if (node == null || item.mixed) {
+        field.value = rw;
+        continue;
+      }
+      const resolved = node.properties.resolved[CT[item.key]],
+        previous = field.value;
+      (previous !== rw &&
+        Object.is(previous.value, item.value) &&
+        Object.is(previous.resolved, resolved)) ||
+        (field.value = { value: item.value, resolved });
+    }
   }
   rebuildSelectedNodes() {
     let result = Array.from(this.manager.selectionManager.selectedNodes),
@@ -754,12 +800,21 @@ var Hyt = class {
   recomputeNodePropertyField(arg1, arg2) {
     let value,
       value2,
-      value3 = false;
+      value3 = false,
+      numeric = false;
     for (let value6 of this.nodes)
       if (value6.supportedProperties[arg2]) {
         let value7 = value6.properties.values[arg2];
-        if (value == null) ((value = value6), (value2 = value7));
-        else if (!Wyt(value2, value7)) {
+        if (value == null) {
+          value = value6;
+          value2 = value7;
+          numeric = typeof value7 === "number";
+        } else if (numeric && typeof value7 === "number") {
+          if (Math.abs(value2 - value7) > 0.01) {
+            value3 = true;
+            break;
+          }
+        } else if (!Wyt(value2, value7)) {
           value3 = true;
           break;
         }

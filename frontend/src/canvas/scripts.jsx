@@ -1,5 +1,5 @@
 import { ownEngineEnabled } from "../app/engine-mode.js";
-const ownScene = ownEngineEnabled() ? require("../../../engine/own/scene.mjs") : null;
+const ownScene = require("../../../engine/own/scene.mjs");
 import workerSource from "../workers/image-codec.worker.js";
 import {
   $5,
@@ -620,7 +620,7 @@ var Evt = class {
     ];
   }
   findBestCandidateInContainer(arg1, arg2, arg3, arg4, arg5) {
-    const candidates = ownEngineEnabled() ? ownScene.candidates(arg2, this.manager.camera.bounds) : arg2.children;
+    const candidates = ownScene.candidates(arg2, this.manager.camera.bounds);
     for (let value of candidates)
       arg1.has(value) ||
         (this.manager.camera.bounds.intersects(value.getWorldBounds()) &&

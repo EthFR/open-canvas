@@ -364,7 +364,6 @@ var SceneManager = class {
       if (
         (this.queuedFrameEvents.add(`selectionChangeDebounced`),
         this.invalidateAnimatingNodes(),
-        this.reportLinkedNode(),
         !this.browserManager)
       ) {
         let value2 = new Set();
@@ -554,6 +553,7 @@ var SceneManager = class {
     this.requestFrame();
   }
   flushDebouncedEvents() {
+    this.queuedFrameEvents.has(`selectionChangeDebounced`) && this.reportLinkedNode();
     for (let value of this.queuedFrameEvents) this.eventEmitter.emit(value);
     this.queuedFrameEvents.clear();
     this.selectionProperties.flush();
@@ -1030,8 +1030,21 @@ var SceneManager = class {
   }
   render(arg1, arg2) {
     if (!this.stateManager.state.hidesSelectionOutline) {
-      let value = 1 / this.camera.zoom;
-      for (let value2 of this.selectionManager.selectedNodes) arg1.renderNodeOutline(value2, value);
+      let value = 1 / this.camera.zoom,
+        selectedNodes = this.selectionManager.selectedNodes;
+      if (selectedNodes.size <= 20000) {
+        let view = this.camera.renderBounds,
+          pad = 4 * value;
+        for (let value2 of selectedNodes) {
+          if (value2.destroyed || value2.isPage) continue;
+          let bounds = value2.getVisualWorldBounds();
+          bounds.maxX < view.minX - pad ||
+            bounds.minX > view.maxX + pad ||
+            bounds.maxY < view.minY - pad ||
+            bounds.minY > view.maxY + pad ||
+            arg1.renderNodeOutline(value2, value);
+        }
+      }
     }
     this.stateManager.render(arg1, arg2);
     this.snapManager.render(arg2);

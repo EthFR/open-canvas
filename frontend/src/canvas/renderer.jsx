@@ -1,4 +1,3 @@
-import { ownEngineEnabled } from "../app/engine-mode.js";
 import workerSource from "../workers/image-stitch.worker.js";
 import {
   $2,
@@ -192,10 +191,6 @@ var SkiaRenderer = class {
     this.currentJob = void 0;
     this.inheritedOpacity = 1;
     this.canvasDPI = 0;
-    if (ownEngineEnabled()) {
-      const { NavigationSurface } = require("../../../engine/own/navigation.mjs");
-      this.navigationSurface = new NavigationSurface(T6.Color, W6, frt);
-    }
     this.flashes = [];
     this.recoveredAbandonedContext = false;
     this.sceneManager = arg1;
@@ -259,7 +254,6 @@ var SkiaRenderer = class {
     `).effect;
   }
   destroy() {
-    if (ownEngineEnabled()) this.navigationSurface.destroy();
     this.checkerBoardEffect?.delete();
     this.skeletonShimmerShader?.delete();
     this.hatchEffect?.delete();
@@ -305,7 +299,6 @@ var SkiaRenderer = class {
     this.render();
   }
   setActive(arg1) {
-    if (ownEngineEnabled() && !arg1) this.navigationSurface.destroy();
     this.canvas.setActive(arg1);
     this.resize();
   }
@@ -322,7 +315,6 @@ var SkiaRenderer = class {
       default:
         throw Error(`Unhandled document load state: ${documentLoadState}`);
     }
-    if (ownEngineEnabled() && this.navigationSurface.render(this.sceneManager, this.canvas.htmlCanvas)) return;
     this.sceneManager.assetManager.flushUploads(false);
     let surfaceCanvas = this.surfaceCanvas;
     this.sceneManager.tileRenderer.render(surfaceCanvas);

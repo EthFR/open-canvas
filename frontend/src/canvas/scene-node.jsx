@@ -1,5 +1,5 @@
 import { ownEngineEnabled } from "../app/engine-mode.js";
-const ownScene = ownEngineEnabled() ? require("../../../engine/own/scene.mjs") : null;
+const ownScene = require("../../../engine/own/scene.mjs");
 import {
   AKe,
   AWe,
@@ -251,7 +251,7 @@ var SceneNode = class {
           ((value2._thumbnailPromise = void 0),
             (value2._thumbnail = void 0),
             value && (value2._flags |= 124),
-            ownEngineEnabled() && value && ownScene.invalidate(value2),
+            value && ownScene.invalidate(value2),
             arg1 === 2 && (value = true));
         this.damage();
         break;
@@ -417,7 +417,7 @@ var SceneNode = class {
   invalidateWorldMatrix() {
     if (!(this._flags & 2)) {
       this._flags |= 74;
-      if (ownEngineEnabled()) ownScene.invalidate(this);
+      ownScene.invalidate(this);
       for (let value of this.children) value.invalidateWorldMatrix();
     }
   }
@@ -428,7 +428,7 @@ var SceneNode = class {
       this.invalidateTransform();
       for (let parent = this.parent; parent != null; parent = parent.parent) {
         parent._flags |= 124;
-        if (ownEngineEnabled()) ownScene.invalidate(parent);
+        ownScene.invalidate(parent);
       }
       this.damage();
     }
@@ -614,7 +614,7 @@ var SceneNode = class {
           `Cannot change the index of '${arg1.id}' to ${arg2} because ${this.type === `root` ? `the document` : `'${this.id}'`} has only ${this.children.length} children!`,
         );
       this.children.splice(result, 1);
-      if (ownEngineEnabled()) ownScene.structureChanged(this);
+      ownScene.structureChanged(this);
       arg2 === this.children.length ? this.children.push(arg1) : this.children.splice(arg2, 0, arg1);
       arg1.invalidateVisual(0);
       this.invalidateLayout();
@@ -626,7 +626,7 @@ var SceneNode = class {
     arg1.invalidateVisual(1);
     let result = this.children.indexOf(arg1);
     result !== -1 && this.children.splice(result, 1);
-    if (ownEngineEnabled()) ownScene.structureChanged(this);
+    ownScene.structureChanged(this);
     arg1.parent = null;
     arg1.invalidateWorldMatrix();
     arg1.onParentChange(this, null);
@@ -661,7 +661,7 @@ var SceneNode = class {
     parent && parent.removeChild(arg1);
     arg1.parent = this;
     this.children.push(arg1);
-    if (ownEngineEnabled()) ownScene.structureChanged(this);
+    ownScene.structureChanged(this);
     arg1.invalidateWorldMatrix();
     arg1.onParentChange(parent, this);
     this.onChildrenChanged();
@@ -780,7 +780,6 @@ var SceneNode = class {
     );
   }
   damage(arg1) {
-    if (ownEngineEnabled()) this.manager?.skiaRenderer?.navigationSurface?.invalidate();
     this.manager?.backdropManager.clearForNode(this, arg1);
     this.manager?.damageTracker.addChangedNode(this);
   }

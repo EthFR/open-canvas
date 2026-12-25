@@ -1,5 +1,5 @@
 import { ownEngineEnabled } from "../app/engine-mode.js";
-const ownScene = ownEngineEnabled() ? require("../../../engine/own/scene.mjs") : null;
+const ownScene = require("../../../engine/own/scene.mjs");
 import {
   $e,
   A2,
@@ -4165,7 +4165,7 @@ var R8t = class extends SceneNode {
   }
   renderContent(arg1, arg2, arg3, arg4, arg5, arg6) {
     let value = false;
-    for (let value2 of ownEngineEnabled() && !arg6 && arg1.ownPainter ? ownScene.candidates(this, arg3) : this.children)
+    for (let value2 of !arg6 ? ownScene.candidates(this, arg3) : this.children)
       if (value2.render(arg1, arg2, arg3, arg4, arg5, arg6)) {
         value = true;
         break;
@@ -4223,7 +4223,7 @@ var R8t = class extends SceneNode {
       !this.getVisualWorldBounds().containsPoint(arg3, arg4)
     )
       return null;
-    const candidates = ownEngineEnabled() ? ownScene.pick(this, arg3, arg4) : this.children;
+    const candidates = ownScene.pick(this, arg3, arg4);
     for (let value = candidates.length - 1; value >= 0; value--) {
       let result = candidates[value].pointerHitTest(arg1, arg2, arg3, arg4, arg5);
       if (result) return arg1 || arg2?.has(this) ? result : this;

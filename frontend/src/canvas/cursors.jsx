@@ -1,5 +1,5 @@
 import { ownEngineEnabled } from "../app/engine-mode.js";
-const ownScene = ownEngineEnabled() ? require("../../../engine/own/scene.mjs") : null;
+const ownScene = require("../../../engine/own/scene.mjs");
 import {
   C,
   D,
@@ -619,19 +619,39 @@ var h0t = class {
       this.propagateDamage(result, value);
       this.sceneManager.isOnActivePage(value) || result.reset();
     }
-    for (let value of this.changedNodes) this.damageChangedNode(value);
+    let changedNodes = this.changedNodes;
+    this.bulkDamage = changedNodes.length > 128;
+    if (this.bulkDamage) {
+      this.bulkDamageRects ??= new Map();
+      this.bulkDamageRects.clear();
+    }
+    for (let value of changedNodes) this.damageChangedNode(value);
+    if (this.bulkDamage) {
+      this.bulkDamage = false;
+      for (let [parent, rect] of this.bulkDamageRects) {
+        if (rect.isEmpty()) continue;
+        let result = this.allocateDamageRect();
+        result.copyFrom(rect);
+        result.transform(parent.getWorldMatrix());
+        this.propagateDamage(result, parent);
+        this.sceneManager.isOnActivePage(parent) || result.reset();
+      }
+      this.bulkDamageRects.clear();
+    }
     {
-      let measuredBounds = this.measuredBounds;
-      for (let value of this.changedNodes)
+      let measuredBounds = this.measuredBounds,
+        visitedParents = (this.visitedParents ??= new Set());
+      visitedParents.clear();
+      for (let value of changedNodes)
         if (!value.destroyed)
-          for (
-            let parent = value.parent;
-            parent != null &&
-            !parent.isPage &&
-            (g0t(parent, measuredBounds), !measuredBounds.equals(parent.paintedBoundsInParent));
-            parent = parent.parent
-          )
+          for (let parent = value.parent; parent != null && !parent.isPage; parent = parent.parent) {
+            if (visitedParents.has(parent)) break;
+            visitedParents.add(parent);
+            g0t(parent, measuredBounds);
+            if (measuredBounds.equals(parent.paintedBoundsInParent)) break;
             parent.paintedBoundsInParent.copyFrom(measuredBounds);
+          }
+      visitedParents.clear();
     }
     if (this.damageRectCount > 0) {
       let activePage = this.sceneManager.activePage;
@@ -725,6 +745,16 @@ var h0t = class {
   }
   addDamageInParent(arg1, arg2) {
     if (arg1.isEmpty()) return;
+    if (this.bulkDamage) {
+      let map = this.bulkDamageRects,
+        rect = map.get(arg2);
+      if (rect == null) {
+        rect = new Q4();
+        rect.copyFrom(arg1);
+        map.set(arg2, rect);
+      } else rect.unionBounds(arg1);
+      return;
+    }
     let result = this.allocateDamageRect();
     result.copyFrom(arg1);
     result.transform(arg2.getWorldMatrix());
@@ -1841,6 +1871,7 @@ var q0t = class {
       compositor = this.compositor,
       changeInProgress = cache.changeInProgress,
       zoom = frame.zoom,
+      prefetch = this.host.allowsPrefetch?.() !== false,
       coverageZoom = this.coverageZoom,
       value = this.phase === 0,
       displayZoom = this.displayZoom,
@@ -1877,14 +1908,18 @@ var q0t = class {
         }
       }
       if ((changeInProgress && !value5 && cache.changeDamages(bounds) && (value5 = true), value4))
-        ((this.missingCount += 1), this.addLevelTiles(bounds, coverageZoom, PC.Refine, FC));
+        ((this.missingCount += 1),
+        this.addLevelTiles(bounds, prefetch ? coverageZoom : value2, PC.Refine, FC));
       else {
         if (value5) {
           let value9 = value2;
-          value && number2 > 0 && (value9 = Math.min(value9, Math.max(coverageZoom, number2)));
+          value &&
+            number2 > 0 &&
+            (value9 = Math.min(value9, Math.max(prefetch ? coverageZoom : value2, number2)));
           this.addLevelTiles(bounds, value9, PC.Change, B0t);
         }
         this.framesSinceMove < 10 &&
+          prefetch &&
           !value5 &&
           value6 < coverageZoom &&
           this.addLevelTiles(bounds, coverageZoom, PC.Refine, FC);
@@ -1918,9 +1953,12 @@ var q0t = class {
   }
   planPyramid(arg1) {
     let view = this.frame.view,
+      prefetch = this.host.allowsPrefetch?.() !== false,
       value = arg1;
-    for (let number = 1; number <= 3; number++)
-      ((value /= 2), this.keepLevel(value, view, U0t + (number - 1), true));
+    for (let number = 1; number <= 3; number++) {
+      value /= 2;
+      prefetch && this.keepLevel(value, view, U0t + (number - 1), true);
+    }
     if (
       (this.documentBoundsStale &&
         ((this.documentBoundsStale = false),
@@ -1933,7 +1971,8 @@ var q0t = class {
       for (; value2 * value > K0t; ) value /= 2;
       value < this.coverageZoom &&
         ((this.cache.baseZoom = value),
-        this.keepLevel(value, documentBounds, H0t, this.framesSinceEdit >= 10));
+        this.host.allowsPrefetch?.() !== false &&
+          this.keepLevel(value, documentBounds, H0t, this.framesSinceEdit >= 10));
     }
   }
   keepLevel(arg1, arg2, arg3, arg4) {
@@ -1962,7 +2001,7 @@ var q0t = class {
       this.isDone(IC(cache, result)) ||
         (!value && value3 && this.host.nowMs > arg1
           ? (value2 = false)
-          : (this.paintWorkItem(result, 1 / 0), (value3 = true)));
+          : (this.paintWorkItem(result, arg1), (value3 = true)));
     if (!value2) {
       this.needsAnotherFrame = true;
       return;
@@ -2349,9 +2388,7 @@ var J0t = class {
         if (!value4) {
           nodes.length = 0;
           let activePage = this.sceneManager.activePage;
-          if (ownEngineEnabled()) ownScene.collect(activePage, blockWorldBounds, nodes);
-          else for (let value8 of activePage.isolatedChildren())
-            value8.getVisualWorldBounds().intersects(blockWorldBounds) && nodes.push(value8);
+          ownScene.collect(activePage, blockWorldBounds, nodes);
         }
         if (nodes.length > 0) {
           let canvas = value3.canvas,
@@ -2470,12 +2507,33 @@ var J0t = class {
     }
     return value;
   }
+  allowsPrefetch() {
+    let sceneManager = this.sceneManager,
+      page = sceneManager?.activePage;
+    if (!page) return true;
+    let invalidation = this.tileCache.invalidationNumber;
+    if (this.prefetchPage === page && this.prefetchInvalidation === invalidation)
+      return this.prefetchAllowed;
+    this.prefetchPage = page;
+    this.prefetchInvalidation = invalidation;
+    let count = 0,
+      huge = false,
+      stack = [page];
+    while (stack.length && !huge) {
+      let children = stack.pop().children;
+      count += children.length;
+      if (count > 20000) {
+        huge = true;
+        break;
+      }
+      for (let index = 0; index < children.length; index++)
+        children[index].children.length > 0 && stack.push(children[index]);
+    }
+    this.prefetchAllowed = !huge;
+    return this.prefetchAllowed;
+  }
   hasNodesIn(arg1) {
-    if (ownEngineEnabled()) return ownScene.occupied(this.sceneManager.activePage, arg1);
-    let activePage = this.sceneManager.activePage;
-    for (let value of activePage.isolatedChildren())
-      if (value.getVisualWorldBounds().intersects(arg1)) return true;
-    return false;
+    return ownScene.occupied(this.sceneManager.activePage, arg1);
   }
   paintDownsample(arg1, arg2) {
     if (this.resampleSurface == null) {

@@ -1,5 +1,5 @@
 import { ownEngineEnabled } from "../app/engine-mode.js";
-const ownScene = ownEngineEnabled() ? require("../../../engine/own/scene.mjs") : null;
+const ownScene = require("../../../engine/own/scene.mjs");
 import {
   $4,
   $e,
@@ -4986,7 +4986,7 @@ var Xx = class extends SceneNode {
       return (arg2.restore(), true);
     let items = [],
       value2 = false;
-    for (let value3 of ownEngineEnabled() && !arg6 && arg1.ownPainter ? ownScene.candidates(this, value) : this.children)
+    for (let value3 of !arg6 ? ownScene.candidates(this, value) : this.children)
       if (value3.renderOnTop) items.push(value3);
       else if (value3.render(arg1, arg2, value, arg4, arg5, arg6)) {
         value2 = true;
@@ -5095,7 +5095,7 @@ var Xx = class extends SceneNode {
     if (this.children.length === 0) return null;
     if (!this.properties.resolved.clip || this.getFillPath().contains(arg5, arg6)) {
       let value = arg2?.has(this);
-      const candidates = ownEngineEnabled() ? ownScene.pick(this, arg3, arg4) : this.children;
+      const candidates = ownScene.pick(this, arg3, arg4);
       for (let value2 = candidates.length - 1; value2 >= 0; value2--) {
         let result = candidates[value2].pointerHitTest(arg1, arg2, arg3, arg4, arg7);
         if (result) return !value && !arg1 && result.includesNode(this) ? this : result;
@@ -5336,7 +5336,7 @@ var Qx = class extends SceneNode {
         result2.clip(arg3);
         value2 = result2;
       }
-      for (let value3 of ownEngineEnabled() && !arg6 && arg1.ownPainter ? ownScene.candidates(this, value2) : this.children)
+      for (let value3 of !arg6 ? ownScene.candidates(this, value2) : this.children)
         if (value3.render(arg1, arg2, value2, arg4, arg5, arg6)) {
           value = true;
           break;
@@ -5352,7 +5352,7 @@ var Qx = class extends SceneNode {
     if (this.destroyed || !this.properties.resolved.enabled) return null;
     if (this.containsPointInBoundingBox(arg3, arg4)) return this;
     if (this.getVisualWorldBounds().containsPoint(arg3, arg4)) {
-      const candidates = ownEngineEnabled() ? ownScene.pick(this, arg3, arg4) : this.children;
+      const candidates = ownScene.pick(this, arg3, arg4);
       for (let value = candidates.length - 1; value >= 0; value--)
         if (candidates[value].pointerHitTest(arg1, arg2, arg3, arg4, arg5)) return this;
     }

@@ -419,8 +419,7 @@ function LayerTree({ page }) {
           let node = rfn(sceneManager, Number(arg1)).node;
           if (!node || node.destroyed) return [];
           let items3 = [];
-          for (let value of node.children) value.destroyed || items3.push(String(value.localID));
-          Ydn(node) && items3.reverse();
+          collectVisibleChildren(node, items3);
           return items3;
         },
       },
@@ -442,8 +441,13 @@ function LayerTree({ page }) {
   let effectEvent = React.useEffectEvent(() => {
       let element = result.getElement();
       if (element == null) return;
-      let items3 = [];
-      for (let value of sceneManager.selectionManager.selectedNodes) items3.push(String(value.localID));
+      let items3 = [],
+        selectedNodes = sceneManager.selectionManager.selectedNodes;
+      if (selectedNodes.size > 0)
+        for (let value of result.getItems()) {
+          let node = value.getItemData().node;
+          selectedNodes.has(node) && items3.push(value.getId());
+        }
       Udn(element, result, result2, items3);
     }),
     effectEvent2 = React.useEffectEvent(() => {
@@ -460,13 +464,13 @@ function LayerTree({ page }) {
       value2 = false;
     function handleAction2() {
       if (value) {
-        let items3 = [],
+        let selectedNodes = sceneManager.selectionManager.selectedNodes,
           value4 = new Set(result.getState().expandedItems);
-        for (let value5 of sceneManager.selectionManager.selectedNodes) {
-          items3.push(String(value5.localID));
+        for (let value5 of selectedNodes)
           for (let parent = value5.parent; parent && !parent.isPage; parent = parent.parent)
             value4.add(String(parent.localID));
-        }
+        let items3 = [];
+        selectedNodes.size > 0 && collectVisibleSelected(page, selectedNodes, value4, items3);
         setSelectedItems(items3);
         setExpandedItems(Array.from(value4));
       }
@@ -648,6 +652,40 @@ function rfn(arg1, arg2) {
   return {
     node: arg1.scenegraph.nodeByLocalID.get(arg2),
   };
+}
+
+var LAYER_CHILD_LIMIT = 250;
+function collectVisibleChildren(node, output) {
+  let children = node.children,
+    reverse = Ydn(node);
+  if (reverse) {
+    for (let index = children.length - 1; index >= 0 && output.length < LAYER_CHILD_LIMIT; index--) {
+      let child = children[index];
+      child.destroyed || output.push(String(child.localID));
+    }
+  } else {
+    for (let index = 0; index < children.length && output.length < LAYER_CHILD_LIMIT; index++) {
+      let child = children[index];
+      child.destroyed || output.push(String(child.localID));
+    }
+  }
+}
+function collectVisibleSelected(node, selectedNodes, expanded, output) {
+  let children = node.children,
+    reverse = Ydn(node),
+    count = 0;
+  for (
+    let index = reverse ? children.length - 1 : 0;
+    reverse ? index >= 0 : index < children.length;
+    index += reverse ? -1 : 1
+  ) {
+    let child = children[index];
+    if (child.destroyed) continue;
+    if (++count > LAYER_CHILD_LIMIT) break;
+    let id = String(child.localID);
+    selectedNodes.has(child) && output.push(id);
+    expanded.has(id) && collectVisibleSelected(child, selectedNodes, expanded, output);
+  }
 }
 
 export { PageLayers };

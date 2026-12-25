@@ -1,5 +1,5 @@
 import { ownEngineEnabled } from "../app/engine-mode.js";
-const ownScene = ownEngineEnabled() ? require("../../../engine/own/scene.mjs") : null;
+const ownScene = require("../../../engine/own/scene.mjs");
 import {
   $4,
   C6,
@@ -671,7 +671,7 @@ var SelectionManager = class {
   }
   selectNode(arg1, value = false, value2 = false) {
     if (arg1.destroyed || arg1.isPage || !this.sm.isOnActivePage(arg1)) return;
-    selectionManagerLogger.debug(`selectNode`, arg1.path, arg1.properties.resolved.name, value, value2);
+    selectionManagerLogger.shouldLog(0) && selectionManagerLogger.debug(`selectNode`, arg1.path, arg1.properties.resolved.name, value, value2);
     let result = this.selectedNodes.has(arg1),
       value3 = false;
     value2
@@ -759,7 +759,7 @@ var SelectionManager = class {
       if (value4) return value4.node;
     }
     value3 ??= this.sm.activePage;
-    const candidates = ownEngineEnabled() ? ownScene.pick(value3, arg1, arg2) : value3.children;
+    const candidates = ownScene.pick(value3, arg1, arg2);
     for (let value4 = candidates.length - 1; value4 >= 0; value4--) {
       let result = candidates[value4].pointerHitTest(value, value2, arg1, arg2, arg6);
       if (result) return result;
@@ -772,7 +772,7 @@ var SelectionManager = class {
   }
   findFrameForPosition(arg1, arg2, arg3, arg4) {
     arg3 ??= this.sm.activePage;
-    const candidates = ownEngineEnabled() ? ownScene.pick(arg3, arg1, arg2) : arg3.children;
+    const candidates = ownScene.pick(arg3, arg1, arg2);
     for (let value = candidates.length - 1; value >= 0; value--) {
       let value2 = candidates[value];
       if (
