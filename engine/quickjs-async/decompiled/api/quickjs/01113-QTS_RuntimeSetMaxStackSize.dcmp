@@ -1,0 +1,8 @@
+// Function 1113
+// Exports: E = QTS_RuntimeSetMaxStackSize
+function QTS_RuntimeSetMaxStackSize(runtime:int_ptr, size:int) { // func1113
+  host_u(size, 81920);
+  runtime[30] = size;
+  runtime[32] = if (size) { runtime[31] - size } else { 0 }
+}
+

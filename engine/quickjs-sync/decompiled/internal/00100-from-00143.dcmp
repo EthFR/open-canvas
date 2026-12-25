@@ -1,0 +1,102 @@
+// Function 143
+function fn_143(a:int, b:int_ptr, c:int_ptr, d:int, e:int):int { // func143
+  var g:int;
+  var h:int = b[0];
+  var i:int = h + e;
+  var f:int = h;
+  loop L_c {
+    var j:int = (a + f)[0]:ubyte;
+    if ((j - 48 & 255) > 9) goto B_b;
+    if (g > 99999999) goto B_a;
+    g = g * 10 + j - 48;
+    f = f + 1;
+    if (f - h != e) continue L_c;
+  }
+  f = i;
+  label B_b:
+  if (f - h < d) goto B_a;
+  c[0] = g;
+  b[0] = f;
+  return 1;
+  label B_a:
+  return 0;
+}
+
+// Function 144
+// Direct callers in the API: QTS_NewObjectProto
+function fn_144(a:int, b:long):long { // func144
+  return fn_105(a, b, 1)
+}
+
+// Function 145
+// Direct call path from QTS_Dump
+function via_QTS_Dump_145(a:int, b:{ a:int, b:int }, c:int, d:int):long { // func145
+  var g:int;
+  if (eqz(c | d != ((g = b.b) & 2147483647))) {
+    b.a = b.a + 1;
+    return i64_extend_i32_u(b) | -30064771072L;
+  }
+  var f:int = b + 16;
+  var e:int = d - c;
+  if (eqz(e <= 0 | g >= 0)) {
+    g = select_if(d, c, c < d);
+    d = 0;
+    b = c;
+    loop L_c {
+      if (eqz(b == g)) {
+        d = f[b]:ushort | d;
+        b = b + 1;
+        continue L_c;
+      }
+    }
+    if ((d & 65535) >= 256) { return fn_396(a, f + (c << 1), e) }
+    b = 0;
+    a = fn_224(a, e, 0);
+    if (eqz(a)) { return 25769803776L }
+    d = a + 16;
+    c = f + (c << 1);
+    loop L_g {
+      if (eqz(b == e)) {
+        (b + d)[0]:byte = (c + (b << 1))[0]:ubyte;
+        b = b + 1;
+        continue L_g;
+      }
+    }
+    (d + e)[0]:byte = 0;
+    return i64_extend_i32_u(a) | -30064771072L;
+  }
+  return fn_117(a, c + f, e);
+}
+
+// Function 146
+// Direct call path from QTS_NewContext
+function via_QTS_NewContext_146(a:int, b:long, c:int, d:int):long { // func146
+  b = via_QTS_NewContext_242(a, b, 1, d);
+  if (b != 25769803776L) {
+    if (eqz(via_QTS_NewContext_193(a, b, c, d))) { return b }
+    fn_19(a, b);
+  }
+  return 25769803776L;
+}
+
+// Function 147
+// Direct call path from QTS_bjson_decode
+function via_QTS_bjson_decode_147(a:int) { // func147
+  fn_22(a, 17370, 0)
+}
+
+// Function 148
+function fn_148(a:int_ptr, b:int, c:int) { // func148
+  var d:int_ptr = g_a - 80;
+  g_a = d;
+  d[0] = fn_133(a[4], d + 16, b);
+  fn_22(a, c, d);
+  g_a = d + 80;
+}
+
+// Function 149
+// Direct callers in the API: QTS_bjson_decode
+function fn_149(a:int, b:int, c:int) { // func149
+  fn_351(a, b, c, 3)
+}
+

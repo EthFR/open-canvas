@@ -1,0 +1,43 @@
+// Function 1181
+// Indirect dispatch signature inferred from the function type
+// Exports: $a = indirect_call_iiiii
+function indirect_call_iiiii(tableIndex:int, arg1:int, arg2:int, arg3:int, arg4:{ a:int, b:int, c:int, d:int, e:int }):int { // func1181
+  var f:{ a:int, b:int, c:int, d:int, e:int }
+  if (g_b == 2) {
+    g_c[0]:int = g_c[0]:int - 20;
+    arg4 = g_c[0]:int;
+    tableIndex = arg4.a;
+    arg1 = arg4.b;
+    arg2 = arg4.c;
+    arg3 = arg4.d;
+    arg4 = arg4.e;
+  }
+  f = {
+        if (eqz(g_b) |
+            eqz(if (g_b == 2) {
+                  g_c[0]:int = g_c[0]:int - 4;
+                  (g_c[0]:int)[0]:int;
+                } else {
+                  f
+                })) {
+          call_indirect(arg1, arg2, arg3, arg4, tableIndex);
+          let t0 = 0;
+          if (g_b == 1) goto B_b;
+          tableIndex = t0;
+        }
+        if (eqz(g_b)) { return tableIndex }
+        unreachable;
+        label B_b:
+      }
+  (g_c[0]:int)[0]:int = f;
+  g_c[0]:int = g_c[0]:int + 4;
+  f = g_c[0]:int;
+  f.a = tableIndex;
+  f.b = arg1;
+  f.c = arg2;
+  f.d = arg3;
+  f.e = arg4;
+  g_c[0]:int = g_c[0]:int + 20;
+  return 0;
+}
+

@@ -1,0 +1,57 @@
+// Function 11335
+// Initial table slot: 9028
+function fn_11335(a:{ a:int, b:int, c:int, d:int }):int { // func11335
+  var c:int;
+  var d:int_ptr = g_a - 16;
+  g_a = d;
+  a = a.a;
+  if (a) { a.a = a.a + 1 }
+  d[3] = a;
+  a = g_a - 16;
+  g_a = a;
+  var b:int_ptr = d[3];
+  if (eqz(b)) { goto B_b }
+  d[3] = 0;
+  a.c = b;
+  c = fn_3016(via_images_deferred_from_encoded_data_1223(a + 8), a + 12);
+  b = a.c;
+  if (eqz(b)) goto B_b;
+  if (AtomicRmw(b, -1) != 1) goto B_b;
+  var e:int = b[1];
+  if (e) { call_indirect(b[3], b[2], e) }
+  free(b);
+  label B_b:
+  g_a = a + 16;
+  let t0 = c;
+  if (eqz(a = d[3])) goto B_e;
+  a.a = (c = a.a) - 1;
+  if (c != 1) goto B_e;
+  a.a = 1;
+  if (c = a.b) { call_indirect(a.d, a.c, c) }
+  free(a);
+  label B_e:
+  g_a = d + 16;
+  return t0;
+}
+
+// Function 11336
+// Initial table slot: 9027
+function fn_11336(a:int_ptr, b:int_ptr, c:int):int { // func11336
+  var d:int = g_a - 32;
+  g_a = d;
+  d[28]:byte = 0;
+  d[2]:simd@4 = V128;
+  d[24]:byte = 0;
+  d[1]:int = c;
+  a = via_image_encode_to_bytes_4541(a, b, d + 4);
+  let t1 = if (a) {
+             let t0 = via_image_encode_to_bytes_2357(a, b[6]);
+             call_indirect(a, (a[0])[1]:int);
+             t0;
+           } else {
+             0
+           }
+  g_a = d + 32;
+  return t1;
+}
+

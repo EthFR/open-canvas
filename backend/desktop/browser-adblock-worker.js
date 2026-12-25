@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const node_worker_threads_1 = require("node:worker_threads");
+const adblocker_1 = require("@ghostery/adblocker");
+const { lists, resources } = node_worker_threads_1.workerData;
+const engine = adblocker_1.FiltersEngine.parse(lists.join("\n"));
+engine.updateResources(resources, `${resources.length}`);
+const bytes = engine.serialize();
+const buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
+node_worker_threads_1.parentPort === null || node_worker_threads_1.parentPort === void 0 ? void 0 : node_worker_threads_1.parentPort.postMessage(buffer, [buffer]);

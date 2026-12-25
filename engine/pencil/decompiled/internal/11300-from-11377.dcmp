@@ -1,0 +1,52 @@
+// Function 11377
+// Public source: portable::lowp::srcover_rgba_8888(SkRasterPipelineStage*, unsigned long, unsigned long, unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8]) | src/core/SkOpts.cpp | match: exact
+// Initial table slot: 811
+function fn_11377(a:int_ptr, b:int, c:int, d:simd, e:simd, f:simd, g:simd, h:simd, i:simd, j:simd, k:simd) { // func11377
+  var m:simd;
+  var n:simd;
+  var l:int = a[1];
+  l = l[0]:int + (l[1]:int * c << 2) + (b << 2);
+  l[0]:simd@4 =
+    (SimdShuffleOp(
+       n = 
+         (((g = ((((k = ((i = l[0]:simd@4) i32x4_shr_u 24) i16x8_narrow_i32x4_u
+                        ((j = l[4]:simd@4) i32x4_shr_u 24)) i16x8_mul
+                   (h = V128 i16x8_sub g)) i16x8_add
+                  V128) i16x8_shr_u
+                 8) i16x8_add
+                g) i16x8_min_u
+           V128) i16x8_shl
+          8) v128_or
+         ((f = 
+             ((((m = 
+                   ((i i32x4_shr_u 16) i16x8_narrow_i32x4_u (j i32x4_shr_u 16)) v128_and
+                   V128) i16x8_mul
+                h) i16x8_add
+               V128) i16x8_shr_u
+              8) i16x8_add
+             f) i16x8_min_u
+          V128),
+       V128) i32x4_shl
+     16) v128_or
+    i32x4_extend_low_i16x8_u(
+      d = 
+        (((e = 
+             ((((j = 
+                   (i = (i v128_and V128) i16x8_narrow_i32x4_u (j v128_and V128)) i16x8_shr_u
+                   8) i16x8_mul
+                h) i16x8_add
+               V128) i16x8_shr_u
+              8) i16x8_add
+             e) i16x8_min_u
+          V128) i16x8_shl
+         8) v128_or
+        ((h = 
+            ((((i = i v128_and V128) i16x8_mul h) i16x8_add V128) i16x8_shr_u 8) i16x8_add
+            d) i16x8_min_u
+         V128));
+  l[4]:simd@4 =
+    (SimdShuffleOp(n, d) i32x4_shl 16) v128_or
+    i32x4_extend_high_i16x8_u(d);
+  call_indirect(a + 8, b, c, h, e, f, g, i, j, m, k, a[2]);
+}
+

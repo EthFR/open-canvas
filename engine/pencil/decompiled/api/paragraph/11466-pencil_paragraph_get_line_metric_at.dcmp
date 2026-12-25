@@ -1,0 +1,41 @@
+// Function 11466
+// Exports: lg = pencil_paragraph_get_line_metric_at
+function pencil_paragraph_get_line_metric_at(a:int_ptr, b:int, c:int):int { // func11466
+  var f:simd;
+  var e:int;
+  var d:int = g_a - 96;
+  g_a = d;
+  d[16]:byte = 0;
+  d[0]:simd = V128;
+  d[11]:long = 0L;
+  d[5]:long = 5183643170566569984L;
+  d[4]:long = -4039728866288205824L;
+  d[3]:long = 5183643170566569984L;
+  d[3]:simd = V128;
+  d[4]:simd = V128;
+  d[20]:int = 0;
+  d[21]:int = d + 88;
+  if (call_indirect(a, b, d, (a[0])[25]:int)) {
+    c[0]:simd@4 = d[0]:simd;
+    c[4]:int = d[16]:ubyte;
+    let t0 = 
+      SimdStoreLane(
+        c,
+        SimdLaneOp(f32x4_splat(f32_demote_f64(SimdLaneOp(f = d[3]:simd@8))),
+                   f32_demote_f64(SimdLaneOp(f))));
+    c[7]:simd@4 =
+      SimdLaneOp(
+        SimdLaneOp(
+          SimdLaneOp(f32x4_splat(f32_demote_f64(SimdLaneOp(f = d[3]:simd))),
+                     f32_demote_f64(SimdLaneOp(f))),
+          f32_demote_f64(SimdLaneOp(f = d[4]:simd))),
+        f32_demote_f64(SimdLaneOp(f)));
+    c[11]:int = d[20]:int;
+    e = 1;
+    t0;
+  }
+  via_paragraph_get_line_metric_at_3670(d[22]:int);
+  g_a = d + 96;
+  return e;
+}
+

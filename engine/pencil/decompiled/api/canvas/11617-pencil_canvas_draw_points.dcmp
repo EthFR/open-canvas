@@ -1,0 +1,22 @@
+// Function 11617
+// Exports: Ed = pencil_canvas_draw_points
+function pencil_canvas_draw_points(canvas:int_ptr, mode:int, points:int, count:int, paint:int) { // func11617
+  var f:int = g_a - 16;
+  g_a = f;
+  f[3]:int = count;
+  f[2]:int = points;
+  if (eqz(points)) {
+    if (eqz(count)) goto B_a;
+    fn_631();
+    unreachable;
+  }
+  if (count < 536870911) goto B_a;
+  fn_613();
+  unreachable;
+  label B_a:
+  f[0]:long = f[2]:long@4;
+  points = f[1]:int;
+  if (points) { call_indirect(canvas, mode, points, f[0]:int, paint, (canvas[0])[34]:int) }
+  g_a = f + 16;
+}
+

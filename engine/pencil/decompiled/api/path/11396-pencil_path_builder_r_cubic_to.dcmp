@@ -1,0 +1,44 @@
+// Function 11396
+// Exports: Uh = pencil_path_builder_r_cubic_to
+function pencil_path_builder_r_cubic_to(builder:int_ptr, deltaX1:float, deltaY1:float, deltaX2:float, deltaY2:float, deltaX3:float, deltaY3:float) { // func11396
+  var h:int = g_a - 48;
+  g_a = h;
+  h[11]:float = deltaY1;
+  h[10]:float = deltaX1;
+  h[9]:float = deltaY2;
+  h[8]:float = deltaX2;
+  h[7]:float = deltaY3;
+  h[6]:float = deltaX3;
+  h[2]:long = h[10]:long@4;
+  h[1]:long = h[8]:long@4;
+  h[0]:long = h[6]:long@4;
+  var j:byte_ptr = g_a - 16;
+  g_a = j;
+  fn_398(builder);
+  var i:{ a:float, b:float, c:float, d:float, e:float, f:float } = 
+    builder[65];
+  if (eqz(i)) { unreachable }
+  i = builder[64] + (i << 3);
+  var k:float = (i - 8)[0]:float;
+  var l:float = (i - 4)[0]:float;
+  deltaY3 = h[4]:float;
+  deltaX3 = h[5]:float;
+  deltaY2 = h[2]:float;
+  deltaX2 = h[3]:float;
+  deltaY1 = h[0]:float;
+  deltaX1 = h[1]:float;
+  fn_398(builder);
+  i = fn_470(builder + 256, 3);
+  i.f = l + deltaX1;
+  i.e = k + deltaY1;
+  i.d = l + deltaX2;
+  i.c = k + deltaY2;
+  i.b = l + deltaX3;
+  i.a = k + deltaY3;
+  j[15] = 4;
+  fn_333(builder + 300, j + 15);
+  builder[99] = builder[99] | 8;
+  g_a = j + 16;
+  g_a = h + 48;
+}
+

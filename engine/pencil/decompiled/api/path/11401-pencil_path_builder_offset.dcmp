@@ -1,0 +1,33 @@
+// Function 11401
+// Exports: eh = pencil_path_builder_offset
+function pencil_path_builder_offset(builder:int, deltaX:float, deltaY:float) { // func11401
+  var i:int;
+  var h:int;
+  var g:int = builder[65]:int;
+  if (eqz(g)) goto B_a;
+  var d:int = builder[64]:int;
+  builder = d;
+  var e:int = g - 1 & 536870911;
+  if (e >= 3) {
+    var j:simd = SimdShuffleOp(f32x4_splat(deltaX), f32x4_splat(deltaY));
+    builder = d + ((h = (i = e + 1) & 1073741820) << 3);
+    e = 0;
+    loop L_c {
+      var f:simd_ptr@4 = d + (e << 3);
+      f[0] = j f32x4_add f[0];
+      f[4] = j f32x4_add f[4];
+      e = e + 4;
+      if (e != h) continue L_c;
+    }
+    if (h == i) goto B_a;
+  }
+  d = d + (g << 3);
+  loop L_d {
+    builder[0]:float = deltaX + builder[0]:float;
+    builder[1]:float = deltaY + builder[1]:float;
+    builder = builder + 8;
+    if (builder != d) continue L_d;
+  }
+  label B_a:
+}
+

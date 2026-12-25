@@ -1,0 +1,20 @@
+// Function 11576
+// Exports: be = pencil_font_dispose
+function pencil_font_dispose(font:int_ptr) { // func11576
+  if (font) {
+    var b:{ a:int, b:int } = font[0];
+    if (eqz(b)) goto B_c;
+    var c:int = b.b;
+    if (c <= 0) goto B_a;
+    b.b = c - 1;
+    if (c != 1) goto B_c;
+    call_indirect(b, b.a[2]:int);
+    label B_c:
+    free(font);
+  }
+  return ;
+  label B_a:
+  fn_407();
+  unreachable;
+}
+

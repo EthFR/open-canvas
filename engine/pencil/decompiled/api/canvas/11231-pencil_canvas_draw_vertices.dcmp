@@ -1,0 +1,19 @@
+// Function 11231
+// Exports: ok = pencil_canvas_draw_vertices
+function pencil_canvas_draw_vertices(canvas:int_ptr, vertices:int_ptr, blendMode:int, paint:int) { // func11231
+  var e:int_ptr = g_a - 16;
+  g_a = e;
+  if (vertices) { vertices[0] = vertices[0] + 1 }
+  e[3] = vertices;
+  vertices = e[3];
+  if (vertices) { call_indirect(canvas, vertices, blendMode, paint, (canvas[0])[40]:int) }
+  canvas = e[3];
+  if (eqz(canvas)) goto B_c;
+  canvas[0] = (vertices = canvas[0]) - 1;
+  if (vertices != 1) goto B_c;
+  canvas[0] = 1;
+  free(canvas);
+  label B_c:
+  g_a = e + 16;
+}
+

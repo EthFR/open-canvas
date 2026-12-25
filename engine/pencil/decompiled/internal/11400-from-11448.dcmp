@@ -1,0 +1,91 @@
+// Function 11448
+// Public source: portable::lowp::xor_(SkRasterPipelineStage*, unsigned long, unsigned long, unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8]) | src/core/SkOpts.cpp | match: exact
+// Initial table slot: 804
+function fn_11448(a:int_ptr, b:int, c:int, d:simd, e:simd, f:simd, g:simd, h:simd, i:simd, j:simd, k:simd) { // func11448
+  var l:simd;
+  var m:simd;
+  call_indirect(
+    a + 8,
+    b,
+    c,
+    (((h i16x8_mul (l = V128 i16x8_sub g)) i16x8_add
+      ((m = V128 i16x8_sub k) i16x8_mul d)) i16x8_add
+     V128) i16x8_shr_u
+    8,
+    (((i i16x8_mul l) i16x8_add (m i16x8_mul e)) i16x8_add V128) i16x8_shr_u
+    8,
+    (((j i16x8_mul l) i16x8_add (m i16x8_mul f)) i16x8_add V128) i16x8_shr_u
+    8,
+    (((k i16x8_mul l) i16x8_add (m i16x8_mul g)) i16x8_add V128) i16x8_shr_u
+    8,
+    h,
+    i,
+    j,
+    k,
+    a[2]);
+}
+
+// Function 11449
+// Initial table slot: 9026
+function fn_11449(a:int, b:int, c:{ a:int, b:float, c:float, d:int }) { // func11449
+  var d:int = g_a - 48;
+  g_a = d;
+  if (a) {
+    d[5]:long = b[8]:long@4;
+    d[3]:simd@8 = b[4]:simd@4;
+    d[1]:simd@8 = b[0]:simd@4;
+    var e:int = d + 8;
+    fn_397(e, c.b + (b = c.d)[0]:float, c.c + b[1]:float);
+    fn_927(c.a, a, e, 0);
+  }
+  c.d = c.d + 8;
+  g_a = d + 48;
+}
+
+// Function 11450
+// Initial table slot: 9046
+function fn_11450(a:int_ptr, b:int, c:int) { // func11450
+  b = g_a - 32;
+  g_a = b;
+  c = c[0]:int;
+  if (c) {
+    b[4]:int = a[1];
+    b[5]:long@4 = c[1]:long@4;
+    b[7]:int = c[6]:int;
+    let t0 = c[0]:int;
+    a = c[5]:int;
+    b[3]:int = (c = c[4]:int);
+    b[2]:int = a;
+    if (eqz(a)) {
+      if (eqz(c)) goto B_c;
+      fn_631();
+      unreachable;
+    }
+    if (c >= 2147483647) goto B_a;
+    label B_c:
+    b[0]:long = b[2]:long@4;
+    fn_2571(t0, b, 9026, b + 16);
+  }
+  g_a = b + 32;
+  return ;
+  label B_a:
+  fn_613();
+  unreachable;
+}
+
+// Function 11451
+// Initial table slot: 9043
+function fn_11451(a:int_ptr, b:{ a:int, b:int }) { // func11451
+  b.b = a[1];
+  b.a = 893228;
+}
+
+// Function 11452
+// Initial table slot: 9042
+function fn_11452(a:int_ptr):int { // func11452
+  var b:{ a:int, b:int } = allocate_or_abort_207(8);
+  b.b = a[1];
+  b.a = 893228;
+  return b;
+}
+

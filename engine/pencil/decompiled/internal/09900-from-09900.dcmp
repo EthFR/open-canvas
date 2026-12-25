@@ -1,0 +1,3311 @@
+// Function 9900
+// Public source: SkSL::Intrinsics::(anonymous namespace)::evaluate_cosh(double, double, double) | src/sksl/ir/SkSLFunctionCall.cpp | match: exact
+// Initial table slot: 2553
+function fn_9900(a:double, b:double, c:double):double { // func9900
+  return {
+           a = abs(a);
+           var d:long = i64_reinterpret_f64(a);
+           if (d <= 4604418530035630079L) {
+             1.0;
+             if (d < 4490088828488384512L) goto B_a;
+             a = fn_2150(a);
+             a * a / ((a = a + 1.0) + a) + 1.0;
+             goto B_a;
+           }
+           if (d <= 4649454526309335039L) {
+             a = fn_2714(a);
+             (a + 1.0 / a) * 0.5;
+             goto B_a;
+           }
+           fn_6018(a, 1.0);
+           label B_a:
+         }
+}
+
+// Function 9901
+// Public source: SkSL::Intrinsics::(anonymous namespace)::evaluate_sinh(double, double, double) | src/sksl/ir/SkSLFunctionCall.cpp | match: exact
+// Initial table slot: 2552
+function fn_9901(a:double, b:double, c:double):double { // func9901
+  return {
+           c = 0.5 copysign a;
+           b = abs(a);
+           var d:long = i64_reinterpret_f64(b);
+           if (d <= 4649454526309335039L) {
+             b = fn_2150(b);
+             if (d <= 4607182418800017407L) {
+               if (d < 4490088828488384512L) goto B_b;
+               c * (b + b - b * b / (b + 1.0));
+               goto B_a;
+             }
+             c * (b + b / (b + 1.0));
+             goto B_a;
+           }
+           a = fn_6018(b, c + c);
+           label B_b:
+           a;
+           label B_a:
+         }
+}
+
+// Function 9902
+// Public source: SkSL::Intrinsics::(anonymous namespace)::evaluate_tan(double, double, double) | src/sksl/ir/SkSLFunctionCall.cpp | match: exact
+// Initial table slot: 2551
+function fn_9902(a:double, b:double, c:double):double { // func9902
+  var d:{ a:double, b:double } = g_a - 16;
+  g_a = d;
+  var e:int = i32_wrap_i64(i64_reinterpret_f64(a) >> 32L) & 2147483647;
+  if (e <= 1072243195) {
+    if (e < 1044381696) goto B_a;
+    a = fn_5998(a, 0.0, 0);
+    goto B_a;
+  }
+  if (e >= 2146435072) {
+    a = a - a;
+    goto B_a;
+  }
+  e = fn_3664(a, d);
+  a = fn_5998(d.a, d.b, e & 1);
+  label B_a:
+  g_a = d + 16;
+  return a;
+}
+
+// Function 9903
+// Initial table slot: 2550
+function fn_9903(a:double, b:double, c:double):double { // func9903
+  return fn_1577(a)
+}
+
+// Function 9904
+// Public source: SkFILEStream::move(long) | src/core/SkStream.cpp | match: exact
+// Initial table slot: 25
+function fn_9904(a:int_ptr, b:int):int { // func9904
+  var c:int;
+  if (b < 0) {
+    if (b != -2147483648) { if (call_indirect(a, (a[0])[7]:int) > 0 - b) goto B_b }
+    a[5] = a[4];
+    return 1;
+    label B_b:
+    a[5] = a[5] + b;
+    return 1;
+  }
+  a[5] =
+    select_if(c = a[3], a = select_if(-1, b = b + (a = a[5]), a > b), a > c);
+  return 1;
+}
+
+// Function 9905
+// Public source: SkSL::Intrinsics::(anonymous namespace)::evaluate_sin(double, double, double) | src/sksl/ir/SkSLFunctionCall.cpp | match: exact
+// Initial table slot: 2549
+function fn_9905(a:double, b:double, c:double):double { // func9905
+  var d:{ a:double, b:double } = g_a - 16;
+  g_a = d;
+  var e:int = i32_wrap_i64(i64_reinterpret_f64(a) >> 32L) & 2147483647;
+  if (e <= 1072243195) {
+    if (e < 1045430272) goto B_a;
+    a = fn_2151(a, 0.0, 0);
+    goto B_a;
+  }
+  if (e >= 2146435072) {
+    a = a - a;
+    goto B_a;
+  }
+  e = fn_3664(a, d);
+  a = d.b;
+  b = d.a;
+  br_table[B_f, B_e, B_d, ..B_g]((e & 3) - 1)
+  label B_g:
+  a = fn_2151(b, a, 1);
+  goto B_a;
+  label B_f:
+  a = fn_2152(b, a);
+  goto B_a;
+  label B_e:
+  a = -(fn_2151(b, a, 1));
+  goto B_a;
+  label B_d:
+  a = -(fn_2152(b, a));
+  label B_a:
+  g_a = d + 16;
+  return a;
+}
+
+// Function 9906
+// Initial table slot: 2548
+function fn_9906(a:double, b:double, c:double):double { // func9906
+  return a * 57.29578
+}
+
+// Function 9907
+// Public source: SkSL::FunctionCall::description(SkSL::OperatorPrecedence) const | src/sksl/ir/SkSLFunctionCall.cpp | match: close
+// Initial table slot: 2601
+function fn_9907(a:int, b:int_ptr, c:int) { // func9907
+  var f:int;
+  var g:int;
+  var e:int_ptr;
+  c = g_a - 32;
+  g_a = c;
+  var h:long = (b[4])[3]:long@4;
+  if (h < 9223372002495037440L) {
+    var i:long = h >> 32L;
+    var d:int = i32_wrap_i64(i);
+    if (h >= 47244640256L) {
+      e = d | 7;
+      f = allocate_or_abort_207(e + 1);
+      c[4]:int = e - 2147483647;
+      c[2]:int = f;
+      c[3]:int = d;
+      goto B_c;
+    }
+    c[19]:byte = i;
+    f = c + 8;
+    if (h < 4294967296L) goto B_b;
+    label B_c:
+    if (eqz(d)) goto B_b;
+    memory_copy(f, i32_wrap_i64(h), d);
+    label B_b:
+    (d + f)[0]:byte = 0;
+    a[0]:long@4 = (d = fn_212(c + 8, 111612, 1))[0]:long@4;
+    a[2]:int = d[2]:int;
+    d[0]:long@4 = 0L;
+    d[2]:int = 0;
+    if (c[19]:byte < 0) {
+      c[4]:int;
+      free(c[2]:int);
+    }
+    if (AtomicLoad(1853644) & 1) goto B_f;
+    if (eqz(fn_215(1853644))) goto B_f;
+    c[4]:int = 0;
+    c[1]:long = 0L;
+    fn_862(c + 20, 115773);
+    d = c + 8;
+    fn_919(d);
+    fn_918(d);
+    1853644[0]:short@1 = 257;
+    label B_f:
+    c[7]:byte = 1;
+    f = b[8];
+    if (eqz(f)) goto B_g;
+    b = b[7];
+    fn_212(
+      a,
+      select_if(select_if(1853620, 1853632, d = c[7]:ubyte & 1)[0]:int,
+                select_if(1853620, 1853632, d),
+                g = (e = select_if(1853631, 1853643, d)[0]:byte) < 0),
+      select_if(select_if(1853624, 1853636, d)[0]:int, e, g));
+    d = c + 8;
+    call_indirect(d, e = b[0], 17, (e[0])[7]:int);
+    fn_212(a,
+           select_if(c[2]:int, d, e = (d = c[19]:byte) < 0),
+           select_if(c[3]:int, d, e));
+    if (c[19]:byte < 0) {
+      c[4]:int;
+      free(c[2]:int);
+    }
+    if (f == 1) goto B_g;
+    d = b + (f << 2);
+    b = b + 4;
+    loop L_i {
+      fn_212(
+        a,
+        select_if(1853632[0]:int, 1853632, e = (f = 1853643[0]:byte) < 0),
+        select_if(1853636[0]:int, f, e));
+      f = c + 8;
+      call_indirect(f, e = b[0], 17, (e[0])[7]:int);
+      fn_212(a,
+             select_if(c[2]:int, f, e = (f = c[19]:byte) < 0),
+             select_if(c[3]:int, f, e));
+      if (c[19]:byte < 0) {
+        c[4]:int;
+        free(c[2]:int);
+      }
+      b = b + 4;
+      if (b != d) continue L_i;
+    }
+    label B_g:
+    fn_212(a, 111313, 1);
+    g_a = c + 32;
+    return ;
+  }
+  fn_225();
+  unreachable;
+}
+
+// Function 9908
+// Public source: SkSL::FunctionCall::clone(SkSL::Position) const | src/sksl/ir/SkSLFunctionCall.cpp | match: exact
+// Initial table slot: 2600
+function fn_9908(a:int, b:int_ptr):int { // func9908
+  var c:int = g_a - 48;
+  g_a = c;
+  var f:long = a[3]:long@4;
+  fn_2061(c + 8, a + 20);
+  a = a[10]:int;
+  var d:int = fn_245(44);
+  b = b[0];
+  c[10]:long@4 = 17179869184L;
+  c[9]:int = c + 28;
+  var e:int = c + 36;
+  fn_342(e, c + 16);
+  d[2]:int = 39;
+  d[1]:int = b;
+  d[7]:int = d + 20;
+  d[3]:long@4 = f;
+  d[0]:int = 935104;
+  d[8]:long@4 = 17179869184L;
+  fn_342(d + 28, e);
+  d[10]:int = select_if(a, d, a);
+  b = c[10]:int;
+  if (b) {
+    a = c[9]:int;
+    e = a + (b << 2);
+    loop L_b {
+      b = a[0]:int;
+      a[0]:int = 0;
+      if (b) { call_indirect(b, (b[0])[1]:int) }
+      a = a + 4;
+      if (a < e) continue L_b;
+    }
+  }
+  if (c[44]:ubyte & 1) { free_if_nonzero_208(c[9]:int) }
+  b = c[5]:int;
+  if (b) {
+    a = c[4]:int;
+    e = a + (b << 2);
+    loop L_f {
+      b = a[0]:int;
+      a[0]:int = 0;
+      if (b) { call_indirect(b, (b[0])[1]:int) }
+      a = a + 4;
+      if (a < e) continue L_f;
+    }
+  }
+  if (c[24]:ubyte & 1) { free_if_nonzero_208(c[4]:int) }
+  g_a = c + 48;
+  return d;
+}
+
+// Function 9909
+// Public source: SkFILEStream::seek(unsigned long) | src/core/SkStream.cpp | match: exact
+// Initial table slot: 24
+function fn_9909(a:int_ptr, b:int):int { // func9909
+  var c:int;
+  a[5] =
+    select_if(c = a[3], a = select_if(-1, a = a[4] + b, a < b), a > c);
+  return 1;
+}
+
+// Function 9910
+// Public source: SkSL::ChildCall::description(SkSL::OperatorPrecedence) const | src/sksl/ir/SkSLChildCall.cpp | match: close
+// Initial table slot: 2547
+function fn_9910(a:int, b:int_ptr, c:int) { // func9910
+  var f:int;
+  var g:int;
+  var e:int_ptr;
+  c = g_a - 32;
+  g_a = c;
+  var h:long = (b[4])[3]:long@4;
+  if (h < 9223372002495037440L) {
+    var i:long = h >> 32L;
+    var d:int = i32_wrap_i64(i);
+    if (h >= 47244640256L) {
+      e = d | 7;
+      f = allocate_or_abort_207(e + 1);
+      c[4]:int = e - 2147483647;
+      c[2]:int = f;
+      c[3]:int = d;
+      goto B_c;
+    }
+    c[19]:byte = i;
+    f = c + 8;
+    if (h < 4294967296L) goto B_b;
+    label B_c:
+    if (eqz(d)) goto B_b;
+    memory_copy(f, i32_wrap_i64(h), d);
+    label B_b:
+    (d + f)[0]:byte = 0;
+    a[0]:long@4 = (d = fn_212(c + 8, 111421, 6))[0]:long@4;
+    a[2]:int = d[2]:int;
+    d[0]:long@4 = 0L;
+    d[2]:int = 0;
+    if (c[19]:byte < 0) {
+      c[4]:int;
+      free(c[2]:int);
+    }
+    if (AtomicLoad(1853644) & 1) goto B_f;
+    if (eqz(fn_215(1853644))) goto B_f;
+    c[4]:int = 0;
+    c[1]:long = 0L;
+    fn_862(c + 20, 115773);
+    d = c + 8;
+    fn_919(d);
+    fn_918(d);
+    1853644[0]:short@1 = 257;
+    label B_f:
+    c[7]:byte = 1;
+    f = b[8];
+    if (eqz(f)) goto B_g;
+    b = b[7];
+    fn_212(
+      a,
+      select_if(select_if(1853620, 1853632, d = c[7]:ubyte & 1)[0]:int,
+                select_if(1853620, 1853632, d),
+                g = (e = select_if(1853631, 1853643, d)[0]:byte) < 0),
+      select_if(select_if(1853624, 1853636, d)[0]:int, e, g));
+    d = c + 8;
+    call_indirect(d, e = b[0], 17, (e[0])[7]:int);
+    fn_212(a,
+           select_if(c[2]:int, d, e = (d = c[19]:byte) < 0),
+           select_if(c[3]:int, d, e));
+    if (c[19]:byte < 0) {
+      c[4]:int;
+      free(c[2]:int);
+    }
+    if (f == 1) goto B_g;
+    d = b + (f << 2);
+    b = b + 4;
+    loop L_i {
+      fn_212(
+        a,
+        select_if(1853632[0]:int, 1853632, e = (f = 1853643[0]:byte) < 0),
+        select_if(1853636[0]:int, f, e));
+      f = c + 8;
+      call_indirect(f, e = b[0], 17, (e[0])[7]:int);
+      fn_212(a,
+             select_if(c[2]:int, f, e = (f = c[19]:byte) < 0),
+             select_if(c[3]:int, f, e));
+      if (c[19]:byte < 0) {
+        c[4]:int;
+        free(c[2]:int);
+      }
+      b = b + 4;
+      if (b != d) continue L_i;
+    }
+    label B_g:
+    fn_212(a, 111313, 1);
+    g_a = c + 32;
+    return ;
+  }
+  fn_225();
+  unreachable;
+}
+
+// Function 9911
+// Public source: SkSL::ChildCall::clone(SkSL::Position) const | src/sksl/ir/SkSLChildCall.cpp | match: exact
+// Initial table slot: 2546
+function fn_9911(a:int, b:int_ptr):int { // func9911
+  var e:int;
+  var c:int = g_a - 48;
+  g_a = c;
+  var f:long = a[3]:long@4;
+  fn_2061(c + 8, a + 20);
+  var d:int = fn_245(40);
+  a = b[0];
+  c[10]:long@4 = 17179869184L;
+  c[9]:int = c + 28;
+  b = c + 36;
+  fn_342(b, c + 16);
+  d[2]:int = 26;
+  d[1]:int = a;
+  d[7]:int = d + 20;
+  d[3]:long@4 = f;
+  d[0]:int = 935064;
+  d[8]:long@4 = 17179869184L;
+  fn_342(d + 28, b);
+  b = c[10]:int;
+  if (b) {
+    a = c[9]:int;
+    e = a + (b << 2);
+    loop L_b {
+      b = a[0]:int;
+      a[0]:int = 0;
+      if (b) { call_indirect(b, (b[0])[1]:int) }
+      a = a + 4;
+      if (a < e) continue L_b;
+    }
+  }
+  if (c[44]:ubyte & 1) { free_if_nonzero_208(c[9]:int) }
+  b = c[5]:int;
+  if (b) {
+    a = c[4]:int;
+    e = a + (b << 2);
+    loop L_f {
+      b = a[0]:int;
+      a[0]:int = 0;
+      if (b) { call_indirect(b, (b[0])[1]:int) }
+      a = a + 4;
+      if (a < e) continue L_f;
+    }
+  }
+  if (c[24]:ubyte & 1) { free_if_nonzero_208(c[4]:int) }
+  g_a = c + 48;
+  return d;
+}
+
+// Function 9912
+// Public source: SkSL::PostfixExpression::clone(SkSL::Position) const | src/sksl/ir/SkSLPostfixExpression.cpp | match: exact
+// Initial table slot: 2542
+function fn_9912(a:int, b:int_ptr):int { // func9912
+  var c:int_ptr;
+  var e:int;
+  var d:int_ptr = g_a - 16;
+  g_a = d;
+  d[3] = (e = (c = a[4]:int)[1]);
+  var f:int = (c[0])[6]:int;
+  d[2] = e;
+  c = call_indirect(c, d + 8, f);
+  e = a[20]:ubyte;
+  a = fn_245(24);
+  b = b[0];
+  a[3]:int = c[3];
+  a[2]:int = 44;
+  a[1]:int = b;
+  a[20]:byte = e;
+  a[4]:int = c;
+  a[0]:int = 935024;
+  g_a = d + 16;
+  return a;
+}
+
+// Function 9913
+// Public source: SkSL::PostfixExpression::description(SkSL::OperatorPrecedence) const | src/sksl/ir/SkSLPostfixExpression.cpp | match: exact
+// Initial table slot: 2543
+function fn_9913(a:int, b:int, c:int) { // func9913
+  var f:int;
+  var h:int_ptr;
+  var d:int = g_a - 96;
+  g_a = d;
+  d[63]:byte = (f = c < 3);
+  if (c > 2) goto B_a;
+  if (eqz(f)) goto B_a;
+  memory_copy(d + 52, 111612, f);
+  label B_a:
+  var e:int = d + 52;
+  (e | f)[0]:byte = 0;
+  var g:int = d + 40;
+  call_indirect(g, h = b[4]:int, 2, (h[0])[7]:int);
+  d[18]:int =
+    (e = fn_212(e,
+                select_if(d[10]:int, g, g = (e = d[51]:byte) < 0),
+                select_if(d[11]:int, e, g)))[2]:int;
+  d[8]:long = e[0]:long@4;
+  e[0]:long@4 = 0L;
+  e[2]:int = 0;
+  d[19]:byte = b[20]:ubyte;
+  fn_722(d + 20, d + 19);
+  b = d[6]:int;
+  if (b < 2147483640) {
+    g = d[5]:int;
+    if (b >= 11) {
+      h = b | 7;
+      e = allocate_or_abort_207(h + 1);
+      d[9]:int = h - 2147483647;
+      d[7]:int = e;
+      d[8]:int = b;
+      goto B_d;
+    }
+    d[39]:byte = b;
+    e = d + 28;
+    if (eqz(b)) goto B_c;
+    label B_d:
+    if (eqz(b)) goto B_c;
+    memory_copy(e, g, b);
+    label B_c:
+    (b + e)[0]:byte = 0;
+    d[22]:int =
+      (b = fn_212(d - -64,
+                  select_if(d[7]:int, d + 28, e = (b = d[39]:byte) < 0),
+                  select_if(d[8]:int, b, e)))[2]:int;
+    d[10]:long = b[0]:long@4;
+    b[0]:long@4 = 0L;
+    b[2]:int = 0;
+    d[15]:byte = f;
+    b = 0;
+    if (c <= 2) {
+      if (f) { memory_copy(d + 4, 111313, f) }
+      b = d[15]:ubyte;
+    }
+    c = d + 4;
+    (c | f)[0]:byte = 0;
+    a[0]:long@4 =
+      (b = fn_212(d + 80,
+                  select_if(d[1]:int, c, c = i32_extend8_s(b) < 0),
+                  select_if(d[2]:int, b & 255, c)))[0]:long@4;
+    a[2]:int = b[2]:int;
+    b[0]:long@4 = 0L;
+    b[2]:int = 0;
+    if (d[15]:byte < 0) {
+      d[3]:int;
+      free(d[1]:int);
+    }
+    if (d[91]:byte < 0) {
+      d[22]:int;
+      free(d[20]:int);
+    }
+    if (d[39]:byte < 0) {
+      d[9]:int;
+      free(d[7]:int);
+    }
+    if (d[75]:byte < 0) {
+      d[18]:int;
+      free(d[16]:int);
+    }
+    if (d[51]:byte < 0) {
+      d[12]:int;
+      free(d[10]:int);
+    }
+    if (d[63]:byte < 0) {
+      d[15]:int;
+      free(d[13]:int);
+    }
+    g_a = d + 96;
+    return ;
+  }
+  fn_225();
+  unreachable;
+}
+
+// Function 9914
+// Public source: SkSL::IndexExpression::clone(SkSL::Position) const | src/sksl/ir/SkSLIndexExpression.cpp | match: exact
+// Initial table slot: 2538
+function fn_9914(a:int_ptr, b:{ a:int, b:int }):int { // func9914
+  var e:int;
+  var c:int_ptr = g_a - 16;
+  g_a = c;
+  var d:{ a:int, b:int, c:int, d:int, e:int, f:int } = fn_245(24);
+  var g:int = b.a;
+  c[3] = (e = (b = a[4]).b);
+  var f:int = b.a[6]:int;
+  c[2] = e;
+  e = call_indirect(b, c + 8, f);
+  c[3] = (f = (b = a[5]).b);
+  var h:int = b.a[6]:int;
+  c[1] = f;
+  b = call_indirect(b, c + 4, h);
+  d.d = a[3];
+  d.c = 40;
+  d.b = g;
+  d.f = b;
+  d.e = e;
+  d.a = 934984;
+  g_a = c + 16;
+  return d;
+}
+
+// Function 9915
+// Public source: SkSL::IndexExpression::~IndexExpression() | match: likely
+// Initial table slot: 2537
+function fn_9915(a:int_ptr) { // func9915
+  var b:int_ptr = a[5];
+  a[5] = 0;
+  if (b) { call_indirect(b, (b[0])[1]:int) }
+  b = a[4];
+  a[4] = 0;
+  if (b) { call_indirect(b, (b[0])[1]:int) }
+  fn_606(a);
+}
+
+// Function 9916
+// Public source: SkSL::IndexExpression::~IndexExpression() | src/sksl/ir/SkSLIndexExpression.cpp | match: exact
+// Initial table slot: 2536
+function fn_9916(a:int_ptr):int { // func9916
+  var b:int_ptr = a[5];
+  a[5] = 0;
+  if (b) { call_indirect(b, (b[0])[1]:int) }
+  b = a[4];
+  a[4] = 0;
+  if (b) { call_indirect(b, (b[0])[1]:int) }
+  return a;
+}
+
+// Function 9917
+// Initial table slot: 23
+function fn_9917(a:int_ptr):int { // func9917
+  return a[5] - a[4]
+}
+
+// Function 9918
+// Public source: SkSL::IndexExpression::description(SkSL::OperatorPrecedence) const | src/sksl/ir/SkSLIndexExpression.cpp | match: exact
+// Initial table slot: 2539
+function fn_9918(a:int, b:int, c:int) { // func9918
+  var e:int_ptr;
+  c = g_a + -64;
+  g_a = c;
+  var d:int = c + 20;
+  call_indirect(d, e = b[4]:int, 2, (e[0])[7]:int);
+  c[10]:int = (d = fn_212(d, 70310, 1))[2]:int;
+  c[4]:long = d[0]:long@4;
+  d[0]:long@4 = 0L;
+  d[2]:int = 0;
+  d = c + 8;
+  call_indirect(d, b = b[5]:int, 17, (b[0]:int)[7]:int);
+  c[14]:int =
+    (b = fn_212(c + 32,
+                select_if(c[2]:int, d, d = (b = c[19]:byte) < 0),
+                select_if(c[3]:int, b, d)))[2]:int;
+  c[6]:long = b[0]:long@4;
+  b[0]:long@4 = 0L;
+  b[2]:int = 0;
+  a[0]:long@4 = (b = fn_212(c + 48, 70302, 1))[0]:long@4;
+  a[2]:int = b[2]:int;
+  b[0]:long@4 = 0L;
+  b[2]:int = 0;
+  if (c[59]:byte < 0) {
+    c[14]:int;
+    free(c[12]:int);
+  }
+  if (c[19]:byte < 0) {
+    c[4]:int;
+    free(c[2]:int);
+  }
+  if (c[43]:byte < 0) {
+    c[10]:int;
+    free(c[8]:int);
+  }
+  if (c[31]:byte < 0) {
+    c[7]:int;
+    free(c[5]:int);
+  }
+  g_a = c - -64;
+}
+
+// Function 9919
+// Public source: SkSL::TernaryExpression::clone(SkSL::Position) const | src/sksl/ir/SkSLTernaryExpression.cpp | match: exact
+// Initial table slot: 2534
+function fn_9919(a:{ a:int, b:int, c:int, d:int, e:int, f:int, g:int }, b:int_ptr):int { // func9919
+  var d:int_ptr;
+  var f:int;
+  var c:{ a:int, b:int, c:int, d:int } = g_a - 16;
+  g_a = c;
+  c.d = (f = (d = a.e)[1]);
+  var e:int = (d[0])[6]:int;
+  c.c = f;
+  f = call_indirect(d, c + 8, e);
+  c.d = (e = (d = a.f)[1]);
+  var g:int = (d[0])[6]:int;
+  c.b = e;
+  d = call_indirect(d, c + 4, g);
+  c.d = (e = (a = a.g).b);
+  g = a.a[6]:int;
+  c.a = e;
+  e = call_indirect(a, c, g);
+  a = fn_245(28);
+  b = b[0];
+  a.d = d[3];
+  a.c = 48;
+  a.b = b;
+  a.g = e;
+  a.f = d;
+  a.e = f;
+  a.a = 934944;
+  g_a = c + 16;
+  return a;
+}
+
+// Function 9920
+// Public source: SkSL::TernaryExpression::~TernaryExpression() | match: likely
+// Initial table slot: 2533
+function fn_9920(a:int_ptr) { // func9920
+  var b:int_ptr = a[6];
+  a[6] = 0;
+  if (b) { call_indirect(b, (b[0])[1]:int) }
+  b = a[5];
+  a[5] = 0;
+  if (b) { call_indirect(b, (b[0])[1]:int) }
+  b = a[4];
+  a[4] = 0;
+  if (b) { call_indirect(b, (b[0])[1]:int) }
+  fn_606(a);
+}
+
+// Function 9921
+// Public source: SkSL::TernaryExpression::~TernaryExpression() | src/sksl/ir/SkSLTernaryExpression.cpp | match: exact
+// Initial table slot: 2532
+function fn_9921(a:int_ptr):int { // func9921
+  var b:int_ptr = a[6];
+  a[6] = 0;
+  if (b) { call_indirect(b, (b[0])[1]:int) }
+  b = a[5];
+  a[5] = 0;
+  if (b) { call_indirect(b, (b[0])[1]:int) }
+  b = a[4];
+  a[4] = 0;
+  if (b) { call_indirect(b, (b[0])[1]:int) }
+  return a;
+}
+
+// Function 9922
+// Public source: SkSL::TernaryExpression::description(SkSL::OperatorPrecedence) const | src/sksl/ir/SkSLTernaryExpression.cpp | match: exact
+// Initial table slot: 2535
+function fn_9922(a:int, b:int, c:int) { // func9922
+  var e:int;
+  var h:int_ptr;
+  var g:int;
+  var d:int = g_a - 144;
+  g_a = d;
+  d[63]:byte = (e = c < 16);
+  g = c > 15;
+  if (g) goto B_a;
+  if (eqz(e)) goto B_a;
+  memory_copy(d + 52, 111612, e);
+  label B_a:
+  c = d + 52;
+  (c | e)[0]:byte = 0;
+  var f:int_ptr = d + 40;
+  call_indirect(f, h = b[4]:int, 15, (h[0])[7]:int);
+  d[18]:int =
+    (c = fn_212(c,
+                select_if(d[10]:int, f, f = (c = d[51]:byte) < 0),
+                select_if(d[11]:int, c, f)))[2]:int;
+  d[8]:long = c[0]:long@4;
+  c[0]:long@4 = 0L;
+  c[2]:int = 0;
+  d[22]:int = (c = fn_212(d - -64, 114960, 3))[2]:int;
+  d[10]:long = c[0]:long@4;
+  c[0]:long@4 = 0L;
+  c[2]:int = 0;
+  c = d + 28;
+  call_indirect(c, f = b[5]:int, 15, (f[0])[7]:int);
+  d[26]:int =
+    (c = fn_212(d + 80,
+                select_if(d[7]:int, c, f = (c = d[39]:byte) < 0),
+                select_if(d[8]:int, c, f)))[2]:int;
+  d[12]:long = c[0]:long@4;
+  c[0]:long@4 = 0L;
+  c[2]:int = 0;
+  d[30]:int = (c = fn_212(d + 96, 115623, 3))[2]:int;
+  d[14]:long = c[0]:long@4;
+  c[0]:long@4 = 0L;
+  c[2]:int = 0;
+  c = d + 16;
+  call_indirect(c, b = b[6]:int, 15, (b[0]:int)[7]:int);
+  d[34]:int =
+    (c = (b = fn_212(d + 112,
+                     select_if(d[4]:int, c, c = (b = d[27]:byte) < 0),
+                     select_if(d[5]:int, b, c))) +
+         8)[0]:int;
+  d[16]:long = b[0]:long@4;
+  b[0]:long@4 = 0L;
+  c[0]:int = 0;
+  d[15]:byte = e;
+  b = 0;
+  if (eqz(g)) {
+    if (e) { memory_copy(d + 4, 111313, e) }
+    c = d[2]:int;
+    b = d[15]:ubyte;
+  }
+  (e | (g = d + 4))[0]:byte = 0;
+  a[0]:long@4 =
+    (b = fn_212(d + 128,
+                select_if(d[1]:int, g, e = i32_extend8_s(b) < 0),
+                select_if(c, b & 255, e)))[0]:long@4;
+  a[2]:int = b[2]:int;
+  b[0]:long@4 = 0L;
+  b[2]:int = 0;
+  if (d[15]:byte < 0) {
+    d[3]:int;
+    free(d[1]:int);
+  }
+  if (d[139]:byte < 0) {
+    d[34]:int;
+    free(d[32]:int);
+  }
+  if (d[27]:byte < 0) {
+    d[6]:int;
+    free(d[4]:int);
+  }
+  if (d[123]:byte < 0) {
+    d[30]:int;
+    free(d[28]:int);
+  }
+  if (d[107]:byte < 0) {
+    d[26]:int;
+    free(d[24]:int);
+  }
+  if (d[39]:byte < 0) {
+    d[9]:int;
+    free(d[7]:int);
+  }
+  if (d[91]:byte < 0) {
+    d[22]:int;
+    free(d[20]:int);
+  }
+  if (d[75]:byte < 0) {
+    d[18]:int;
+    free(d[16]:int);
+  }
+  if (d[51]:byte < 0) {
+    d[12]:int;
+    free(d[10]:int);
+  }
+  if (d[63]:byte < 0) {
+    d[15]:int;
+    free(d[13]:int);
+  }
+  g_a = d + 144;
+}
+
+// Function 9923
+// Public source: SkSL::DiscardStatement::description() const | src/sksl/ir/SkSLDiscardStatement.cpp | match: exact
+// Initial table slot: 2531
+function fn_9923(a:int, b:int) { // func9923
+  a[8]:byte = 0;
+  a[0]:long@4 = 4279671308514716004L;
+  a[11]:byte = 8;
+}
+
+// Function 9924
+// Public source: SkSL::remove_break_statements(std::__2::unique_ptr<SkSL::Statement, std::__2::default_delete<SkSL::Statement>>&)::RemoveBreaksWriter::visitStatementPtr(std::__2::unique_ptr<SkSL::Statement, std::__2::default_delete<SkSL::Statement>>&) | src/sksl/ir/SkSLSwitchStatement.cpp | match: exact
+// Initial table slot: 2529
+function fn_9924(a:int_ptr, b:int_ptr):int { // func9924
+  return {
+           var c:int = b[0];
+           if (c[2]:int == 13) {
+             c = fn_245(12);
+             c[1]:long@4 = 85916123135L;
+             c[0]:int = 935440;
+             a = b[0];
+             b[0] = c;
+             0;
+             if (eqz(a)) goto B_a;
+             call_indirect(a, (a[0])[1]:int);
+             return 0;
+           }
+           call_indirect(a, c, (a[0])[3]:int);
+           label B_a:
+         }
+}
+
+// Function 9925
+// Initial table slot: 30
+function fn_9925(a:int_ptr):int { // func9925
+  var b:{ a:int, b:int, c:int, d:int, e:int, f:int } = allocate_or_abort_207(24);
+  var e:int = a[1];
+  var c:int = a[2];
+  if (c) { AtomicRmw(c, 1) }
+  var d:int = a[4];
+  b.d = (a = a[3]);
+  b.c = c;
+  b.b = e;
+  b.a = 908724;
+  b.f = (a = select_if(a, d, a < d));
+  b.e = a;
+  return b;
+}
+
+// Function 9926
+// Public source: SkSL::SwitchStatement::description() const | src/sksl/ir/SkSLSwitchStatement.cpp | match: exact
+// Initial table slot: 2525
+function fn_9926(a:int, b:int) { // func9926
+  var e:int_ptr;
+  var c:int = g_a + -64;
+  g_a = c;
+  var d:int = c + 20;
+  call_indirect(d, e = b[3]:int, 17, (e[0])[7]:int);
+  c[10]:int = (d = fn_260(d, 111545, 8))[2]:int;
+  c[4]:long = d[0]:long@4;
+  d[0]:long@4 = 0L;
+  d[2]:int = 0;
+  c[14]:int = (d = fn_212(c + 32, 115947, 2))[2]:int;
+  c[6]:long = d[0]:long@4;
+  d[0]:long@4 = 0L;
+  d[2]:int = 0;
+  d = c + 8;
+  call_indirect(d, b = b[4]:int, (b[0]:int)[2]:int);
+  a[0]:long@4 =
+    (b = fn_212(c + 48,
+                select_if(c[2]:int, d, d = (b = c[19]:byte) < 0),
+                select_if(c[3]:int, b, d)))[0]:long@4;
+  a[2]:int = b[2]:int;
+  b[0]:long@4 = 0L;
+  b[2]:int = 0;
+  if (c[19]:byte < 0) {
+    c[4]:int;
+    free(c[2]:int);
+  }
+  if (c[59]:byte < 0) {
+    c[14]:int;
+    free(c[12]:int);
+  }
+  if (c[43]:byte < 0) {
+    c[10]:int;
+    free(c[8]:int);
+  }
+  if (c[31]:byte < 0) {
+    c[7]:int;
+    free(c[5]:int);
+  }
+  g_a = c - -64;
+}
+
+// Function 9927
+// Public source: SkSL::Transform::HoistSwitchVarDeclarationsAtTopLevel(SkSL::Context const&, skia_private::STArray<2, std::__2::unique_ptr<SkSL::Statement, std::__2::default_delete<SkSL::Statement>>, true>&, SkSL::SymbolTable&, SkSL::Position)::HoistSwitchVarDeclsVisitor::~HoistSwitchVarDeclsVisitor() | match: likely
+// Initial table slot: 2517
+function fn_9927(a:int) { // func9927
+  a[0]:int = 934788;
+  if (a[16]:ubyte & 1) { free_if_nonzero_208(a[2]:int) }
+  free(a);
+}
+
+// Function 9928
+// Public source: SkSL::Transform::HoistSwitchVarDeclarationsAtTopLevel(SkSL::Context const&, skia_private::STArray<2, std::__2::unique_ptr<SkSL::Statement, std::__2::default_delete<SkSL::Statement>>, true>&, SkSL::SymbolTable&, SkSL::Position)::HoistSwitchVarDeclsVisitor::~HoistSwitchVarDeclsVisitor() | src/sksl/transform/SkSLHoistSwitchVarDeclarationsAtTopLevel.cpp | match: exact
+// Initial table slot: 2516
+function fn_9928(a:int):int { // func9928
+  a[0]:int = 934788;
+  if (a[16]:ubyte & 1) { free_if_nonzero_208(a[2]:int) }
+  return a;
+}
+
+// Function 9929
+// Public source: SkSL::Transform::HoistSwitchVarDeclarationsAtTopLevel(SkSL::Context const&, skia_private::STArray<2, std::__2::unique_ptr<SkSL::Statement, std::__2::default_delete<SkSL::Statement>>, true>&, SkSL::SymbolTable&, SkSL::Position)::HoistSwitchVarDeclsVisitor::visitStatementPtr(std::__2::unique_ptr<SkSL::Statement, std::__2::default_delete<SkSL::Statement>>&) | src/sksl/transform/SkSLHoistSwitchVarDeclarationsAtTopLevel.cpp | match: exact
+// Initial table slot: 2519
+function fn_9929(a:int_ptr, b:int_ptr):int { // func9929
+  var e:int_ptr;
+  var d:int;
+  var c:int_ptr = g_a - 16;
+  g_a = c;
+  e = b[0];
+  br_table[B_c, B_a, B_a, B_a, B_a, B_a, B_a, B_a, B_a, B_a, B_a, B_d, B_b, ..B_a](
+    e[2] - 12);
+  label B_d:
+  d = call_indirect(a, e, (a[0])[3]:int);
+  goto B_a;
+  label B_c:
+  if (e[9] == 1) goto B_a;
+  d = call_indirect(a, e, (a[0])[3]:int);
+  goto B_a;
+  label B_b:
+  c[3] = b;
+  fn_403(a + 8, c + 12);
+  label B_a:
+  g_a = c + 16;
+  return d;
+}
+
+// Function 9930
+// Public source: SkSL::SwitchCase::description() const | src/sksl/ir/SkSLSwitchCase.cpp | match: exact
+// Initial table slot: 2515
+function fn_9930(a:int, b:int) { // func9930
+  var d:int;
+  var c:int = g_a + -64;
+  g_a = c;
+  if (eqz(b[12]:ubyte)) {
+    d = c + 20;
+    fn_1142(d, b[2]:long);
+    c[10]:int = (d = fn_260(d, 114702, 5))[2]:int;
+    c[4]:long = d[0]:long@4;
+    d[0]:long@4 = 0L;
+    d[2]:int = 0;
+    c[14]:int = (d = fn_212(c + 32, 126286, 3))[2]:int;
+    c[6]:long = d[0]:long@4;
+    d[0]:long@4 = 0L;
+    d[2]:int = 0;
+    d = c + 8;
+    call_indirect(d, b = b[6]:int, (b[0]:int)[2]:int);
+    a[0]:long@4 =
+      (b = fn_212(c + 48,
+                  select_if(c[2]:int, d, d = (b = c[19]:byte) < 0),
+                  select_if(c[3]:int, b, d)))[0]:long@4;
+    a[2]:int = b[2]:int;
+    b[0]:long@4 = 0L;
+    b[2]:int = 0;
+    if (c[19]:byte < 0) {
+      c[4]:int;
+      free(c[2]:int);
+    }
+    if (c[59]:byte < 0) {
+      c[14]:int;
+      free(c[12]:int);
+    }
+    if (c[43]:byte < 0) {
+      c[10]:int;
+      free(c[8]:int);
+    }
+    if (c[31]:byte >= 0) goto B_a;
+    c[7]:int;
+    free(c[5]:int);
+    goto B_a;
+  }
+  d = c + 48;
+  call_indirect(d, b = b[6]:int, (b[0]:int)[2]:int);
+  a[0]:long@4 = (b = fn_260(d, 126279, 10))[0]:long@4;
+  a[2]:int = b[2]:int;
+  b[0]:long@4 = 0L;
+  b[2]:int = 0;
+  if (c[59]:byte >= 0) goto B_a;
+  c[14]:int;
+  free(c[12]:int);
+  label B_a:
+  g_a = c - -64;
+}
+
+// Function 9931
+// Initial table slot: 21
+function fn_9931(a:int_ptr):int { // func9931
+  a[5] = a[4];
+  return 1;
+}
+
+// Function 9932
+// Public source: SkSL::DoStatement::description() const | src/sksl/ir/SkSLDoStatement.cpp | match: exact
+// Initial table slot: 2512
+function fn_9932(a:int, b:int) { // func9932
+  var e:int_ptr;
+  var c:int = g_a - 80;
+  g_a = c;
+  var d:int = c + 20;
+  call_indirect(d, e = b[3]:int, (e[0])[2]:int);
+  c[10]:int = (d = fn_260(d, 114346, 3))[2]:int;
+  c[4]:long = d[0]:long@4;
+  d[0]:long@4 = 0L;
+  d[2]:int = 0;
+  c[14]:int = (d = fn_212(c + 32, 111559, 8))[2]:int;
+  c[6]:long = d[0]:long@4;
+  d[0]:long@4 = 0L;
+  d[2]:int = 0;
+  d = c + 8;
+  call_indirect(d, b = b[4]:int, 17, (b[0]:int)[7]:int);
+  c[18]:int =
+    (b = fn_212(c + 48,
+                select_if(c[2]:int, d, d = (b = c[19]:byte) < 0),
+                select_if(c[3]:int, b, d)))[2]:int;
+  c[8]:long = b[0]:long@4;
+  b[0]:long@4 = 0L;
+  b[2]:int = 0;
+  a[0]:long@4 = (b = fn_212(c - -64, 104737, 2))[0]:long@4;
+  a[2]:int = b[2]:int;
+  b[0]:long@4 = 0L;
+  b[2]:int = 0;
+  if (c[75]:byte < 0) {
+    c[18]:int;
+    free(c[16]:int);
+  }
+  if (c[19]:byte < 0) {
+    c[4]:int;
+    free(c[2]:int);
+  }
+  if (c[59]:byte < 0) {
+    c[14]:int;
+    free(c[12]:int);
+  }
+  if (c[43]:byte < 0) {
+    c[10]:int;
+    free(c[8]:int);
+  }
+  if (c[31]:byte < 0) {
+    c[7]:int;
+    free(c[5]:int);
+  }
+  g_a = c + 80;
+}
+
+// Function 9933
+// Public source: SkSL::hoist_vardecl_symbols_into_outer_scope(SkSL::Context const&, SkSL::Block const&, SkSL::SymbolTable*, SkSL::SymbolTable*)::SymbolHoister::visitStatement(SkSL::Statement const&) | src/sksl/ir/SkSLForStatement.cpp | match: exact
+// Initial table slot: 2509
+function fn_9933(a:int_ptr, b:int_ptr):int { // func9933
+  if (b[2] == 24) {
+    fn_3414(a[2], a[3], b[3], a[1]);
+    return 0;
+  }
+  return fn_451(a, b);
+}
+
+// Function 9934
+// Public source: SkSL::ForStatement::~ForStatement() | match: likely
+// Initial table slot: 2505
+function fn_9934(a:int_ptr) { // func9934
+  var b:int_ptr = a[11];
+  a[11] = 0;
+  if (b) { free(b) }
+  b = a[10];
+  a[10] = 0;
+  if (b) { call_indirect(b, (b[0])[1]:int) }
+  b = a[9];
+  a[9] = 0;
+  if (b) { call_indirect(b, (b[0])[1]:int) }
+  b = a[8];
+  a[8] = 0;
+  if (b) { call_indirect(b, (b[0])[1]:int) }
+  b = a[7];
+  a[7] = 0;
+  if (b) { call_indirect(b, (b[0])[1]:int) }
+  b = a[6];
+  a[6] = 0;
+  if (b) { free(fn_646(b)) }
+  fn_606(a);
+}
+
+// Function 9935
+// Public source: SkSL::ForStatement::~ForStatement() | src/sksl/ir/SkSLForStatement.cpp | match: exact
+// Initial table slot: 2504
+function fn_9935(a:int_ptr):int { // func9935
+  var b:int_ptr = a[11];
+  a[11] = 0;
+  if (b) { free(b) }
+  b = a[10];
+  a[10] = 0;
+  if (b) { call_indirect(b, (b[0])[1]:int) }
+  b = a[9];
+  a[9] = 0;
+  if (b) { call_indirect(b, (b[0])[1]:int) }
+  b = a[8];
+  a[8] = 0;
+  if (b) { call_indirect(b, (b[0])[1]:int) }
+  b = a[7];
+  a[7] = 0;
+  if (b) { call_indirect(b, (b[0])[1]:int) }
+  b = a[6];
+  a[6] = 0;
+  if (b) { free(fn_646(b)) }
+  return a;
+}
+
+// Function 9936
+// Public source: SkSL::ForStatement::description() const | src/sksl/ir/SkSLForStatement.cpp | match: exact
+// Initial table slot: 2506
+function fn_9936(a:int, b:int) { // func9936
+  var d:int_ptr;
+  var e:int;
+  var c:int = g_a - 32;
+  g_a = c;
+  a[11]:byte = 5;
+  a[5]:byte = 0;
+  a[0]:int@1 = d_0123456789ABCDEF0123456789ab[110499]:int@1;
+  a[4]:byte = d_0123456789ABCDEF0123456789ab[110503]:ubyte;
+  d = b[7]:int;
+  if (d) {
+    e = c + 16;
+    call_indirect(e, d, (d[0])[2]:int);
+    fn_212(a,
+           select_if(c[4]:int, e, e = (d = c[27]:byte) < 0),
+           select_if(c[5]:int, d, e));
+    if (c[27]:byte >= 0) goto B_a;
+    c[6]:int;
+    free(c[4]:int);
+    goto B_a;
+  }
+  fn_212(a, 104767, 1);
+  label B_a:
+  fn_212(a, 115968, 1);
+  d = b[8]:int;
+  if (eqz(d)) goto B_c;
+  e = c + 16;
+  call_indirect(e, d, 17, (d[0])[7]:int);
+  fn_212(a,
+         select_if(c[4]:int, e, e = (d = c[27]:byte) < 0),
+         select_if(c[5]:int, d, e));
+  if (c[27]:byte >= 0) goto B_c;
+  c[6]:int;
+  free(c[4]:int);
+  label B_c:
+  fn_212(a, 115514, 2);
+  d = b[9]:int;
+  if (eqz(d)) goto B_d;
+  e = c + 16;
+  call_indirect(e, d, 17, (d[0])[7]:int);
+  fn_212(a,
+         select_if(c[4]:int, e, e = (d = c[27]:byte) < 0),
+         select_if(c[5]:int, d, e));
+  if (c[27]:byte >= 0) goto B_d;
+  c[6]:int;
+  free(c[4]:int);
+  label B_d:
+  d = c + 4;
+  call_indirect(d, b = b[10]:int, (b[0]:int)[2]:int);
+  c[6]:int = (b = fn_260(d, 115947, 2))[2]:int;
+  c[2]:long = b[0]:long@4;
+  b[0]:long@4 = 0L;
+  b[2]:int = 0;
+  fn_212(a,
+         select_if(c[4]:int, c + 16, b = (a = c[27]:byte) < 0),
+         select_if(c[5]:int, a, b));
+  if (c[27]:byte < 0) {
+    c[6]:int;
+    free(c[4]:int);
+  }
+  if (c[15]:byte < 0) {
+    c[3]:int;
+    free(c[1]:int);
+  }
+  g_a = c + 32;
+}
+
+// Function 9937
+// Public source: SkFILEStream::isAtEnd() const | src/core/SkStream.cpp | match: exact
+// Initial table slot: 20
+function fn_9937(a:int_ptr):int { // func9937
+  var b:int = 1;
+  var c:int = a[5];
+  return if (c != a[3]) { fn_5432(a[1]) <= c } else { 1 }
+}
+
+// Function 9938
+// Public source: SkSL::IfStatement::~IfStatement() | match: likely
+// Initial table slot: 2502
+function fn_9938(a:int_ptr) { // func9938
+  var b:int_ptr = a[5];
+  a[5] = 0;
+  if (b) { call_indirect(b, (b[0])[1]:int) }
+  b = a[4];
+  a[4] = 0;
+  if (b) { call_indirect(b, (b[0])[1]:int) }
+  b = a[3];
+  a[3] = 0;
+  if (b) { call_indirect(b, (b[0])[1]:int) }
+  fn_606(a);
+}
+
+// Function 9939
+// Public source: SkSL::IfStatement::~IfStatement() | src/sksl/ir/SkSLIfStatement.cpp | match: exact
+// Initial table slot: 2501
+function fn_9939(a:int_ptr):int { // func9939
+  var b:int_ptr = a[5];
+  a[5] = 0;
+  if (b) { call_indirect(b, (b[0])[1]:int) }
+  b = a[4];
+  a[4] = 0;
+  if (b) { call_indirect(b, (b[0])[1]:int) }
+  b = a[3];
+  a[3] = 0;
+  if (b) { call_indirect(b, (b[0])[1]:int) }
+  return a;
+}
+
+// Function 9940
+// Public source: SkSL::IfStatement::description() const | src/sksl/ir/SkSLIfStatement.cpp | match: exact
+// Initial table slot: 2503
+function fn_9940(a:int, b:int) { // func9940
+  var e:int_ptr;
+  var c:int = g_a - 80;
+  g_a = c;
+  a[0]:long@4 = 0L;
+  a[2]:int = 0;
+  var d:int = c + 20;
+  call_indirect(d, e = b[3]:int, 17, (e[0])[7]:int);
+  c[10]:int = (d = fn_260(d, 111554, 4))[2]:int;
+  c[4]:long = d[0]:long@4;
+  d[0]:long@4 = 0L;
+  d[2]:int = 0;
+  c[14]:int = (d = fn_212(c + 32, 115947, 2))[2]:int;
+  c[6]:long = d[0]:long@4;
+  d[0]:long@4 = 0L;
+  d[2]:int = 0;
+  d = c + 8;
+  call_indirect(d, e = b[4]:int, (e[0])[2]:int);
+  c[18]:int =
+    (d = fn_212(c + 48,
+                select_if(c[2]:int, d, e = (d = c[19]:byte) < 0),
+                select_if(c[3]:int, d, e)))[2]:int;
+  c[8]:long = d[0]:long@4;
+  d[0]:long@4 = 0L;
+  d[2]:int = 0;
+  fn_212(a,
+         select_if(c[16]:int, c - -64, e = (d = c[75]:byte) < 0),
+         select_if(c[17]:int, d, e));
+  if (c[75]:byte < 0) {
+    c[18]:int;
+    free(c[16]:int);
+  }
+  if (c[19]:byte < 0) {
+    c[4]:int;
+    free(c[2]:int);
+  }
+  if (c[59]:byte < 0) {
+    c[14]:int;
+    free(c[12]:int);
+  }
+  if (c[43]:byte < 0) {
+    c[10]:int;
+    free(c[8]:int);
+  }
+  if (c[31]:byte < 0) {
+    c[7]:int;
+    free(c[5]:int);
+  }
+  b = b[5]:int;
+  if (eqz(b)) goto B_f;
+  d = c + 48;
+  call_indirect(d, b, (b[0]:int)[2]:int);
+  c[18]:int = (b = fn_260(d, 114695, 6))[2]:int;
+  c[8]:long = b[0]:long@4;
+  b[0]:long@4 = 0L;
+  b[2]:int = 0;
+  fn_212(a,
+         select_if(c[16]:int, c - -64, b = (a = c[75]:byte) < 0),
+         select_if(c[17]:int, a, b));
+  if (c[75]:byte < 0) {
+    c[18]:int;
+    free(c[16]:int);
+  }
+  if (c[59]:byte >= 0) goto B_f;
+  c[14]:int;
+  free(c[12]:int);
+  label B_f:
+  g_a = c + 80;
+}
+
+// Function 9941
+// Public source: SkSL::StructDefinition::description() const | src/sksl/ir/SkSLStructDefinition.cpp | match: exact
+// Initial table slot: 2500
+function fn_9941(a:int, b:int) { // func9941
+  var g:long;
+  var e:int_ptr;
+  var c:int = g_a - 32;
+  g_a = c;
+  a[11]:byte = 7;
+  a[7]:byte = 0;
+  a[0]:int@1 = d_0123456789ABCDEF0123456789ab[113159]:int@1;
+  a[3]:int@1 = d_0123456789ABCDEF0123456789ab[113162]:int@1;
+  fn_212(a, i32_wrap_i64(g = (b[3]:int)[3]:long@4), i32_wrap_i64(g >> 32L));
+  fn_212(a, 114076, 3);
+  call_indirect(c + 24, b = b[3]:int, (b[0]:int)[18]:int);
+  var f:int = c[7]:int;
+  if (f) {
+    b = c[6]:int;
+    f = b + f * 72;
+    loop L_b {
+      var d:int = c + 12;
+      fn_5472(d, b + 4);
+      fn_212(a,
+             select_if(c[3]:int, d, e = (d = c[23]:byte) < 0),
+             select_if(c[4]:int, d, e));
+      if (c[23]:byte < 0) {
+        c[5]:int;
+        free(c[3]:int);
+      }
+      d = c + 12;
+      fn_1533(d, b + 56);
+      fn_212(a,
+             select_if(c[3]:int, d, e = (d = c[23]:byte) < 0),
+             select_if(c[4]:int, d, e));
+      if (c[23]:byte < 0) {
+        c[5]:int;
+        free(c[3]:int);
+      }
+      fn_442(a, 32);
+      d = c + 12;
+      call_indirect(d, e = b[17]:int, (e[0])[2]:int);
+      fn_212(a,
+             select_if(c[3]:int, d, e = (d = c[23]:byte) < 0),
+             select_if(c[4]:int, d, e));
+      if (c[23]:byte < 0) {
+        c[5]:int;
+        free(c[3]:int);
+      }
+      fn_442(a, 32);
+      fn_212(a, i32_wrap_i64(g = b[15]:long@4), i32_wrap_i64(g >> 32L));
+      fn_212(a, 115514, 2);
+      b = b + 72;
+      if (b != f) continue L_b;
+    }
+  }
+  fn_212(a, 80439, 2);
+  g_a = c + 32;
+}
+
+// Function 9942
+// Public source: SkSL::Block::~Block() | match: likely
+// Initial table slot: 2496
+function fn_9942(a:int) { // func9942
+  var b:int_ptr;
+  var c:int_ptr = a[7]:int;
+  if (c) {
+    b = a[6]:int;
+    var d:int = b + (c << 2);
+    loop L_b {
+      c = b[0];
+      b[0] = 0;
+      if (c) { call_indirect(c, (c[0])[1]:int) }
+      b = b + 4;
+      if (b < d) continue L_b;
+    }
+  }
+  if (a[32]:ubyte & 1) { free_if_nonzero_208(a[6]:int) }
+  b = a[3]:int;
+  a[3]:int = 0;
+  if (b) { free(fn_646(b)) }
+  fn_606(a);
+}
+
+// Function 9943
+// Public source: SkSL::Block::~Block() | src/sksl/ir/SkSLBlock.cpp | match: exact
+// Initial table slot: 2495
+function fn_9943(a:int):int { // func9943
+  var b:int_ptr;
+  var c:int_ptr = a[7]:int;
+  if (c) {
+    b = a[6]:int;
+    var d:int = b + (c << 2);
+    loop L_b {
+      c = b[0];
+      b[0] = 0;
+      if (c) { call_indirect(c, (c[0])[1]:int) }
+      b = b + 4;
+      if (b < d) continue L_b;
+    }
+  }
+  if (a[32]:ubyte & 1) { free_if_nonzero_208(a[6]:int) }
+  b = a[3]:int;
+  a[3]:int = 0;
+  if (b) { free(fn_646(b)) }
+  return a;
+}
+
+// Function 9944
+// Public source: SkSL::Block::isEmpty() const | src/sksl/ir/SkSLBlock.cpp | match: exact
+// Initial table slot: 2498
+function fn_9944(a:int_ptr):int { // func9944
+  var c:int_ptr;
+  var b:int = a[7];
+  if (eqz(b)) { return 1 }
+  a = a[6];
+  b = a + (b << 2);
+  loop L_b {
+    c = a[0];
+    c = call_indirect(c, (c[0])[3]:int);
+    if (c) {
+      a = a + 4;
+      if (a != b) continue L_b;
+    }
+  }
+  return c;
+}
+
+// Function 9945
+// Public source: SkSL::Block::description() const | src/sksl/ir/SkSLBlock.cpp | match: exact
+// Initial table slot: 2497
+function fn_9945(a:int, b:int_ptr) { // func9945
+  var e:int_ptr;
+  var d:int_ptr;
+  var g:int_ptr;
+  var f:int;
+  var c:int = g_a - 16;
+  g_a = c;
+  a[0]:long@4 = 0L;
+  a[2]:int = 0;
+  f = {
+        if (b[9] == 1) goto B_b;
+        f = b[7];
+        if (eqz(f)) goto B_b;
+        d = b[6];
+        f = d + (f << 2);
+        loop L_c {
+          e = d[0];
+          if (call_indirect(e, (e[0])[3]:int)) {
+            if (f != (d = d + 4)) continue L_c;
+            goto B_b;
+          }
+        }
+        126299;
+        goto B_a;
+        label B_b:
+        fn_212(a, 24235, 1);
+        116094;
+        label B_a:
+      }
+  e = b[7];
+  if (e) {
+    d = b[6];
+    b = d + (e << 2);
+    loop L_f {
+      fn_212(a, 126299, 1);
+      e = c + 4;
+      call_indirect(e, g = d[0], (g[0])[2]:int);
+      fn_212(a,
+             select_if(c[1]:int, e, g = (e = c[15]:byte) < 0),
+             select_if(c[2]:int, e, g));
+      if (c[15]:byte < 0) {
+        c[3]:int;
+        free(c[1]:int);
+      }
+      d = d + 4;
+      if (d != b) continue L_f;
+    }
+  }
+  fn_212(a, f, fn_218(f));
+  g_a = c + 16;
+}
+
+// Function 9946
+// Initial table slot: 18
+function fn_9946(a:int_ptr, b:int, c:int):int { // func9946
+  var f:int;
+  var d:int_ptr;
+  c = select_if(c, d = a[3] - (f = a[5]), c < d);
+  if (b) {
+    var e:int = (a[1])[15]:int;
+    if (e < 0) {
+      1870720[0]:int = 8;
+      e = -1;
+    }
+    c = if (e < 0) {
+          -1
+        } else {
+          d = g_a - 16;
+          g_a = d;
+          d[3] = c;
+          d[2] = b;
+          b = host_Xa(e, d + 8, 1, i64_extend_i32_u(f), d + 4);
+          b = if (b) {
+                1870720[0]:int = b;
+                -1;
+              } else {
+                0
+              }
+          c = d[1];
+          g_a = d + 16;
+          select_if(-1, b = select_if(-1, c, b), b < 0);
+        }
+  }
+  if (c == -1) { return 0 }
+  a[5] = a[5] + c;
+  return c;
+}
+
+// Function 9947
+// Public source: SkSL::FunctionDefinition::description() const | src/sksl/ir/SkSLFunctionDefinition.cpp | match: exact
+// Initial table slot: 2494
+function fn_9947(a:int, b:int) { // func9947
+  var c:int = g_a - 48;
+  g_a = c;
+  var d:int = c + 20;
+  fn_461(d, b[3]:int);
+  c[10]:int = (d = fn_212(d, 115968, 1))[2]:int;
+  c[4]:long = d[0]:long@4;
+  d[0]:long@4 = 0L;
+  d[2]:int = 0;
+  d = c + 8;
+  call_indirect(d, b = b[4]:int, (b[0]:int)[2]:int);
+  a[0]:long@4 =
+    (b = fn_212(c + 32,
+                select_if(c[2]:int, d, d = (b = c[19]:byte) < 0),
+                select_if(c[3]:int, b, d)))[0]:long@4;
+  a[2]:int = b[2]:int;
+  b[0]:long@4 = 0L;
+  b[2]:int = 0;
+  if (c[19]:byte < 0) {
+    c[4]:int;
+    free(c[2]:int);
+  }
+  if (c[43]:byte < 0) {
+    c[10]:int;
+    free(c[8]:int);
+  }
+  if (c[31]:byte < 0) {
+    c[7]:int;
+    free(c[5]:int);
+  }
+  g_a = c + 48;
+}
+
+// Function 9948
+// Public source: SkSL::FunctionDefinition::Convert(SkSL::Context const&, SkSL::Position, SkSL::FunctionDeclaration const&, std::__2::unique_ptr<SkSL::Statement, std::__2::default_delete<SkSL::Statement>>)::Finalizer::~Finalizer() | match: likely
+// Initial table slot: 2486
+function fn_9948(a:int_ptr) { // func9948
+  a[0] = 934556;
+  var b:int_ptr = a[5];
+  if (b) {
+    loop L_b {
+      let t0 = b[0];
+      free(b);
+      b = t0;
+      if (b) continue L_b;
+    }
+  }
+  free(a);
+}
+
+// Function 9949
+// Public source: SkSL::FunctionDefinition::Convert(SkSL::Context const&, SkSL::Position, SkSL::FunctionDeclaration const&, std::__2::unique_ptr<SkSL::Statement, std::__2::default_delete<SkSL::Statement>>)::Finalizer::~Finalizer() | src/sksl/ir/SkSLFunctionDefinition.cpp | match: exact
+// Initial table slot: 2485
+function fn_9949(a:int_ptr):int { // func9949
+  a[0] = 934556;
+  var b:int_ptr = a[5];
+  if (b) {
+    loop L_b {
+      let t0 = b[0];
+      free(b);
+      b = t0;
+      if (b) continue L_b;
+    }
+  }
+  a[5] = 0;
+  return a;
+}
+
+// Function 9950
+// Public source: SkSL::ExpressionStatement::description() const | src/sksl/ir/SkSLExpressionStatement.cpp | match: exact
+// Initial table slot: 2484
+function fn_9950(a:int, b:int) { // func9950
+  var c:int = g_a - 16;
+  g_a = c;
+  var d:int = c + 4;
+  call_indirect(d, b = b[3]:int, 18, (b[0]:int)[7]:int);
+  a[0]:long@4 = (b = fn_212(d, 104767, 1))[0]:long@4;
+  a[2]:int = b[2]:int;
+  b[0]:long@4 = 0L;
+  b[2]:int = 0;
+  if (c[15]:byte < 0) {
+    c[3]:int;
+    free(c[1]:int);
+  }
+  g_a = c + 16;
+}
+
+// Function 9951
+// Initial table slot: 17
+function fn_9951(a:int) { // func9951
+  var c:int;
+  var b:int_ptr = a[2]:int;
+  a[1]:long@4 = 0L;
+  a[0]:int = 908724;
+  if (eqz(b)) goto B_a;
+  if (eqz(AtomicRmw(b, -1))) {
+    call_indirect(b, (b[0])[2]:int);
+    c = b[2];
+    if (c) {
+      b[2] = c - 1;
+      if (c) goto B_c;
+    }
+    call_indirect(b, (b[0])[4]:int);
+    label B_c:
+  }
+  a[5]:int = 0;
+  a[3]:long@4 = 0L;
+  b = a[2]:int;
+  if (eqz(b)) goto B_a;
+  if (AtomicRmw(b, -1)) goto B_a;
+  call_indirect(b, (b[0])[2]:int);
+  c = b[2];
+  if (c) {
+    b[2] = c - 1;
+    if (c) goto B_e;
+  }
+  call_indirect(b, (b[0])[4]:int);
+  label B_e:
+  label B_a:
+  free(a);
+}
+
+// Function 9952
+// Public source: SkSL::Swizzle::clone(SkSL::Position) const | src/sksl/ir/SkSLSwizzle.cpp | match: exact
+// Initial table slot: 2480
+function fn_9952(a:int, b:{ a:int, b:int }):int { // func9952
+  var g:int;
+  var d:int_ptr = g_a - 16;
+  g_a = d;
+  var c:int = fn_245(28);
+  var e:int = b.a;
+  var f:int = a[3]:int;
+  d[3] = (g = (b = a[4]:int).b);
+  var h:int = b.a[6]:int;
+  d[2] = g;
+  b = call_indirect(b, d + 8, h);
+  c[3]:int = f;
+  c[2]:int = 47;
+  c[1]:int = e;
+  c[24]:byte = 0;
+  c[4]:int = b;
+  c[0]:int = 934492;
+  c[24]:byte = (b = a[24]:ubyte);
+  if (b) { memory_copy(c + 20, a + 20, b) }
+  g_a = d + 16;
+  return c;
+}
+
+// Function 9953
+// Public source: SkSL::Swizzle::description(SkSL::OperatorPrecedence) const | src/sksl/ir/SkSLSwizzle.cpp | match: close
+// Initial table slot: 2481
+function fn_9953(a:int, b:int, c:int) { // func9953
+  var e:int_ptr;
+  var i:int;
+  var g:int;
+  var h:int;
+  var k:int;
+  var f:ubyte_ptr;
+  var d:int = g_a - 48;
+  g_a = d;
+  c = d + 20;
+  call_indirect(c, e = b[4]:int, 2, (e[0])[7]:int);
+  d[10]:int = (c = fn_212(c, 108403, 1))[2]:int;
+  d[4]:long = c[0]:long@4;
+  c[0]:long@4 = 0L;
+  c[2]:int = 0;
+  d[4]:int = 0;
+  d[1]:long = 0L;
+  b = {
+        c = b[24]:ubyte;
+        if (eqz(c)) {
+          e = 0;
+          0;
+          goto B_a;
+        }
+        f = b + 20;
+        var j:int = f + c;
+        loop L_c {
+          b = f[0];
+          if (b < 18) {
+            k = (b + 358644)[0]:ubyte;
+            i = {
+                  c = d[19]:byte;
+                  if (c >= 0) {
+                    b = 10;
+                    if (c != 10) goto B_e;
+                    h = d + 8;
+                    24;
+                    goto B_j;
+                  }
+                  b = d[3]:int;
+                  if (b != (c = (e = d[4]:int & 2147483647) - 1)) {
+                    g = d[2]:int;
+                    goto B_h;
+                  }
+                  if (e == 2147483640) goto B_f;
+                  i = 2147483639;
+                  h = d[2]:int;
+                  if (c > 1073741810) {
+                    b = c;
+                    goto B_i;
+                  }
+                  if (eqz(c)) {
+                    b = 0;
+                    11;
+                    goto B_j;
+                  }
+                  select_if(11, ((b = c) << 1 | 7) + 1, b < 6);
+                  label B_j:
+                }
+            e = b + 1;
+            label B_i:
+            g = allocate_or_abort_207(i);
+            c = eqz(b);
+            if (c) goto B_o;
+            if (c) goto B_o;
+            memory_copy(g, h, b);
+            label B_o:
+            if (e != 11) { free(h) }
+            d[2]:int = g;
+            d[4]:int = i | -2147483648;
+            label B_h:
+            d[3]:int = b + 1;
+            goto B_d;
+          }
+          unreachable;
+          label B_f:
+          fn_225();
+          unreachable;
+          label B_e:
+          d[19]:byte = c + 1 & 127;
+          g = d + 8;
+          b = c;
+          label B_d:
+          b = b + g;
+          b[1]:byte = 0;
+          b[0]:byte = k;
+          f = f + 1;
+          if (f != j) continue L_c;
+        }
+        e = d[3]:int;
+        f = d[2]:int;
+        d[19]:ubyte;
+        label B_a:
+      }
+  a[0]:long@4 =
+    (b = fn_212(d + 32,
+                select_if(f, d + 8, c = i32_extend8_s(b) < 0),
+                select_if(e, b & 255, c)))[0]:long@4;
+  a[2]:int = b[2]:int;
+  b[0]:long@4 = 0L;
+  b[2]:int = 0;
+  if (d[19]:byte < 0) {
+    d[4]:int;
+    free(d[2]:int);
+  }
+  if (d[43]:byte < 0) {
+    d[10]:int;
+    free(d[8]:int);
+  }
+  if (d[31]:byte < 0) {
+    d[7]:int;
+    free(d[5]:int);
+  }
+  g_a = d + 48;
+}
+
+// Function 9954
+// Initial table slot: 16
+function fn_9954(a:int):int { // func9954
+  var c:int;
+  var b:int_ptr = a[2]:int;
+  a[1]:long@4 = 0L;
+  a[0]:int = 908724;
+  if (eqz(b)) {
+    a[5]:int = 0;
+    a[3]:long@4 = 0L;
+    return a;
+  }
+  if (eqz(AtomicRmw(b, -1))) {
+    call_indirect(b, (b[0])[2]:int);
+    c = b[2];
+    if (c) {
+      b[2] = c - 1;
+      if (c) goto B_c;
+    }
+    call_indirect(b, (b[0])[4]:int);
+    label B_c:
+  }
+  a[5]:int = 0;
+  a[3]:long@4 = 0L;
+  b = a[2]:int;
+  if (eqz(b)) goto B_e;
+  if (AtomicRmw(b, -1)) goto B_e;
+  call_indirect(b, (b[0])[2]:int);
+  c = b[2];
+  if (c) {
+    b[2] = c - 1;
+    if (c) goto B_f;
+  }
+  call_indirect(b, (b[0])[4]:int);
+  label B_f:
+  label B_e:
+  return a;
+}
+
+// Function 9955
+// Public source: SkSL::FieldSymbol::description() const | src/sksl/codegen/SkSLSPIRVCodeGenerator.cpp (shared by several files) | match: exact
+// Initial table slot: 2471
+function fn_9955(a:int, b:int) { // func9955
+  var e:int;
+  var f:long;
+  var g:long;
+  var c:int = g_a - 48;
+  g_a = c;
+  var d:int = b[6]:int;
+  if (d[3]:long@4 <= 4294967295L) {
+    f = b[3]:long@4;
+    if (f >= 9223372002495037440L) goto B_a;
+    g = f >> 32L;
+    d = i32_wrap_i64(g);
+    if (f >= 47244640256L) {
+      e = d | 7;
+      b = allocate_or_abort_207(e + 1);
+      a[2]:int = e - 2147483647;
+      a[0]:int = b;
+      a[1]:int = d;
+      a = b;
+      goto B_e;
+    }
+    a[11]:byte = g;
+    if (f < 4294967296L) goto B_d;
+    label B_e:
+    if (eqz(d)) goto B_d;
+    memory_copy(a, i32_wrap_i64(f), d);
+    label B_d:
+    (a + d)[0]:byte = 0;
+    goto B_b;
+  }
+  e = c + 20;
+  call_indirect(e, d, (d[0]:int)[2]:int);
+  c[10]:int = (d = fn_212(e, 108403, 1))[2]:int;
+  c[4]:long = d[0]:long@4;
+  d[0]:long@4 = 0L;
+  d[2]:int = 0;
+  f = b[3]:long@4;
+  if (f >= 9223372002495037440L) goto B_a;
+  g = f >> 32L;
+  b = i32_wrap_i64(g);
+  if (f >= 47244640256L) {
+    e = b | 7;
+    d = allocate_or_abort_207(e + 1);
+    c[4]:int = e - 2147483647;
+    c[2]:int = d;
+    c[3]:int = b;
+    goto B_h;
+  }
+  c[19]:byte = g;
+  d = c + 8;
+  if (f < 4294967296L) goto B_g;
+  label B_h:
+  if (eqz(b)) goto B_g;
+  memory_copy(d, i32_wrap_i64(f), b);
+  label B_g:
+  (b + d)[0]:byte = 0;
+  a[0]:long@4 =
+    (b = fn_212(c + 32,
+                select_if(c[2]:int, c + 8, d = (b = c[19]:byte) < 0),
+                select_if(c[3]:int, b, d)))[0]:long@4;
+  a[2]:int = b[2]:int;
+  b[0]:long@4 = 0L;
+  b[2]:int = 0;
+  if (c[19]:byte < 0) {
+    c[4]:int;
+    free(c[2]:int);
+  }
+  if (c[43]:byte < 0) {
+    c[10]:int;
+    free(c[8]:int);
+  }
+  if (c[31]:byte >= 0) goto B_b;
+  c[7]:int;
+  free(c[5]:int);
+  label B_b:
+  g_a = c + 48;
+  return ;
+  label B_a:
+  fn_225();
+  unreachable;
+}
+
+// Function 9956
+// Public source: SkSL::InterfaceBlock::description() const | src/sksl/ir/SkSLInterfaceBlock.cpp | match: exact
+// Initial table slot: 2469
+function fn_9956(a:int, b:int_ptr) { // func9956
+  var f:int_ptr;
+  var i:int_ptr;
+  var h:int;
+  var e:int;
+  var g:int;
+  var j:int;
+  var k:int;
+  var d:int = g_a - 112;
+  g_a = d;
+  var c:int = d + 36;
+  fn_5472(c, call_indirect(f = b[3], (f[0])[3]:int));
+  d[5]:int = (b[3])[7]:int;
+  f = d + 24;
+  fn_1533(f, d + 20);
+  d[14]:int =
+    (c = fn_212(c,
+                select_if(d[6]:int, f, f = (c = d[35]:byte) < 0),
+                select_if(d[7]:int, c, f)))[2]:int;
+  d[6]:long = c[0]:long@4;
+  c[0]:long@4 = 0L;
+  c[2]:int = 0;
+  h = {
+        f = d[59]:byte;
+        if (f >= 0) {
+          c = 10;
+          if (f != 10) goto B_c;
+          g = d + 48;
+          24;
+          goto B_f;
+        }
+        c = d[13]:int;
+        if (c != (f = (i = d[14]:int & 2147483647) - 1)) {
+          e = d[12]:int;
+          goto B_d;
+        }
+        if (i == 2147483640) goto B_a;
+        h = 2147483639;
+        g = d[12]:int;
+        if (f > 1073741810) {
+          c = f;
+          goto B_e;
+        }
+        if (eqz(f)) {
+          c = 0;
+          11;
+          goto B_f;
+        }
+        select_if(11, ((c = f) << 1 | 7) + 1, c < 6);
+        label B_f:
+      }
+  i = c + 1;
+  label B_e:
+  e = allocate_or_abort_207(h);
+  f = eqz(c);
+  if (f) goto B_k;
+  if (f) goto B_k;
+  memory_copy(e, g, c);
+  label B_k:
+  if (i != 11) { free(g) }
+  d[12]:int = e;
+  d[14]:int = h | -2147483648;
+  label B_d:
+  d[13]:int = c + 1;
+  goto B_b;
+  label B_c:
+  d[59]:byte = f + 1 & 127;
+  e = d + 48;
+  c = f;
+  label B_b:
+  (c + e)[0]:short@1 = 32;
+  d[18]:int = d[14]:int;
+  d[14]:int = 0;
+  d[8]:long = d[6]:long;
+  d[6]:long = 0L;
+  c = (b[3])[5]:int;
+  var n:long = call_indirect(c, (c[0]:int)[10]:int)[3]:long@4;
+  if (n >= 9223372002495037440L) goto B_a;
+  var o:long = n >> 32L;
+  c = i32_wrap_i64(o);
+  if (n >= 47244640256L) {
+    f = c | 7;
+    e = allocate_or_abort_207(f + 1);
+    d[4]:int = f - 2147483647;
+    d[2]:int = e;
+    d[3]:int = c;
+    goto B_n;
+  }
+  d[19]:byte = o;
+  e = d + 8;
+  if (n < 4294967296L) goto B_m;
+  label B_n:
+  if (eqz(c)) goto B_m;
+  memory_copy(e, i32_wrap_i64(n), c);
+  label B_m:
+  (c + e)[0]:byte = 0;
+  d[22]:int =
+    (c = fn_212(d - -64,
+                select_if(d[2]:int, d + 8, f = (c = d[19]:byte) < 0),
+                select_if(d[3]:int, c, f)))[2]:int;
+  d[10]:long = c[0]:long@4;
+  c[0]:long@4 = 0L;
+  c[2]:int = 0;
+  d[26]:int = (c = fn_212(d + 80, 116186, 3))[2]:int;
+  d[12]:long = c[0]:long@4;
+  c[0]:long@4 = 0L;
+  c[2]:int = 0;
+  if (d[91]:byte < 0) {
+    d[22]:int;
+    free(d[20]:int);
+  }
+  if (d[19]:byte < 0) {
+    d[4]:int;
+    free(d[2]:int);
+  }
+  if (d[75]:byte < 0) {
+    d[18]:int;
+    free(d[16]:int);
+  }
+  if (d[59]:byte < 0) {
+    d[14]:int;
+    free(d[12]:int);
+  }
+  if (d[35]:byte < 0) {
+    d[8]:int;
+    free(d[6]:int);
+  }
+  if (d[47]:byte < 0) {
+    d[11]:int;
+    free(d[9]:int);
+  }
+  c = (b[3])[5]:int;
+  if (call_indirect(c, (c[0]:int)[28]:int)) {
+    c = call_indirect(c, (c[0]:int)[10]:int)
+  }
+  call_indirect(d + 48, c, (c[0]:int)[18]:int);
+  f = d[13]:int;
+  if (f) {
+    c = d[12]:int;
+    var m:int = c + f * 72;
+    loop L_x {
+      var l:int = d - -64;
+      e = g_a - 112;
+      g_a = e;
+      f = e + 36;
+      fn_1532(f, (i = c) + 4);
+      c = e + 24;
+      fn_2062(c, i + 56);
+      e[14]:int =
+        (c = fn_212(f,
+                    select_if(e[6]:int, c, f = (c = e[35]:byte) < 0),
+                    select_if(e[7]:int, c, f)))[2]:int;
+      e[6]:long = c[0]:long@4;
+      c[0]:long@4 = 0L;
+      c[2]:int = 0;
+      c = i[17];
+      n = call_indirect(c, (c[0]:int)[25]:int)[3]:long@4;
+      if (n >= 9223372002495037440L) goto B_aa;
+      o = n >> 32L;
+      c = i32_wrap_i64(o);
+      if (n >= 47244640256L) {
+        f = c | 7;
+        g = allocate_or_abort_207(f + 1);
+        e[5]:int = f - 2147483647;
+        e[3]:int = g;
+        e[4]:int = c;
+        goto B_ca;
+      }
+      e[23]:byte = o;
+      g = e + 12;
+      if (n < 4294967296L) goto B_ba;
+      label B_ca:
+      if (eqz(c)) goto B_ba;
+      memory_copy(g, i32_wrap_i64(n), c);
+      label B_ba:
+      (c + g)[0]:byte = 0;
+      e[18]:int =
+        (c = fn_212(e + 48,
+                    select_if(e[3]:int, e + 12, f = (c = e[23]:byte) < 0),
+                    select_if(e[4]:int, c, f)))[2]:int;
+      e[8]:long = c[0]:long@4;
+      c[0]:long@4 = 0L;
+      c[2]:int = 0;
+      j = {
+            f = e[75]:byte;
+            if (f >= 0) {
+              c = 10;
+              if (f != 10) goto B_fa;
+              k = e - -64;
+              24;
+              goto B_ia;
+            }
+            c = e[17]:int;
+            if (c != (f = (h = e[18]:int & 2147483647) - 1)) {
+              g = e[16]:int;
+              goto B_ga;
+            }
+            if (h == 2147483640) goto B_aa;
+            j = 2147483639;
+            k = e[16]:int;
+            if (f > 1073741810) {
+              c = f;
+              goto B_ha;
+            }
+            if (eqz(f)) {
+              c = 0;
+              11;
+              goto B_ia;
+            }
+            select_if(11, ((c = f) << 1 | 7) + 1, c < 6);
+            label B_ia:
+          }
+      h = c + 1;
+      label B_ha:
+      g = allocate_or_abort_207(j);
+      f = eqz(c);
+      if (f) goto B_na;
+      if (f) goto B_na;
+      memory_copy(g, k, c);
+      label B_na:
+      if (h != 11) { free(k) }
+      e[16]:int = g;
+      e[18]:int = j | -2147483648;
+      label B_ga:
+      e[17]:int = c + 1;
+      goto B_ea;
+      label B_fa:
+      e[75]:byte = f + 1 & 127;
+      g = e - -64;
+      c = f;
+      label B_ea:
+      (c + g)[0]:short@1 = 32;
+      e[22]:int = e[18]:int;
+      e[18]:int = 0;
+      e[10]:long = e[8]:long;
+      e[8]:long = 0L;
+      c = i[16];
+      if (c >= 2147483640) goto B_aa;
+      g = i[15];
+      if (c >= 11) {
+        h = c | 7;
+        f = allocate_or_abort_207(h + 1);
+        e[2]:int = h - 2147483647;
+        e[0]:int = f;
+        e[1]:int = c;
+        goto B_qa;
+      }
+      e[11]:byte = c;
+      f = e;
+      if (eqz(c)) goto B_pa;
+      label B_qa:
+      if (eqz(c)) goto B_pa;
+      memory_copy(f, g, c);
+      label B_pa:
+      (c + f)[0]:byte = 0;
+      e[26]:int =
+        (c = fn_212(e + 80,
+                    select_if(e[0]:int, e, f = (c = e[11]:byte) < 0),
+                    select_if(e[1]:int, c, f)))[2]:int;
+      e[12]:long = c[0]:long@4;
+      c[0]:long@4 = 0L;
+      c[2]:int = 0;
+      h = {
+            g = e[107]:byte;
+            if (g >= 0) {
+              c = 10;
+              if (g != 10) goto B_z;
+              j = e + 96;
+              24;
+              goto B_ua;
+            }
+            c = e[25]:int;
+            if (c != (f = (g = e[26]:int & 2147483647) - 1)) {
+              f = e[24]:int;
+              goto B_sa;
+            }
+            if (g == 2147483640) goto B_aa;
+            h = 2147483639;
+            j = e[24]:int;
+            if (f > 1073741810) {
+              c = f;
+              goto B_ta;
+            }
+            if (eqz(f)) {
+              c = 0;
+              11;
+              goto B_ua;
+            }
+            select_if(11, ((c = f) << 1 | 7) + 1, c < 6);
+            label B_ua:
+          }
+      g = c + 1;
+      label B_ta:
+      f = allocate_or_abort_207(h);
+      k = eqz(c);
+      if (k) goto B_za;
+      if (k) goto B_za;
+      memory_copy(f, j, c);
+      label B_za:
+      if (g != 11) { free(j) }
+      e[24]:int = f;
+      e[26]:int = h | -2147483648;
+      label B_sa:
+      e[25]:int = c + 1;
+      goto B_y;
+      label B_aa:
+      fn_225();
+      unreachable;
+      label B_z:
+      e[107]:byte = g + 1 & 127;
+      f = e + 96;
+      c = g;
+      label B_y:
+      (c + f)[0]:short@1 = 59;
+      l[2]:int = e[26]:int;
+      l[0]:long@4 = e[12]:long;
+      e[26]:int = 0;
+      e[12]:long = 0L;
+      if (e[11]:byte < 0) {
+        e[2]:int;
+        free(e[0]:int);
+      }
+      if (e[91]:byte < 0) {
+        e[22]:int;
+        free(e[20]:int);
+      }
+      if (e[75]:byte < 0) {
+        e[18]:int;
+        free(e[16]:int);
+      }
+      if (e[23]:byte < 0) {
+        e[5]:int;
+        free(e[3]:int);
+      }
+      if (e[59]:byte < 0) {
+        e[14]:int;
+        free(e[12]:int);
+      }
+      if (e[35]:byte < 0) {
+        e[8]:int;
+        free(e[6]:int);
+      }
+      if (e[47]:byte < 0) {
+        e[11]:int;
+        free(e[9]:int);
+      }
+      g_a = e + 112;
+      d[22]:int = (c = fn_212(l, 126299, 1))[2]:int;
+      d[10]:long = c[0]:long@4;
+      c[0]:long@4 = 0L;
+      c[2]:int = 0;
+      fn_212(d + 96,
+             select_if(d[20]:int, d + 80, f = (c = d[91]:byte) < 0),
+             select_if(d[21]:int, c, f));
+      if (d[91]:byte < 0) {
+        d[22]:int;
+        free(d[20]:int);
+      }
+      if (d[75]:byte < 0) {
+        d[18]:int;
+        free(d[16]:int);
+      }
+      c = i + 72;
+      if (c != m) continue L_x;
+    }
+  }
+  fn_212(d + 96, 23794, 1);
+  n = (b[3])[3]:long@4;
+  if (n < 4294967296L) goto B_kb;
+  if (n >= 9223372002495037440L) goto B_a;
+  o = n >> 32L;
+  c = i32_wrap_i64(o);
+  if (n >= 47244640256L) {
+    f = c | 7;
+    e = allocate_or_abort_207(f + 1);
+    d[18]:int = f - 2147483647;
+    d[16]:int = e;
+    d[17]:int = c;
+    goto B_lb;
+  }
+  d[75]:byte = o;
+  e = d - -64;
+  label B_lb:
+  if (c) { memory_copy(e, i32_wrap_i64(n), c) }
+  (c + e)[0]:byte = 0;
+  d[22]:int = (c = fn_260(d - -64, 115968, 1))[2]:int;
+  d[10]:long = c[0]:long@4;
+  c[0]:long@4 = 0L;
+  c[2]:int = 0;
+  fn_212(d + 96,
+         select_if(d[20]:int, d + 80, f = (c = d[91]:byte) < 0),
+         select_if(d[21]:int, c, f));
+  if (d[91]:byte < 0) {
+    d[22]:int;
+    free(d[20]:int);
+  }
+  if (d[75]:byte < 0) {
+    d[18]:int;
+    free(d[16]:int);
+  }
+  c = (b[3])[5]:int;
+  if (eqz(call_indirect(c, (c[0]:int)[28]:int))) goto B_kb;
+  c = (b[3])[5]:int;
+  if (call_indirect(c, (c[0]:int)[12]:int) <= 0) goto B_kb;
+  d[0]:int =
+    if (call_indirect(c = (b[3])[5]:int, (c[0]:int)[28]:int)) {
+      call_indirect(b = (b[3])[5]:int, (b[0])[12]:int)
+    } else {
+      0
+    }
+  fn_1770(d + 96, 70264, d);
+  label B_kb:
+  c = select_if(d[25]:int, e = d[107]:byte, e < 0);
+  f = c + 1;
+  if (f >= 2147483640) goto B_a;
+  if (f >= 11) {
+    g = f | 7;
+    b = allocate_or_abort_207(g + 1);
+    a[1]:int = f;
+    a[0]:int = b;
+    a[2]:int = g - 2147483647;
+    a = b;
+    goto B_sb;
+  }
+  a[2]:int = 0;
+  a[0]:long@4 = 0L;
+  a[11]:byte = f;
+  if (eqz(c)) goto B_rb;
+  label B_sb:
+  if (eqz(c)) goto B_rb;
+  memory_copy(a, select_if(d[24]:int, d + 96, e < 0), c);
+  label B_rb:
+  (a + c)[0]:short@1 = 59;
+  if (e < 0) {
+    d[26]:int;
+    free(d[24]:int);
+  }
+  g_a = d + 112;
+  return ;
+  label B_a:
+  fn_225();
+  unreachable;
+}
+
+// Function 9957
+// Public source: SkSL::InterfaceBlock::~InterfaceBlock() | match: likely
+// Initial table slot: 2468
+function fn_9957(a:int_ptr) { // func9957
+  var b:int_ptr = a[3];
+  if (b) { call_indirect(b, (b[0])[6]:int) }
+  fn_606(a);
+}
+
+// Function 9958
+// Initial table slot: 2467
+function fn_9958(a:int_ptr):int { // func9958
+  var b:int_ptr = a[3];
+  if (b) { call_indirect(b, (b[0])[6]:int) }
+  return a;
+}
+
+// Function 9959
+// Public source: SkSL::ModifiersDeclaration::description() const | src/sksl/ir/SkSLModifiersDeclaration.cpp | match: exact
+// Initial table slot: 2466
+function fn_9959(a:int, b:int) { // func9959
+  var g:int;
+  var h:int;
+  var f:int;
+  var c:int = g_a - 48;
+  g_a = c;
+  var d:int = c + 20;
+  fn_1532(d, b + 12);
+  var e:int = c + 8;
+  fn_1533(e, b - -64);
+  c[10]:int =
+    (b = fn_212(d,
+                select_if(c[2]:int, e, d = (b = c[19]:byte) < 0),
+                select_if(c[3]:int, b, d)))[2]:int;
+  c[4]:long = b[0]:long@4;
+  b[0]:long@4 = 0L;
+  b[2]:int = 0;
+  h = {
+        d = c[43]:byte;
+        if (d >= 0) {
+          b = 10;
+          if (d != 10) goto B_b;
+          f = c + 32;
+          24;
+          goto B_f;
+        }
+        b = c[9]:int;
+        if (b != (d = (g = c[10]:int & 2147483647) - 1)) {
+          e = c[8]:int;
+          goto B_d;
+        }
+        if (g == 2147483640) goto B_c;
+        h = 2147483639;
+        f = c[8]:int;
+        if (d > 1073741810) {
+          b = d;
+          goto B_e;
+        }
+        if (eqz(d)) {
+          b = 0;
+          11;
+          goto B_f;
+        }
+        select_if(11, ((b = d) << 1 | 7) + 1, b < 6);
+        label B_f:
+      }
+  g = b + 1;
+  label B_e:
+  e = allocate_or_abort_207(h);
+  d = eqz(b);
+  if (d) goto B_k;
+  if (d) goto B_k;
+  memory_copy(e, f, b);
+  label B_k:
+  if (g != 11) { free(f) }
+  c[8]:int = e;
+  c[10]:int = h | -2147483648;
+  label B_d:
+  c[9]:int = b + 1;
+  goto B_a;
+  label B_c:
+  fn_225();
+  unreachable;
+  label B_b:
+  c[43]:byte = d + 1 & 127;
+  e = c + 32;
+  b = d;
+  label B_a:
+  (b + e)[0]:short@1 = 59;
+  a[2]:int = c[10]:int;
+  a[0]:long@4 = c[4]:long;
+  c[10]:int = 0;
+  c[4]:long = 0L;
+  if (c[19]:byte < 0) {
+    c[4]:int;
+    free(c[2]:int);
+  }
+  if (c[31]:byte < 0) {
+    c[7]:int;
+    free(c[5]:int);
+  }
+  g_a = c + 48;
+}
+
+// Function 9960
+// Public source: SkSL::Extension::description() const | src/sksl/ir/SkSLExtension.cpp | match: exact
+// Initial table slot: 2464
+function fn_9960(a:int, b:int) { // func9960
+  var d:int;
+  var c:int = g_a - 32;
+  g_a = c;
+  var f:long = b[3]:long@4;
+  if (f < 9223372002495037440L) {
+    var g:long = f >> 32L;
+    b = i32_wrap_i64(g);
+    if (f >= 47244640256L) {
+      var e:int = b | 7;
+      d = allocate_or_abort_207(e + 1);
+      c[3]:int = e - 2147483647;
+      c[1]:int = d;
+      c[2]:int = b;
+      goto B_c;
+    }
+    c[15]:byte = g;
+    d = c + 4;
+    if (f < 4294967296L) goto B_b;
+    label B_c:
+    if (eqz(b)) goto B_b;
+    memory_copy(d, i32_wrap_i64(f), b);
+    label B_b:
+    (b + d)[0]:byte = 0;
+    c[6]:int = (b = fn_260(c + 4, 114364, 11))[2]:int;
+    c[2]:long = b[0]:long@4;
+    b[0]:long@4 = 0L;
+    b[2]:int = 0;
+    a[0]:long@4 = (b = fn_212(c + 16, 61340, 9))[0]:long@4;
+    a[2]:int = b[2]:int;
+    b[0]:long@4 = 0L;
+    b[2]:int = 0;
+    if (c[27]:byte < 0) {
+      c[6]:int;
+      free(c[4]:int);
+    }
+    if (c[15]:byte < 0) {
+      c[3]:int;
+      free(c[1]:int);
+    }
+    g_a = c + 32;
+    return ;
+  }
+  fn_225();
+  unreachable;
+}
+
+// Function 9961
+// Public source: SkSL::(anonymous namespace)::VariableWriteVisitor::visitExpression(SkSL::Expression const&) | src/sksl/SkSLAnalysis.cpp | match: exact
+// Initial table slot: 2459
+function fn_9961(a:int_ptr, b:int):int { // func9961
+  return {
+           if (b[2]:int != 50) goto B_b;
+           if (b[4]:int != a[1]) goto B_b;
+           1;
+           if ((b[20]:ubyte - 1 & 255) < 3) goto B_a;
+           label B_b:
+           fn_585(a, b);
+           label B_a:
+         }
+}
+
+// Function 9962
+// Public source: SkSL::(anonymous namespace)::NodeCountVisitor::visitProgramElement(SkSL::ProgramElement const&) | src/sksl/SkSLAnalysis.cpp | match: exact
+// Initial table slot: 2457
+function fn_9962(a:{ a:int, b:int, c:int }, b:int_ptr):int { // func9962
+  var c:int;
+  a.b = (c = a.b + 1);
+  return {
+           1;
+           if (c >= a.c) goto B_b;
+           c = b[2];
+           if (c > 6) goto B_a;
+           0;
+           if (1 << c & 117) goto B_b;
+           var d:int = 16;
+           call_indirect(a, select_if(12, 16, c != 1) + b, a.a[6]:int);
+           label B_b:
+         }
+  label B_a:
+  return unreachable;
+}
+
+// Function 9963
+// Public source: SkSL::(anonymous namespace)::NodeCountVisitor::visitStatement(SkSL::Statement const&) | src/sksl/SkSLAnalysis.cpp | match: exact
+// Initial table slot: 2456
+function fn_9963(a:int_ptr, b:int):int { // func9963
+  var d:int;
+  var c:int = 1;
+  a[1] = (d = a[1] + 1);
+  return if (a[2] > d) { fn_451(a, b) } else { 1 }
+}
+
+// Function 9964
+// Public source: SkSL::(anonymous namespace)::NodeCountVisitor::visitExpression(SkSL::Expression const&) | src/sksl/SkSLAnalysis.cpp | match: exact
+// Initial table slot: 2455
+function fn_9964(a:int_ptr, b:int):int { // func9964
+  var d:int;
+  var c:int = 1;
+  a[1] = (d = a[1] + 1);
+  return if (a[2] > d) { fn_585(a, b) } else { 1 }
+}
+
+// Function 9965
+// Public source: SkSL::(anonymous namespace)::ReturnsNonOpaqueColorVisitor::visitStatement(SkSL::Statement const&) | src/sksl/SkSLAnalysis.cpp | match: exact
+// Initial table slot: 2447
+function fn_9965(a:int_ptr, b:int_ptr):int { // func9965
+  var c:{ a:double, b:ubyte } = g_a - 16;
+  g_a = c;
+  if (b[2] == 21) {
+    a = 1;
+    b = b[3];
+    if (eqz(b)) goto B_a;
+    var d:int_ptr = b[3];
+    if (call_indirect(d, (d[0])[16]:int) != 4) goto B_a;
+    call_indirect(c, a = fn_690(b), 3, (a[0])[5]:int);
+    a = (c.b ^ 1) | c.a != 1.0;
+    goto B_a;
+  }
+  a = fn_451(a, b);
+  label B_a:
+  g_a = c + 16;
+  return a & 1;
+}
+
+// Function 9966
+// Public source: SkSL::(anonymous namespace)::SampleOutsideMainVisitor::visitProgramElement(SkSL::ProgramElement const&) | src/sksl/SkSLAnalysis.cpp | match: exact
+// Initial table slot: 2444
+function fn_9966(a:int_ptr, b:int_ptr):int { // func9966
+  var c:int;
+  if (b[2] != 1) goto B_a;
+  if ((b[3])[54]:ubyte) goto B_a;
+  c = call_indirect(a, b + 16, (a[0])[6]:int);
+  label B_a:
+  return c;
+}
+
+// Function 9967
+// Public source: SkSL::(anonymous namespace)::SampleOutsideMainVisitor::visitExpression(SkSL::Expression const&) | src/sksl/SkSLAnalysis.cpp | match: exact
+// Initial table slot: 2443
+function fn_9967(a:int, b:int_ptr):int { // func9967
+  var c:int = 1;
+  return if (b[2] != 26) { fn_585(a, b) } else { 1 }
+}
+
+// Function 9968
+// Public source: SkSL::(anonymous namespace)::MergeSampleUsageVisitor::visitProgramElement(SkSL::ProgramElement const&) | src/sksl/SkSLAnalysis.cpp | match: exact
+// Initial table slot: 2441
+function fn_9968(a:int_ptr, b:int_ptr):int { // func9968
+  var c:int;
+  var d:int = b[2];
+  if (d == 1) {
+    a[3] =
+      if ((d = b[3])[55]:ubyte == 1) {
+        if (d[9]:int <= 0) goto B_a;
+        (d[8]:int)[0]:int;
+      } else {
+        0
+      }
+    c = 16;
+    goto B_c;
+  }
+  a[3] = 0;
+  if (d > 6) goto B_a;
+  if (1 << d & 117) goto B_b;
+  c = 12;
+  if (d != 3) goto B_a;
+  label B_c:
+  c = call_indirect(a, b + c, (a[0])[6]:int);
+  label B_b:
+  return c;
+  label B_a:
+  return unreachable;
+}
+
+// Function 9969
+// Public source: SkSL::(anonymous namespace)::MergeSampleUsageVisitor::visitExpression(SkSL::Expression const&) | src/sksl/SkSLAnalysis.cpp | match: exact
+// Initial table slot: 2440
+function fn_9969(a:int, b:int_ptr):int { // func9969
+  var e:int_ptr;
+  var d:int_ptr;
+  var c:int = g_a - 16;
+  g_a = c;
+  br_table[B_d, B_b, B_b, B_b, B_b, B_b, B_b, B_b, B_b, B_b, B_b, B_b, B_b, B_c, ..B_b](
+    b[2] - 26)
+  label B_d:
+  if (b[4] != a[2]:int) goto B_b;
+  if (b[8] <= 0) goto B_a;
+  d = (b[7])[0]:int;
+  e = d[3];
+  if (call_indirect(e, ((a[1]:int)[0]:int)[1]:int, (e[0])[7]:int)) {
+    if (a[16]:ubyte) goto B_f;
+    if (d[2] != 50) goto B_f;
+    if (d[4] != a[3]:int) goto B_f;
+    c[12]:byte = 0;
+    c[2]:int = 1;
+    a[5]:int = select_if(d = a[5]:int, e = c[2]:int, d > e);
+    c[0]:long@4 = a[5]:long@4;
+    a[7]:int = a[7]:int + 1;
+    goto B_b;
+    label B_f:
+    c[12]:byte = 0;
+    c[2]:int = 4;
+    a[5]:int = select_if(d = a[5]:int, e = c[2]:int, d > e);
+    c[0]:long@4 = a[5]:long@4;
+    goto B_b;
+  }
+  c[12]:byte = 0;
+  c[2]:int = 1;
+  a[5]:int = select_if(d = a[5]:int, e = c[2]:int, d > e);
+  c[0]:long@4 = a[5]:long@4;
+  goto B_b;
+  label B_c:
+  e = b[8];
+  if (eqz(e)) goto B_b;
+  d = b[7];
+  e = d + (e << 2);
+  var f:int = a[2]:int;
+  loop L_g {
+    var g:int_ptr = d[0];
+    if (g[2] != 50) goto B_h;
+    if (g[4] != f) goto B_h;
+    c[12]:byte = 0;
+    c[2]:int = 4;
+    a[5]:int = select_if(d = a[5]:int, e = c[2]:int, d > e);
+    c[0]:long@4 = a[5]:long@4;
+    goto B_b;
+    label B_h:
+    d = d + 4;
+    if (d != e) continue L_g;
+  }
+  label B_b:
+  let t0 = fn_585(a, b);
+  g_a = c + 16;
+  return t0;
+  label B_a:
+  return unreachable;
+}
+
+// Function 9970
+// Public source: SkSL::Analysis::IsCompileTimeConstant(SkSL::Expression const&)::IsCompileTimeConstantVisitor::visitExpression(SkSL::Expression const&) | src/sksl/SkSLAnalysis.cpp | match: exact
+// Initial table slot: 2453
+function fn_9970(a:byte_ptr, b:int_ptr):int { // func9970
+  return {
+           var c:int = b[2] - 27;
+           if (c <= 14) {
+             if (1 << c & 437) goto B_a;
+             0;
+             if (c == 14) goto B_b;
+           }
+           a[4] = 0;
+           1;
+           label B_b:
+         }
+  label B_a:
+  return fn_585(a, b);
+}
+
+// Function 9971
+// Public source: SkSL::Analysis::ContainsVariable(SkSL::Expression const&, SkSL::Variable const&)::ContainsVariableVisitor::visitExpression(SkSL::Expression const&) | src/sksl/SkSLAnalysis.cpp | match: exact
+// Initial table slot: 2451
+function fn_9971(a:int_ptr, b:int_ptr):int { // func9971
+  if (b[2] != 50) goto B_a;
+  if (b[4] != a[1]) goto B_a;
+  return 1;
+  label B_a:
+  return fn_585(a, b);
+}
+
+// Function 9972
+// Public source: SkSL::Analysis::ContainsRTAdjust(SkSL::Expression const&)::ContainsRTAdjustVisitor::visitExpression(SkSL::Expression const&) | src/sksl/SkSLAnalysis.cpp | match: exact
+// Initial table slot: 2449
+function fn_9972(a:int, b:int_ptr):int { // func9972
+  if (b[2] != 50) goto B_a;
+  var c:long = (b[4])[3]:long@4;
+  if ((c & -4294967296L) != 47244640256L) goto B_a;
+  if (fn_219(i32_wrap_i64(c), 316572, 11)) goto B_a;
+  return 1;
+  label B_a:
+  return fn_585(a, b);
+}
+
+// Function 9973
+// Public source: SkSL::TProgramVisitor<SkSL::ProgramWriterTypes>::visitExpression(SkSL::Expression&) | src/sksl/SkSLAnalysis.cpp | match: exact
+// Initial table slot: 2487
+function fn_9973(a:int_ptr, b:int_ptr):int { // func9973
+  var c:int;
+  var d:int_ptr = g_a - 16;
+  g_a = d;
+  br_table[B_m, B_l, B_k, B_k, B_k, B_k, B_k, B_k, B_k, B_k, B_k, B_a, B_j, B_a, B_i, B_h, B_a, B_a, B_a, B_g, B_f, B_a, B_e, B_d, B_a, B_a, ..B_c](
+    b[2] - 25)
+  label B_m:
+  if (eqz(b[4])) goto B_n;
+  if (eqz(call_indirect(a, b + 16, (a[0])[5]:int))) goto B_n;
+  c = 1;
+  goto B_a;
+  label B_n:
+  if (eqz(b[6])) goto B_a;
+  c = call_indirect(a, b + 24, (a[0])[5]:int);
+  goto B_a;
+  label B_l:
+  c = b[8];
+  if (eqz(c)) goto B_b;
+  b = b[7];
+  c = b + (c << 2);
+  loop L_o {
+    if (eqz(b[0])) goto B_p;
+    if (eqz(call_indirect(a, b, (a[0])[5]:int))) goto B_p;
+    c = 1;
+    goto B_a;
+    label B_p:
+    b = b + 4;
+    if (b != c) continue L_o;
+  }
+  goto B_b;
+  label B_k:
+  call_indirect(d + 8, b, (b[0])[8]:int);
+  c = d[3];
+  if (eqz(c)) goto B_b;
+  b = d[2];
+  c = b + (c << 2);
+  loop L_q {
+    if (eqz(call_indirect(a, b, (a[0])[5]:int))) {
+      if (c != (b = b + 4)) continue L_q;
+      goto B_b;
+    }
+  }
+  c = 1;
+  goto B_a;
+  label B_j:
+  c = call_indirect(a, b + 24, (a[0])[5]:int);
+  goto B_a;
+  label B_i:
+  c = b[8];
+  if (eqz(c)) goto B_b;
+  b = b[7];
+  c = b + (c << 2);
+  loop L_s {
+    if (eqz(b[0])) goto B_t;
+    if (eqz(call_indirect(a, b, (a[0])[5]:int))) goto B_t;
+    c = 1;
+    goto B_a;
+    label B_t:
+    if (c != (b = b + 4)) continue L_s;
+  }
+  goto B_b;
+  label B_h:
+  if (call_indirect(a, b + 16, (a[0])[5]:int)) {
+    c = 1;
+    goto B_a;
+  }
+  c = call_indirect(a, b + 20, (a[0])[5]:int);
+  goto B_a;
+  label B_g:
+  c = call_indirect(a, b + 16, (a[0])[5]:int);
+  goto B_a;
+  label B_f:
+  c = call_indirect(a, b + 20, (a[0])[5]:int);
+  goto B_a;
+  label B_e:
+  if (eqz(b[4])) goto B_a;
+  c = call_indirect(a, b + 16, (a[0])[5]:int);
+  goto B_a;
+  label B_d:
+  c = 1;
+  if (call_indirect(a, b + 16, (a[0])[5]:int)) goto B_a;
+  if (b[5]) { if (call_indirect(a, b + 20, (a[0])[5]:int)) goto B_a }
+  c = 0;
+  if (eqz(b[6])) goto B_a;
+  c = call_indirect(a, b + 24, (a[0])[5]:int);
+  goto B_a;
+  label B_c:
+  unreachable;
+  label B_b:
+  c = 0;
+  label B_a:
+  g_a = d + 16;
+  return c;
+}
+
+// Function 9974
+// Public source: SkSL::(anonymous namespace)::ProgramUsageVisitor::visitStatement(SkSL::Statement const&) | src/sksl/analysis/SkSLProgramUsage.cpp | match: exact
+// Initial table slot: 2437
+function fn_9974(a:int_ptr, b:int_ptr):int { // func9974
+  var e:int;
+  var c:int_ptr = g_a - 16;
+  g_a = c;
+  if (b[2] == 24) {
+    c[3] = b[3];
+    var d:int_ptr = fn_1761(a[1] + 24, c + 12);
+    d[0] = (e = a[2]) + d[0];
+    if (b[6]) { d[2] = d[2] + e }
+    fn_1037(a, (c[3])[5]:int);
+  }
+  let t0 = fn_451(a, b);
+  g_a = c + 16;
+  return t0;
+}
+
+// Function 9975
+// Public source: SkSL::AnyConstructor::description(SkSL::OperatorPrecedence) const | src/sksl/ir/SkSLConstructor.cpp | match: close
+// Initial table slot: 2215
+function fn_9975(a:int, b:int_ptr, c:int) { // func9975
+  var f:int_ptr;
+  var e:int_ptr;
+  var g:int;
+  c = g_a - 48;
+  g_a = c;
+  var d:int = c + 24;
+  call_indirect(d, f = b[3], (f[0])[2]:int);
+  a[0]:long@4 = (d = fn_212(d, 111612, 1))[0]:long@4;
+  a[2]:int = d[2]:int;
+  d[0]:long@4 = 0L;
+  d[2]:int = 0;
+  if (c[35]:byte < 0) {
+    c[8]:int;
+    free(c[6]:int);
+  }
+  if (AtomicLoad(1853644) & 1) goto B_b;
+  if (eqz(fn_215(1853644))) goto B_b;
+  c[8]:int = 0;
+  c[3]:long = 0L;
+  fn_862(c + 36, 115773);
+  d = c + 24;
+  fn_919(d);
+  fn_918(d);
+  1853644[0]:short@1 = 257;
+  label B_b:
+  c[23]:byte = 1;
+  call_indirect(c + 12, b, (b[0])[9]:int);
+  f = c[4]:int;
+  if (eqz(f)) goto B_c;
+  b = c[3]:int;
+  fn_212(
+    a,
+    select_if(select_if(1853620, 1853632, d = c[23]:ubyte & 1)[0]:int,
+              select_if(1853620, 1853632, d),
+              g = (e = select_if(1853631, 1853643, d)[0]:byte) < 0),
+    select_if(select_if(1853624, 1853636, d)[0]:int, e, g));
+  d = c + 24;
+  call_indirect(d, e = b[0], 17, (e[0])[7]:int);
+  fn_212(a,
+         select_if(c[6]:int, d, e = (d = c[35]:byte) < 0),
+         select_if(c[7]:int, d, e));
+  if (c[35]:byte < 0) {
+    c[8]:int;
+    free(c[6]:int);
+  }
+  if (f == 1) goto B_c;
+  d = b + (f << 2);
+  b = b + 4;
+  loop L_e {
+    fn_212(
+      a,
+      select_if(1853632[0]:int, 1853632, e = (f = 1853643[0]:byte) < 0),
+      select_if(1853636[0]:int, f, e));
+    f = c + 24;
+    call_indirect(f, e = b[0], 17, (e[0])[7]:int);
+    fn_212(a,
+           select_if(c[6]:int, f, e = (f = c[35]:byte) < 0),
+           select_if(c[7]:int, f, e));
+    if (c[35]:byte < 0) {
+      c[8]:int;
+      free(c[6]:int);
+    }
+    b = b + 4;
+    if (b != d) continue L_e;
+  }
+  label B_c:
+  fn_442(a, 41);
+  g_a = c + 48;
+}
+
+// Function 9976
+// Public source: SkSL::AnyConstructor::compareConstant(SkSL::Expression const&) const | src/sksl/ir/SkSLConstructor.cpp | match: exact
+// Initial table slot: 2211
+function fn_9976(a:int_ptr, b:int_ptr):int { // func9976
+  var d:int_ptr;
+  var e:int;
+  var c:{ a:double, b:ubyte, c:double, d:ubyte } = g_a - 32;
+  g_a = c;
+  let t0 = 
+    {
+      -1;
+      if (eqz(call_indirect(b, (b[0])[4]:int))) goto B_a;
+      1;
+      if ((e = call_indirect(d = a[3], (d[0])[16]:int)) <= 0) goto B_a;
+      d = 0;
+      loop L_c {
+        call_indirect(c + 16, a, d, (a[0])[5]:int);
+        if (c.d != 1) goto B_b;
+        call_indirect(c, b, d, (b[0])[5]:int);
+        if (eqz(c.b)) goto B_b;
+        if (c.c == c.a) {
+          1;
+          if ((d = d + 1) == e) goto B_a;
+          continue L_c;
+        }
+      }
+      0;
+      goto B_a;
+      label B_b:
+      -1;
+      label B_a:
+    }
+  g_a = c + 32;
+  return t0;
+}
+
+// Function 9977
+// Public source: SkSL::AnyConstructor::getConstantValue(int) const | src/sksl/ir/SkSLConstructor.cpp | match: exact
+// Initial table slot: 2221
+function fn_9977(a:int, b:int_ptr, c:int) { // func9977
+  var f:int_ptr;
+  var d:int_ptr = g_a - 16;
+  g_a = d;
+  call_indirect(d + 8, b, (b[0])[9]:int);
+  var e:int = d[3];
+  if (e) {
+    b = d[2];
+    e = b + (e << 2);
+    loop L_d {
+      if (
+        c < (f = call_indirect(f = (b[0])[3]:int, (f[0])[16]:int))) goto B_b;
+      c = c - f;
+      b = b + 4;
+      if (b != e) continue L_d;
+    }
+  }
+  a[8]:byte = 0;
+  a[0]:byte = 0;
+  goto B_a;
+  label B_b:
+  call_indirect(a, a = b[0], c, (a[0]:int)[5]:int);
+  label B_a:
+  g_a = d + 16;
+}
+
+// Function 9978
+// Public source: SkSL::ConstructorStruct::clone(SkSL::Position) const | src/sksl/ir/SkSLConstructorStruct.cpp | match: exact
+// Initial table slot: 2434
+function fn_9978(a:int_ptr, b:int_ptr):int { // func9978
+  var c:int = g_a - 32;
+  g_a = c;
+  var d:int = a[3];
+  var e:int = c + 12;
+  fn_2061(e, a + 16);
+  let t0 = fn_3406(b, d, e);
+  if (b = c[6]:int) {
+    e = (a = c[5]:int) + (b << 2);
+    loop L_b {
+      b = a[0];
+      a[0] = 0;
+      if (b) { call_indirect(b, (b[0])[1]:int) }
+      if ((a = a + 4) < e) continue L_b;
+    }
+  }
+  if (c[28]:ubyte & 1) { free_if_nonzero_208(c[5]:int) }
+  g_a = c + 32;
+  return t0;
+}
+
+// Function 9979
+// Public source: SkSL::ConstructorMatrixResize::clone(SkSL::Position) const | src/sksl/ir/SkSLConstructorMatrixResize.cpp | match: exact
+// Initial table slot: 2432
+function fn_9979(a:{ a:int, b:int, c:int, d:int, e:int }, b:int_ptr):int { // func9979
+  var d:int;
+  var c:int_ptr = g_a - 16;
+  g_a = c;
+  var e:int = a.d;
+  c[3] = (d = (a = a.e).b);
+  var f:int = a.a[6]:int;
+  c[2] = d;
+  d = call_indirect(a, c + 8, f);
+  a = fn_245(20);
+  b = b[0];
+  a.e = d;
+  a.d = e;
+  a.c = 32;
+  a.b = b;
+  a.a = 933872;
+  g_a = c + 16;
+  return a;
+}
+
+// Function 9980
+// Public source: SkSL::ConstructorMatrixResize::getConstantValue(int) const | src/sksl/ir/SkSLConstructorMatrixResize.cpp | match: exact
+// Initial table slot: 2431
+function fn_9980(a:int, b:int_ptr, c:int_ptr) { // func9980
+  var e:int;
+  e = c - (c = c / (e = call_indirect(c = b[3], (c[0])[13]:int))) * e;
+  var d:int_ptr = (b[4])[3]:int;
+  if (call_indirect(d, (d[0])[12]:int) <= c) goto B_a;
+  d = (b[4])[3]:int;
+  if (call_indirect(d, (d[0])[13]:int) <= e) goto B_a;
+  d = (b[4])[3]:int;
+  d = call_indirect(d, (d[0])[13]:int);
+  call_indirect(a, a = b[4], c * d + e, (a[0]:int)[5]:int);
+  return ;
+  label B_a:
+  a[8]:byte = 1;
+  a[0]:double = select_if(1.0, 0.0, c == e);
+}
+
+// Function 9981
+// Public source: SkSL::ConstructorScalarCast::clone(SkSL::Position) const | src/sksl/ir/SkSLConstructorScalarCast.cpp | match: exact
+// Initial table slot: 2427
+function fn_9981(a:{ a:int, b:int, c:int, d:int, e:int }, b:int_ptr):int { // func9981
+  var d:int;
+  var c:int_ptr = g_a - 16;
+  g_a = c;
+  var e:int = a.d;
+  c[3] = (d = (a = a.e).b);
+  var f:int = a.a[6]:int;
+  c[2] = d;
+  d = call_indirect(a, c + 8, f);
+  a = fn_245(20);
+  b = b[0];
+  a.e = d;
+  a.d = e;
+  a.c = 33;
+  a.b = b;
+  a.a = 933776;
+  g_a = c + 16;
+  return a;
+}
+
+// Function 9982
+// Public source: SkSL::SingleArgumentConstructor::~SingleArgumentConstructor() | src/sksl/ir/SkSLConstructorArrayCast.cpp (shared by several files) | match: exact
+// Initial table slot: 2209
+function fn_9982(a:int_ptr):int { // func9982
+  var b:int_ptr = a[4];
+  a[4] = 0;
+  a[0] = 933824;
+  if (b) { call_indirect(b, (b[0])[1]:int) }
+  return a;
+}
+
+// Function 9983
+// Public source: SkSL::VectorType::isOrContainsBool() const | src/sksl/ir/SkSLType.cpp | match: exact
+// Initial table slot: 2425
+function fn_9983(a:int_ptr):int { // func9983
+  return (a[8])[29]:ubyte == 3
+}
+
+// Function 9984
+// Public source: SkSL::VectorType::isAllowedInUniform(SkSL::Position*) const | src/sksl/ir/SkSLType.cpp | match: exact
+// Initial table slot: 2417
+function fn_9984(a:int_ptr, b:int):int { // func9984
+  return (a[8])[29]:ubyte != 3
+}
+
+// Function 9985
+// Public source: SkSL::VectorType::isAllowedInES2() const | src/sksl/ir/SkSLType.cpp | match: exact
+// Initial table slot: 2416
+function fn_9985(a:int_ptr):int { // func9985
+  return (a[8])[29]:ubyte != 2
+}
+
+// Function 9986
+// Public source: SkSL::StructType::isOrContainsBool() const | src/sksl/ir/SkSLType.cpp | match: exact
+// Initial table slot: 2406
+function fn_9986(a:ubyte_ptr):int { // func9986
+  return a[60]
+}
+
+// Function 9987
+// Public source: SkSL::StructType::isOrContainsAtomic() const | src/sksl/ir/SkSLType.cpp | match: exact
+// Initial table slot: 2405
+function fn_9987(a:ubyte_ptr):int { // func9987
+  return a[59]
+}
+
+// Function 9988
+// Public source: SkSL::StructType::isOrContainsUnsizedArray() const | src/sksl/ir/SkSLType.cpp | match: exact
+// Initial table slot: 2404
+function fn_9988(a:ubyte_ptr):int { // func9988
+  return a[58]
+}
+
+// Function 9989
+// Public source: SkSL::StructType::isOrContainsArray() const | src/sksl/ir/SkSLType.cpp | match: exact
+// Initial table slot: 2403
+function fn_9989(a:ubyte_ptr):int { // func9989
+  return a[57]
+}
+
+// Function 9990
+// Public source: SkSL::StructType::isInterfaceBlock() const | src/sksl/ir/SkSLType.cpp | match: exact
+// Initial table slot: 2402
+function fn_9990(a:ubyte_ptr):int { // func9990
+  return a[56]
+}
+
+// Function 9991
+// Public source: SkSL::StructType::fields() const | src/sksl/ir/SkSLType.cpp | match: exact
+// Initial table slot: 2400
+function fn_9991(a:long_ptr@4, b:long_ptr@4) { // func9991
+  a[0] = b[8]
+}
+
+// Function 9992
+// Public source: SkSL::StructType::slotType(unsigned long) const | src/sksl/ir/SkSLType.cpp | match: exact
+// Initial table slot: 2399
+function fn_9992(a:int_ptr, b:int):int { // func9992
+  var d:int = a[9];
+  if (d) {
+    var c:int_ptr = a[8];
+    d = c + d * 72;
+    loop L_b {
+      var e:int_ptr = c[17];
+      e = call_indirect(e, (e[0])[16]:int);
+      if (e > b) {
+        a = c[17];
+        return call_indirect(a, b, (a[0])[17]:int);
+      }
+      b = b - e;
+      c = c + 72;
+      if (c != d) continue L_b;
+    }
+  }
+  return a;
+}
+
+// Function 9993
+// Public source: SkSL::StructType::isAllowedInUniform(SkSL::Position*) const | src/sksl/ir/SkSLType.cpp | match: exact
+// Initial table slot: 2397
+function fn_9993(a:int_ptr, b:int_ptr):int { // func9993
+  a = a[13];
+  if (b) { b[0] = a }
+  return (a & 16777215) == 16777215;
+}
+
+// Function 9994
+// Public source: SkSL::StructType::isAllowedInES2() const | src/sksl/ir/SkSLType.cpp | match: exact
+// Initial table slot: 2396
+function fn_9994(a:ubyte_ptr):int { // func9994
+  return a[62]
+}
+
+// Function 9995
+// Public source: SkSL::StructType::isBuiltin() const | src/sksl/ir/SkSLType.cpp | match: exact
+// Initial table slot: 2395
+function fn_9995(a:ubyte_ptr):int { // func9995
+  return a[61]
+}
+
+// Function 9996
+// Public source: SkSL::ScalarType::isOrContainsBool() const | src/sksl/ir/SkSLType.cpp | match: exact
+// Initial table slot: 2387
+function fn_9996(a:ubyte_ptr):int { // func9996
+  return a[29] == 3
+}
+
+// Function 9997
+// Public source: SkSL::ScalarType::maximumValue() const | src/sksl/ir/SkSLType.cpp | match: exact
+// Initial table slot: 2382
+function fn_9997(a:int):double { // func9997
+  var b:int = a[29]:ubyte;
+  a = call_indirect(a, (a[0]:int)[34]:int);
+  br_table[B_c, B_b, ..B_a](b - 1)
+  label B_c:
+  return select_if(2147483647.0, 32767.0, a > 31);
+  label B_b:
+  return select_if(4294967295.0, 65535.0, a > 31);
+  label B_a:
+  var c:double = 340282346638528859811704183484516925440.0;
+  return if (a <= 31) {
+           f64_promote_f32(fn_1017(31743))
+         } else {
+           340282346638528859811704183484516925440.0
+         }
+}
+
+// Function 9998
+// Public source: SkSL::ScalarType::minimumValue() const | src/sksl/ir/SkSLType.cpp | match: exact
+// Initial table slot: 2381
+function fn_9998(a:int):double { // func9998
+  var b:double;
+  br_table[B_c, B_a, ..B_b](a[29]:ubyte - 1)
+  label B_c:
+  return select_if(-2147483648.0,
+                   -32768.0,
+                   call_indirect(a, (a[0]:int)[34]:int) > 31);
+  label B_b:
+  if (call_indirect(a, (a[0]:int)[34]:int) > 31) {
+    return -340282346638528859811704183484516925440.0
+  }
+  b = f64_promote_f32(-(fn_1017(31743)));
+  label B_a:
+  return b;
+}
+
+// Function 9999
+// Public source: SkSL::ScalarType::priority() const | src/sksl/ir/SkSLType.cpp | match: exact
+// Initial table slot: 2378
+function fn_9999(a:byte_ptr):int { // func9999
+  return a[30]
+}
+

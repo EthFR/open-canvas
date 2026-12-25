@@ -1,0 +1,124 @@
+// Function 11443
+// Exports: rg = pencil_paragraph_builder_make
+function pencil_paragraph_builder_make(a:{ a:int, b:int }, b:int, c:{ a:int, b:int }):int { // func11443
+  var d:int_ptr;
+  var e:int_ptr = g_a - 16;
+  g_a = e;
+  if (c) {
+    if (c.b > 0) goto B_d;
+    goto B_a;
+  }
+  if (eqz(1871232[0]:ubyte)) {
+    fn_4881(1871228);
+    1871232[0]:byte = 1;
+  }
+  c = 1871228[0]:int;
+  if (eqz(c)) goto B_c;
+  if (c.b <= 0) goto B_a;
+  label B_d:
+  c.b = c.b + 1;
+  if (b) {
+    d = b[1]:int;
+    if (d <= 0) goto B_a;
+    b[1]:int = d + 1;
+  }
+  e[3] = b;
+  b = c.b;
+  if (b <= 0) goto B_a;
+  c.b = b + 1;
+  e[2] = c;
+  d = g_a - 16;
+  g_a = d;
+  var f:int_ptr = e[3];
+  e[3] = 0;
+  var g:int_ptr = e[2];
+  e[2] = 0;
+  b = allocate_or_abort_207(3956);
+  d[2] = g;
+  d[3] = f;
+  f = g_a - 16;
+  g_a = f;
+  b[0]:int = 1832580;
+  b[1]:int = 1853300;
+  b[278]:int = b + 8;
+  b[565]:int = b + 1124;
+  b[279]:long@4 = 34359738368L;
+  b[888]:int = b + 2272;
+  b[566]:long@4 = 34359738368L;
+  b[889]:long@4 = 34359738368L;
+  g = d[3];
+  d[3] = 0;
+  b[891]:int = g;
+  via_paragraph_builder_make_2459(b + 3568, a);
+  a = d[2];
+  d[2] = 0;
+  b[987]:long@4 = 4294967296L;
+  b[985]:long@4 = 1L;
+  b[983]:long@4 = 0L;
+  b[3928]:byte = 0;
+  b[981]:int = a;
+  g = b + 2260;
+  a = b[1]:int;
+  var h:int = b[566]:int;
+  if (eqz(h)) goto B_h;
+  var i:int = a.a;
+  if (i == ((h = g[0] + h * 284) - 284)[0]:int) {
+    fn_394(h - 276);
+    b[566]:int = b[566]:int - 1;
+    a = b[1]:int;
+    goto B_h;
+  }
+  (h - 280)[0]:int = i;
+  label B_h:
+  f[3] = (a = a.a);
+  f[2] = a;
+  via_paragraph_builder_make_2324(
+    g,
+    f + 12,
+    f + 8,
+    select_if(b[278]:int + (a = b[279]:int) * 276 - 276, b + 3600, a));
+  g_a = f + 16;
+  a = d[2];
+  if (eqz(a)) goto B_j;
+  if (AtomicRmw(a, -1) != 1) goto B_j;
+  call_indirect(a, a.a[2]:int);
+  label B_j:
+  a = d[3];
+  if (eqz(a)) goto B_k;
+  if (AtomicRmw(a, -1) != 1) goto B_k;
+  call_indirect(a, a.a[2]:int);
+  label B_k:
+  g_a = d + 16;
+  d = b;
+  a = e[2];
+  if (eqz(a)) goto B_l;
+  b = a.b;
+  if (b <= 0) goto B_b;
+  a.b = b - 1;
+  if (b != 1) goto B_l;
+  call_indirect(a, a.a[2]:int);
+  label B_l:
+  a = e[3];
+  if (eqz(a)) goto B_m;
+  b = a.b;
+  if (b <= 0) goto B_b;
+  a.b = b - 1;
+  if (b != 1) goto B_m;
+  call_indirect(a, a.a[2]:int);
+  label B_m:
+  a = c.b;
+  if (a <= 0) goto B_b;
+  c.b = a - 1;
+  if (a != 1) goto B_c;
+  call_indirect(c, c.a[2]:int);
+  label B_c:
+  g_a = e + 16;
+  return d;
+  label B_b:
+  fn_407();
+  unreachable;
+  label B_a:
+  fn_479();
+  return unreachable;
+}
+

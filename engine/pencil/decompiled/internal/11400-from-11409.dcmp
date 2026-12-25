@@ -1,0 +1,42 @@
+// Function 11409
+// Public source: portable::lowp::hardlight(SkRasterPipelineStage*, unsigned long, unsigned long, unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8]) | src/core/SkOpts.cpp | match: exact
+// Initial table slot: 808
+function fn_11409(a:int_ptr, b:int, c:int, d:simd, e:simd, f:simd, g:simd, h:simd, i:simd, j:simd, k:simd) { // func11409
+  var l:simd;
+  var m:simd;
+  var n:simd;
+  call_indirect(
+    a + 8,
+    b,
+    c,
+    ((((h i16x8_mul (l = V128 i16x8_sub g)) i16x8_add
+       ((m = V128 i16x8_sub k) i16x8_mul d)) i16x8_add
+      v128_bitselect(
+        (((g i16x8_sub d) i16x8_mul (h i16x8_sub k)) i16x8_shl 1) i16x8_add
+        (n = k i16x8_mul g),
+        h i16x8_mul (d = d i16x8_shl 1),
+        d i16x8_gt_u g)) i16x8_add
+     V128) i16x8_shr_u
+    8,
+    ((((i i16x8_mul l) i16x8_add (m i16x8_mul e)) i16x8_add
+      v128_bitselect(
+        (((g i16x8_sub e) i16x8_mul (i i16x8_sub k)) i16x8_shl 1) i16x8_add n,
+        i i16x8_mul (d = e i16x8_shl 1),
+        d i16x8_gt_u g)) i16x8_add
+     V128) i16x8_shr_u
+    8,
+    ((((j i16x8_mul l) i16x8_add (m i16x8_mul f)) i16x8_add
+      v128_bitselect(
+        (((g i16x8_sub f) i16x8_mul (j i16x8_sub k)) i16x8_shl 1) i16x8_add n,
+        j i16x8_mul (d = f i16x8_shl 1),
+        d i16x8_gt_u g)) i16x8_add
+     V128) i16x8_shr_u
+    8,
+    (((k i16x8_mul l) i16x8_add V128) i16x8_shr_u 8) i16x8_add g,
+    h,
+    i,
+    j,
+    k,
+    a[2]);
+}
+

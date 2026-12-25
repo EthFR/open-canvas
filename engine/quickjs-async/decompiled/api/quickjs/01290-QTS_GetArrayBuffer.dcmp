@@ -1,0 +1,60 @@
+// Function 1290
+// Exports: ba = QTS_GetArrayBuffer
+function QTS_GetArrayBuffer(a:int, b:int):int { // func1290
+  var e:int_ptr;
+  var f:int;
+  var d:int;
+  var g:long;
+  var c:int;
+  if (g_b == 2) {
+    g_c[0]:int = g_c[0]:int - 24;
+    c = g_c[0]:int;
+    a = c[0]:int;
+    d = c[1]:int;
+    e = c[2]:int;
+    g = c[3]:long@4;
+    c = c[5]:int;
+  }
+  b = {
+        if (g_b == 2) {
+          g_c[0]:int = g_c[0]:int - 4;
+          f = (g_c[0]:int)[0]:int;
+        }
+        if (eqz(g_b)) {
+          e = g_a - 16;
+          g_a = e;
+          g = b[0]:long;
+          d = e + 12;
+        }
+        if (eqz(g_b) | eqz(f)) {
+          fn_580(a, d, g);
+          let t0 = 0;
+          if (g_b == 1) goto B_b;
+          d = t0;
+        }
+        if (eqz(g_b)) {
+          if (eqz(d)) goto B_g;
+          b = e[3];
+          a = malloc(b);
+          if (eqz(a)) goto B_g;
+          if (b) { memory_copy(a, d, b) }
+          c = a;
+          label B_g:
+          g_a = e + 16;
+          return c;
+        }
+        unreachable;
+        label B_b:
+      }
+  (g_c[0]:int)[0]:int = b;
+  g_c[0]:int = g_c[0]:int + 4;
+  b = g_c[0]:int;
+  b[0]:int = a;
+  b[1]:int = d;
+  b[2]:int = e;
+  b[3]:long@4 = g;
+  b[5]:int = c;
+  g_c[0]:int = g_c[0]:int + 24;
+  return 0;
+}
+

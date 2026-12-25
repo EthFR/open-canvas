@@ -1,0 +1,33 @@
+// Function 11582
+// Exports: Yd = pencil_color_filter_make_luma
+function pencil_color_filter_make_luma():int { // func11582
+  var d:int;
+  var c:int_ptr = g_a - 16;
+  g_a = c;
+  var b:int_ptr = g_a - 16;
+  g_a = b;
+  var a:int_ptr = fn_755(527);
+  fn_717(b + 8);
+  b[3] = b[2];
+  b[2] = 0;
+  fn_5296(c + 12, a, b + 12);
+  a = b[3];
+  if (eqz(a)) goto B_a;
+  if (AtomicRmw(a, -1) != 1) goto B_a;
+  d = a[1];
+  if (d) { call_indirect(a[3], a[2], d) }
+  free(a);
+  label B_a:
+  a = b[2];
+  if (eqz(a)) goto B_c;
+  if (AtomicRmw(a, -1) != 1) goto B_c;
+  d = a[1];
+  if (d) { call_indirect(a[3], a[2], d) }
+  free(a);
+  label B_c:
+  g_a = b + 16;
+  let t0 = c[3];
+  g_a = c + 16;
+  return t0;
+}
+

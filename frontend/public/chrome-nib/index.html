@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpenCanvas</title>
+    <link rel="stylesheet" href="./assets/index-DzQVIJ9H.css" />
+    <script>
+      const nextFrame = window.requestAnimationFrame.bind(window);
+      const parkedFrames = new Set();
+      let parked = document.hidden;
+      let contextLost = false;
+      let started = false;
+      let dragging = false;
+      let dragAngle = 0;
+      let velocity = 0;
+
+      window.requestAnimationFrame = (callback) => {
+        if (!parked) return nextFrame(callback);
+        parkedFrames.add(callback);
+        return 0;
+      };
+
+      function resume() {
+        if (!parked || document.hidden || contextLost) return;
+        parked = false;
+        for (const callback of parkedFrames) nextFrame(callback);
+        parkedFrames.clear();
+      }
+
+      window.addEventListener("message", (event) => {
+        if (
+          event.source !== window.parent ||
+          event.data?.source !== "pen:chrome-nib"
+        ) {
+          return;
+        }
+        switch (event.data.action) {
+          case "spin":
+            velocity = -240;
+            resume();
+            break;
+          case "drag-start":
+            dragging = true;
+            resume();
+            break;
+          case "drag":
+            if (!dragging) return;
+            dragAngle += event.data.degrees;
+            resume();
+            break;
+          case "drag-end":
+            dragging = false;
+            velocity = event.data.velocity;
+            resume();
+            break;
+        }
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) parked = true;
+        else resume();
+      });
+      window.addEventListener("resize", resume);
+
+      window.__nibStep = (delta, idle) => {
+        if (!Number.isFinite(delta) || !Number.isFinite(idle)) return 0;
+
+        if (!started) {
+          started = true;
+          nextFrame(() => window.parent.postMessage("pen:chrome-nib-ready", "*"));
+          // Bring the marketing scene's 310° starting yaw to 0° before spinning.
+          return 50;
+        }
+        const dragStep = dragAngle;
+        dragAngle = 0;
+        if (dragging) {
+          if (dragStep === 0) parked = true;
+          return dragStep;
+        }
+
+        if (Math.abs(velocity) < 1) {
+          parked = true;
+          return dragStep;
+        }
+        const dt = Math.min(delta, 0.1);
+        velocity *= Math.exp(-dt / 1.1);
+        return dragStep + velocity * dt;
+      };
+
+      window.addEventListener(
+        "webglcontextlost",
+        () => {
+          contextLost = true;
+          parked = true;
+          window.parent.postMessage("pen:chrome-nib-unavailable", "*");
+        },
+        true,
+      );
+    </script>
+    <script type="module" src="./assets/nib.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

@@ -1,0 +1,42 @@
+// Function 11457
+// Exports: ng = pencil_paragraph_get_rects_for_range
+function pencil_paragraph_get_rects_for_range(a:int, b:int, c:int, d:int, e:int, f:int):int { // func11457
+  var h:int;
+  var g:int_ptr = g_a - 16;
+  g_a = g;
+  call_indirect(g + 4, a, b, c, d, e, (a[0]:int)[5]:int);
+  f[0]:int = (e = (c = (a = g[2]) - (b = g[1])) / 20);
+  if (a == b) {
+    d = 0;
+    goto B_c;
+  }
+  d = malloc(c);
+  if (c <= 0) goto B_c;
+  a = 0;
+  if (c != 20) {
+    let t0 = e & 1;
+    e = e & 134217726;
+    loop L_f {
+      (h = d + (f = a * 20))[0]:simd@4 = (f = b + f)[0]:simd@4;
+      h[4]:float = f32_convert_i32_s(f[4]:int);
+      (h = d + (f = (a | 1) * 20))[0]:simd@4 = (f = b + f)[0]:simd@4;
+      h[4]:float = f32_convert_i32_s(f[4]:int);
+      if ((a = a + 2) != e) continue L_f;
+    }
+    if (eqz(t0)) goto B_b;
+  }
+  c = d + (a = a * 20);
+  c[0]:simd@4 = (a = a + b)[0]:simd@4;
+  c[4]:float = f32_convert_i32_s(a[4]:int);
+  goto B_b;
+  label B_c:
+  if (eqz(b)) goto B_a;
+  label B_b:
+  g[2] = b;
+  g[3];
+  free(b);
+  label B_a:
+  g_a = g + 16;
+  return d;
+}
+

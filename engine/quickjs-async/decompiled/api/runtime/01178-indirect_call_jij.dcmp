@@ -1,0 +1,40 @@
+// Function 1178
+// Indirect dispatch signature inferred from the function type
+// Exports: cb = indirect_call_jij
+function indirect_call_jij(tableIndex:int, arg1:int, arg2:long):long { // func1178
+  var e:int;
+  var d:int;
+  if (g_b == 2) {
+    g_c[0]:int = g_c[0]:int - 16;
+    d = g_c[0]:int;
+    tableIndex = d[0]:int;
+    arg2 = d[2]:long@4;
+    arg1 = d[1]:int;
+  }
+  d = {
+        if (eqz(g_b) |
+            eqz(if (g_b == 2) {
+                  g_c[0]:int = g_c[0]:int - 4;
+                  (g_c[0]:int)[0]:int;
+                } else {
+                  e
+                })) {
+          call_indirect(arg1, arg2, tableIndex);
+          let t0 = 0;
+          if (g_b == 1) goto B_b;
+          arg2 = t0;
+        }
+        if (eqz(g_b)) { return arg2 }
+        unreachable;
+        label B_b:
+      }
+  (g_c[0]:int)[0]:int = d;
+  g_c[0]:int = g_c[0]:int + 4;
+  d = g_c[0]:int;
+  d[0]:int = tableIndex;
+  d[1]:int = arg1;
+  d[2]:long@4 = arg2;
+  g_c[0]:int = g_c[0]:int + 16;
+  return 0L;
+}
+

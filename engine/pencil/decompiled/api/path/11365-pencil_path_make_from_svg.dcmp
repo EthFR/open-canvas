@@ -1,0 +1,346 @@
+// Function 11365
+// Exports: sh = pencil_path_make_from_svg
+function pencil_path_make_from_svg(utf8:int, byteLength:int):int { // func11365
+  var d:int;
+  var j:int;
+  var h:int;
+  var f:int;
+  var q:float;
+  var r:float;
+  var w:long;
+  var u:float;
+  var v:float;
+  var x:long;
+  var y:long;
+  var g:int;
+  var m:int;
+  var t:float;
+  var s:float;
+  var l:ubyte_ptr = g_a - 16;
+  g_a = l;
+  var e:int = l + 4;
+  var p:int_ptr = fn_592(l, utf8, byteLength);
+  byteLength = p[0] + 8;
+  var c:int = g_a - 624;
+  g_a = c;
+  var i:int_ptr = fn_399(c + 208);
+  c[24]:long = 0L;
+  c[11]:simd = V128;
+  c[43]:int = 0;
+  if (eqz(byteLength)) goto B_b;
+  var o:int = c + 176 | 8;
+  loop L_d {
+    loop L_e {
+      utf8 = byteLength;
+      byteLength = utf8 + 1;
+      d = utf8[0]:byte;
+      if (d - 1 < 32) continue L_e;
+    }
+    if (d) {
+      var k:int = j;
+      j = {
+            if (d - 48 < 10) goto B_x;
+            br_table[B_x, B_w, B_x, B_x, ..B_v]((d & 255) - 43);
+            label B_x:
+            byteLength = k & 255;
+            if (byteLength != 90) {
+              k;
+              if (byteLength) goto B_u;
+            }
+            e[8]:byte = 0;
+            e[0]:byte = 0;
+            goto B_a;
+            label B_w:
+            loop L_z {
+              byteLength = utf8;
+              utf8 = byteLength + 1;
+              d = byteLength[0]:byte;
+              let t0 = d - 1;
+              if (d == 44) continue L_z;
+              if (t0 < 32) continue L_z;
+            }
+            utf8 = byteLength;
+            k;
+            goto B_u;
+            label B_v:
+            let t1 = d - 32;
+            h = d - 97;
+            loop L_aa {
+              byteLength = (utf8 = byteLength) + 1;
+              let t2 = (f = utf8[0]:byte) - 1;
+              if (f == 44) continue L_aa;
+              if (t2 < 32) continue L_aa;
+            }
+            select_if(t1, d, h = h < 26);
+            label B_u:
+          }
+      br_table[B_j, B_i, B_p, B_i, B_i, B_i, B_i, B_r, B_i, B_i, B_i, B_s, B_t, B_i, B_i, B_i, B_m, B_i, B_o, B_l, B_i, B_q, B_i, B_i, B_i, B_h, ..B_i](
+        (j & 255) - 65);
+      label B_t:
+      byteLength = via_path_make_from_svg_1300(utf8, c + 176, 2);
+      if (h) {
+        c[44]:float = q + c[44]:float;
+        c[45]:float = r + c[45]:float;
+      }
+      c[20]:long = (w = c[22]:long);
+      c[0]:long = w;
+      fn_463(i, c);
+      j = 76;
+      s = c[44]:float;
+      q = s;
+      t = c[45]:float;
+      r = t;
+      if (byteLength) continue L_d;
+      goto B_b;
+      label B_s:
+      byteLength = via_path_make_from_svg_1300(utf8, c + 176, 2);
+      if (h) {
+        c[44]:float = q + c[44]:float;
+        c[45]:float = r + c[45]:float;
+      }
+      c[19]:long = (w = c[22]:long);
+      c[1]:long = w;
+      fn_325(i, c + 8);
+      r = c[45]:float;
+      q = c[44]:float;
+      goto B_g;
+      label B_r:
+      utf8 = via_path_make_from_svg_2988(utf8, c + 172);
+      if (eqz(utf8)) {
+        byteLength = 0;
+        goto B_da;
+      }
+      if (h) { c[43]:float = q + c[43]:float }
+      loop L_ga {
+        byteLength = utf8;
+        utf8 = byteLength + 1;
+        d = byteLength[0]:byte;
+        let t3 = d - 1;
+        if (d == 44) continue L_ga;
+        if (t3 < 32) continue L_ga;
+      }
+      label B_da:
+      q = c[43]:float;
+      c[155]:float = r;
+      c[154]:float = q;
+      c[2]:long = c[154]:long@4;
+      fn_325(i, c + 16);
+      q = c[43]:float;
+      goto B_g;
+      label B_q:
+      utf8 = via_path_make_from_svg_2988(utf8, c + 172);
+      if (eqz(utf8)) {
+        byteLength = 0;
+        goto B_ha;
+      }
+      if (h) { c[43]:float = r + c[43]:float }
+      loop L_ka {
+        byteLength = utf8;
+        utf8 = byteLength + 1;
+        d = byteLength[0]:byte;
+        let t4 = d - 1;
+        if (d == 44) continue L_ka;
+        if (t4 < 32) continue L_ka;
+      }
+      label B_ha:
+      c[155]:float = c[43]:float;
+      c[154]:float = q;
+      c[3]:long = c[154]:long@4;
+      fn_325(i, c + 24);
+      r = c[43]:float;
+      goto B_g;
+      label B_p:
+      byteLength = via_path_make_from_svg_1300(utf8, c + 176, 6);
+      if (eqz(h)) goto B_n;
+      c[44]:float = q + c[44]:float;
+      c[45]:float = r + c[45]:float;
+      c[46]:float = q + c[46]:float;
+      c[47]:float = r + c[47]:float;
+      c[48]:float = q + c[48]:float;
+      c[49]:float = r + c[49]:float;
+      goto B_n;
+      label B_o:
+      byteLength = via_path_make_from_svg_1300(utf8, o, 4);
+      if (h) {
+        c[46]:float = q + c[46]:float;
+        c[47]:float = r + c[47]:float;
+        c[48]:float = q + c[48]:float;
+        c[49]:float = r + c[49]:float;
+      }
+      c[45]:float = r;
+      c[44]:float = q;
+      if ((k & 239) != 67) goto B_n;
+      c[45]:float = r - u - r;
+      c[44]:float = q - v - q;
+      label B_n:
+      c[18]:long = (w = c[22]:long);
+      c[17]:long = (x = c[23]:long);
+      c[16]:long = (y = c[24]:long);
+      c[6]:long = w;
+      c[5]:long = x;
+      c[4]:long = y;
+      fn_870(i, c + 48, c + 40, c + 32);
+      r = c[49]:float;
+      q = c[48]:float;
+      u = c[47]:float;
+      v = c[46]:float;
+      goto B_g;
+      label B_m:
+      byteLength = via_path_make_from_svg_1300(utf8, c + 176, 4);
+      if (eqz(h)) goto B_k;
+      c[44]:float = q + c[44]:float;
+      c[45]:float = r + c[45]:float;
+      c[46]:float = q + c[46]:float;
+      c[47]:float = r + c[47]:float;
+      goto B_k;
+      label B_l:
+      byteLength = via_path_make_from_svg_1300(utf8, o, 2);
+      if (h) {
+        c[46]:float = q + c[46]:float;
+        c[47]:float = r + c[47]:float;
+      }
+      c[45]:float = r;
+      c[44]:float = q;
+      br_table[B_na, B_k, B_k, B_na, ..B_k]((k & 255) - 81)
+      label B_na:
+      c[45]:float = r - u - r;
+      c[44]:float = q - v - q;
+      label B_k:
+      c[15]:long = (w = c[22]:long);
+      c[14]:long = (x = c[23]:long);
+      c[8]:long = w;
+      c[7]:long = x;
+      fn_694(i, c - -64, c + 56);
+      r = c[47]:float;
+      q = c[46]:float;
+      u = c[45]:float;
+      v = c[44]:float;
+      goto B_g;
+      label B_j:
+      byteLength = 0;
+      utf8 = via_path_make_from_svg_1300(utf8, c + 616, 2);
+      if (eqz(utf8)) goto B_g;
+      loop L_oa {
+        d = utf8;
+        utf8 = d + 1;
+        f = d[0]:byte;
+        let t5 = f - 1;
+        if (f == 44) continue L_oa;
+        if (t5 < 32) continue L_oa;
+      }
+      d = via_path_make_from_svg_2988(d, c + 108);
+      if (eqz(d)) goto B_g;
+      loop L_pa {
+        utf8 = d;
+        d = utf8 + 1;
+        f = utf8[0]:byte;
+        let t6 = f - 1;
+        if (f == 44) continue L_pa;
+        if (t6 < 32) continue L_pa;
+      }
+      loop L_qa {
+        d = utf8;
+        utf8 = d + 1;
+        f = d[0]:ubyte;
+        let t7 = i32_extend8_s(f) - 1;
+        if (f == 44) continue L_qa;
+        if (t7 < 32) continue L_qa;
+      }
+      if ((f & 254) != 48) goto B_g;
+      loop L_ra {
+        utf8 = d[1]:byte;
+        let t8 = utf8 - 1;
+        d = d + 1;
+        if (utf8 == 44) continue L_ra;
+        if (t8 < 32) continue L_ra;
+      }
+      loop L_sa {
+        utf8 = d;
+        d = utf8 + 1;
+        g = utf8[0]:ubyte;
+        let t9 = i32_extend8_s(g) - 1;
+        if (g == 44) continue L_sa;
+        if (t9 < 32) continue L_sa;
+      }
+      if ((g & 254) != 48) goto B_g;
+      loop L_ta {
+        m = utf8[1]:byte;
+        let t10 = m - 1;
+        utf8 = d = utf8 + 1;
+        if (m == 44) continue L_ta;
+        if (t10 < 32) continue L_ta;
+      }
+      loop L_ua {
+        utf8 = d;
+        d = utf8 + 1;
+        m = utf8[0]:byte;
+        let t11 = m - 1;
+        if (m == 44) continue L_ua;
+        if (t11 < 32) continue L_ua;
+      }
+      utf8 = via_path_make_from_svg_1300(utf8, c + 176, 2);
+      if (h) {
+        c[44]:float = q + c[44]:float;
+        c[45]:float = r + c[45]:float;
+      }
+      if (eqz(utf8)) goto B_g;
+      c[12]:long = (w = c[77]:long);
+      c[11]:long = (x = c[22]:long);
+      c[10]:long = w;
+      c[9]:long = x;
+      fn_3486(i, c + 80, c[27]:float, f != 48, g == 48, c + 72);
+      byteLength = i[65];
+      if (eqz(byteLength)) goto B_c;
+      byteLength = i[64] + (byteLength << 3);
+      r = (byteLength - 4)[0]:float;
+      q = (byteLength - 8)[0]:float;
+      byteLength = utf8;
+      goto B_g;
+      label B_i:
+      e[8]:byte = 0;
+      e[0]:byte = 0;
+      goto B_a;
+      label B_h:
+      fn_725(i);
+      r = t;
+      q = s;
+      byteLength = utf8;
+      label B_g:
+      t = select_if(t, r, utf8 = k & 255);
+      s = select_if(s, q, utf8);
+      if (byteLength) continue L_d;
+      goto B_b;
+    }
+  }
+  utf8 = c + 616;
+  fn_391(utf8, i, 0);
+  byteLength = utf8[0]:int;
+  utf8[0]:int = 0;
+  e[0]:int = byteLength;
+  e[2]:short = utf8[2]:ushort;
+  e[8]:byte = 1;
+  fn_217(utf8);
+  goto B_a;
+  label B_c:
+  unreachable;
+  label B_b:
+  e[8]:byte = 0;
+  e[0]:byte = 0;
+  label B_a:
+  fn_345(i);
+  g_a = c + 624;
+  fn_209(p);
+  byteLength = 0;
+  if (l[12] != 1) goto B_wa;
+  byteLength = allocate_or_abort_207(8);
+  utf8 = e[0]:int;
+  e[0]:int = 0;
+  byteLength[0]:int = utf8;
+  byteLength[2]:short = e[2]:ushort;
+  if (l[12] != 1) goto B_wa;
+  fn_217(e);
+  label B_wa:
+  g_a = l + 16;
+  return byteLength;
+}
+

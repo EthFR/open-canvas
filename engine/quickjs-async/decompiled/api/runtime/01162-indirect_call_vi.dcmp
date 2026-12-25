@@ -1,0 +1,34 @@
+// Function 1162
+// Indirect dispatch signature inferred from the function type
+// Exports: sb = indirect_call_vi
+function indirect_call_vi(tableIndex:int, arg1:{ a:int, b:int }) { // func1162
+  var c:{ a:int, b:int }
+  if (g_b == 2) {
+    g_c[0]:int = g_c[0]:int - 8;
+    arg1 = g_c[0]:int;
+    tableIndex = arg1.a;
+    arg1 = arg1.b;
+  }
+  c = {
+        if (eqz(g_b) |
+            eqz(if (g_b == 2) {
+                  g_c[0]:int = g_c[0]:int - 4;
+                  (g_c[0]:int)[0]:int;
+                } else {
+                  c
+                })) {
+          call_indirect(arg1, tableIndex);
+          0;
+          if (g_b == 1) goto B_b;
+        }
+        return ;
+        label B_b:
+      }
+  (g_c[0]:int)[0]:int = c;
+  g_c[0]:int = g_c[0]:int + 4;
+  c = g_c[0]:int;
+  c.a = tableIndex;
+  c.b = arg1;
+  g_c[0]:int = g_c[0]:int + 8;
+}
+

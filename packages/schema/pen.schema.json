@@ -1,0 +1,1477 @@
+{
+  "title": ".pen design format",
+  "required": ["version", "children"],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": "2.28" },
+    "fileToken": {
+      "_PRIVATE": true,
+      "type": "string",
+      "description": "Stable token for this .pen file. Assigned on first save if missing."
+    },
+    "fonts": {
+      "_PRIVATE": true,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string" },
+          "url": { "type": "string" },
+          "style": {
+            "type": "string",
+            "enum": ["normal", "italic"]
+          },
+          "weight": {
+            "oneOf": [
+              { "type": "number" },
+              {
+                "type": "array",
+                "items": { "type": "number" },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            ]
+          },
+          "axes": {
+            "type": "array",
+            "description": "Variable font axes with their supported ranges.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "tag": {
+                  "type": "string",
+                  "description": "Four-letter axis tag (e.g., 'wght', 'wdth', 'opsz', 'slnt')."
+                },
+                "start": { "type": "number" },
+                "end": { "type": "number" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "themes": {
+      "description": "Axis -> values, the first is the default.",
+      "type": "object",
+      "patternProperties": {
+        "[^:]+": {
+          "description": "Theme axis (e.g. 'device') -> array of possible values (e.g. ['phone', 'tablet', 'desktop']).",
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        }
+      }
+    },
+    "imports": {
+      "type": "object",
+      "additionalProperties": {
+        "description": "Alias -> relative URI of a .pen file. Its IDs and variables take the alias as prefix: 'ui:button', '$ui:accent'. Not transitive.",
+        "type": "string"
+      }
+    },
+    "variables": {
+      "description": "A themed list resolves to its last entry whose theme matches, and an entry without theme always matches. No match: #000000, 0, \"\" or false.",
+      "type": "object",
+      "patternProperties": {
+        "[^:]+": {
+          "type": "object",
+          "oneOf": [
+            {
+              "required": ["type", "value"],
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "type": { "const": "boolean" },
+                "value": {
+                  "oneOf": [
+                    { "$ref": "#/$defs/booleanOrVariable" },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": ["value"],
+                        "properties": {
+                          "value": { "$ref": "#/$defs/booleanOrVariable" },
+                          "theme": { "$ref": "#/$defs/theme" }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "required": ["type", "value"],
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "type": { "const": "color" },
+                "value": {
+                  "oneOf": [
+                    { "$ref": "#/$defs/colorOrVariable" },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": ["value"],
+                        "properties": {
+                          "value": { "$ref": "#/$defs/colorOrVariable" },
+                          "theme": { "$ref": "#/$defs/theme" }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "required": ["type", "value"],
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "type": { "const": "number" },
+                "value": {
+                  "oneOf": [
+                    { "$ref": "#/$defs/numberOrVariable" },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": ["value"],
+                        "properties": {
+                          "value": { "$ref": "#/$defs/numberOrVariable" },
+                          "theme": { "$ref": "#/$defs/theme" }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "required": ["type", "value"],
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "type": { "const": "string" },
+                "value": {
+                  "oneOf": [
+                    { "$ref": "#/$defs/stringOrVariable" },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": ["value"],
+                        "properties": {
+                          "value": { "$ref": "#/$defs/stringOrVariable" },
+                          "theme": { "$ref": "#/$defs/theme" }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "children": {
+      "description": "At least one page. IDs are unique across the document.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/page" }
+    }
+  },
+
+  "$defs": {
+    "page": {
+      "title": "Page",
+      "description": "A separate canvas.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "id"],
+      "properties": {
+        "type": { "const": "page" },
+        "id": { "type": "string", "_overridable": false },
+        "name": { "type": "string" },
+        "children": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              { "$ref": "#/$defs/frame" },
+              { "$ref": "#/$defs/variants" },
+              { "$ref": "#/$defs/group" },
+              { "$ref": "#/$defs/rectangle" },
+              { "$ref": "#/$defs/ellipse" },
+              {
+                "_PRIVATE": true,
+                "$ref": "#/$defs/line"
+              },
+              { "$ref": "#/$defs/polygon" },
+              { "$ref": "#/$defs/path" },
+              { "$ref": "#/$defs/text" },
+              {
+                "_PRIVATE": true,
+                "$ref": "#/$defs/connection"
+              },
+              { "$ref": "#/$defs/note" },
+              { "$ref": "#/$defs/icon" },
+              { "$ref": "#/$defs/script" },
+              { "$ref": "#/$defs/browser" },
+              { "$ref": "#/$defs/ref" }
+            ]
+          }
+        }
+      }
+    },
+    "theme": {
+      "description": "Axis -> value for the subtree, instances included. Merges per axis with ancestors, the nearest winning.",
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "variable": {
+      "description": "Binds the property to a variable. A number variable on any opacity or innerRadius is a percent, 0..100.",
+      "type": "string",
+      "pattern": "^\\$",
+      "_validationMessage": "\"$variable\""
+    },
+    "numberOrVariable": {
+      "oneOf": [{ "type": "number" }, { "$ref": "#/$defs/variable" }]
+    },
+    "colorOrVariable": {
+      "oneOf": [{ "$ref": "#/$defs/color" }, { "$ref": "#/$defs/variable" }]
+    },
+    "booleanOrVariable": {
+      "oneOf": [{ "type": "boolean" }, { "$ref": "#/$defs/variable" }]
+    },
+    "stringOrVariable": {
+      "oneOf": [{ "type": "string" }, { "$ref": "#/$defs/variable" }]
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "layout": {
+          "description": "Flex direction. Children keep their size and overflow, never shrink or wrap. 'none' places children by x/y.",
+          "enum": ["none", "vertical", "horizontal"],
+          "default": "horizontal"
+        },
+        "gap": {
+          "description": "Space between children. Negative overlaps them.",
+          "$ref": "#/$defs/numberOrVariable",
+          "_requires": { "key": "layout", "in": ["vertical", "horizontal"] },
+          "default": 0
+        },
+        "layoutIncludeStroke": {
+          "_PRIVATE": true,
+          "type": "boolean",
+          "_requires": { "key": "layout", "in": ["vertical", "horizontal"] },
+          "default": false
+        },
+        "padding": {
+          "_validationMessage": "number, [vertical, horizontal], or [top, right, bottom, left], each value can be a number or variable",
+          "_errorTransform": "padding",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/numberOrVariable",
+              "description": "all sides"
+            },
+            {
+              "type": "array",
+              "description": "[vertical, horizontal]",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": { "$ref": "#/$defs/numberOrVariable" }
+            },
+            {
+              "type": "array",
+              "description": "[top, right, bottom, left]",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": { "$ref": "#/$defs/numberOrVariable" }
+            }
+          ],
+          "_requires": { "key": "layout", "in": ["vertical", "horizontal"] },
+          "default": 0
+        },
+        "justifyContent": {
+          "description": "Main axis. Overflow is distributed like free space: center splits it to both sides, space_between overlaps children. space_around puts equal space around each child, so half at the edges. space_between and space_around ignore gap. A fill_container child leaves no space to distribute.",
+          "enum": ["start", "center", "end", "space_between", "space_around"],
+          "_errorTransform": "justifyContent",
+          "_requires": { "key": "layout", "in": ["vertical", "horizontal"] },
+          "default": "start"
+        },
+        "alignItems": {
+          "description": "Cross axis. To stretch, give children fill_container.",
+          "enum": ["start", "center", "end"],
+          "_errorTransform": "alignItems",
+          "_requires": { "key": "layout", "in": ["vertical", "horizontal"] },
+          "default": "start"
+        }
+      }
+    },
+
+    "sizingBehavior": {
+      "type": "string",
+      "pattern": "^(fit_content|fill_container)(\\(-?[0-9]+(\\.[0-9]+)?\\))?$",
+      "_validationMessage": "sizing behavior (fit_content or fill_container, with optional fallback size like fit_content(100))",
+      "_errorTransform": "sizingBehavior",
+      "description": "fit_content: size of the children, but none count on a node with layout none. Hidden, absolute and fill_container children never count.\nfill_container: inside the parent's padding, an equal share of what siblings leave on its layout's main axis and all of the cross axis.\nOptional fallback, like fit_content(100): the size when no child counts, outside a layout or with absolute position, ignored otherwise. 0 without one."
+    },
+
+    "position": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Top-left of the node's box, relative to the parent's top-left, x right, y down, 0 if omitted. Ignored in a layout.",
+      "properties": {
+        "x": { "type": "number", "_requires": { "inLayout": false } },
+        "y": { "type": "number", "_requires": { "inLayout": false } }
+      }
+    },
+
+    "size": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "oneOf": [{ "type": "number" }, { "$ref": "#/$defs/sizingBehavior" }]
+        },
+        "height": {
+          "oneOf": [{ "type": "number" }, { "$ref": "#/$defs/sizingBehavior" }]
+        }
+      }
+    },
+
+    "color": {
+      "description": "Hex color: #RGB, #RRGGBB, or #RRGGBBAA.",
+      "_validationMessage": "color hex string (#RRGGBBAA, #RRGGBB or #RGB)",
+      "_errorTransform": "color",
+      "type": "string",
+      "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$"
+    },
+
+    "affineTransform": {
+      "description": "Affine matrix [a, b, c, d, tx, ty].",
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 6,
+      "maxItems": 6
+    },
+
+    "shaderUniforms": {
+      "description": "Uniform name -> number (float, int), boolean (bool), '#RRGGBB[AA]' (color), 2-4 numbers (vec2-4), image URL, 'pencil:object' or 'pencil:background' (sampler2D), or a variable of the uniform's type. Never @resolution or @time uniforms.",
+      "type": "object",
+      "additionalProperties": {
+        "oneOf": [
+          { "type": "number" },
+          { "type": "boolean" },
+          { "type": "string" },
+          {
+            "type": "array",
+            "items": { "type": "number" },
+            "minItems": 2,
+            "maxItems": 4
+          }
+        ]
+      }
+    },
+
+    "blendMode": {
+      "enum": [
+        "normal",
+        "darken",
+        "multiply",
+        "linearBurn",
+        "colorBurn",
+        "light",
+        "screen",
+        "linearDodge",
+        "colorDodge",
+        "overlay",
+        "softLight",
+        "hardLight",
+        "difference",
+        "exclusion",
+        "hue",
+        "saturation",
+        "color",
+        "luminosity"
+      ]
+    },
+
+    "fill": {
+      "description": "A fill is either a solid color, a gradient or an image. Each fill can have its own blend mode.",
+      "oneOf": [
+        { "$ref": "#/$defs/colorOrVariable" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "color"],
+          "properties": {
+            "type": { "const": "color" },
+            "enabled": { "$ref": "#/$defs/booleanOrVariable" },
+            "blendMode": { "$ref": "#/$defs/blendMode" },
+
+            "color": {
+              "description": "Fill opacity can only be set via the hex alpha channel.",
+              "$ref": "#/$defs/colorOrVariable"
+            }
+          }
+        },
+        {
+          "title": "Gradient",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type"],
+          "properties": {
+            "type": { "const": "gradient" },
+            "enabled": { "$ref": "#/$defs/booleanOrVariable" },
+            "blendMode": { "$ref": "#/$defs/blendMode" },
+            "gradientType": {
+              "description": "Nothing is drawn without it.",
+              "enum": ["linear", "radial", "angular"]
+            },
+            "opacity": {
+              "$ref": "#/$defs/numberOrVariable",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "center": {
+              "description": "Normalized to bbox. Default 0.5,0.5.",
+              "$ref": "#/$defs/position"
+            },
+            "size": {
+              "description": "Normalized to bbox. Default 1,1. Linear: height = gradient length, centered on center, end colors continue past it, width ignored. Radial/Angular: ellipse diameters, the last stop on its edge, so 1,1 touches the box sides.",
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "width": { "$ref": "#/$defs/numberOrVariable" },
+                "height": { "$ref": "#/$defs/numberOrVariable" }
+              }
+            },
+            "rotation": {
+              "description": "Degrees CCW (0° up, 90° left, 180° down). Linear: direction from the first color to the last, so the first is at the bottom at 0° and on the right at 90°. Radial: rotates the ellipse. Angular: where the first color starts, 12 o'clock at 0°, the rest follow clockwise.",
+              "$ref": "#/$defs/numberOrVariable"
+            },
+            "colors": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["color", "position"],
+                "properties": {
+                  "color": { "$ref": "#/$defs/colorOrVariable" },
+                  "position": {
+                    "$ref": "#/$defs/numberOrVariable",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "URL, or a path relative to the .pen file.",
+          "required": ["type"],
+          "properties": {
+            "type": { "const": "image" },
+            "enabled": { "$ref": "#/$defs/booleanOrVariable" },
+            "blendMode": { "$ref": "#/$defs/blendMode" },
+            "opacity": {
+              "$ref": "#/$defs/numberOrVariable",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "url": { "type": "string" },
+            "mode": {
+              "description": "cover fills and crops, contain fits the whole image centered, stretch distorts.",
+              "enum": ["cover", "contain", "stretch"],
+              "default": "cover"
+            },
+            "transform": {
+              "description": "Crops the image. Maps normalized image coordinates (0..1 across its width and height) into the crop's 0..1 box, so cropping x0..x1 and y0..y1 is [1/(x1-x0), 0, 0, 1/(y1-y0), -x0/(x1-x0), -y0/(y1-y0)], like [2, 0, 0, 1, -1, 0] for the right half. The mode fits the crop into the shape like a whole image, and cover keeps it inside the image. Defaults to identity, no crop.",
+              "$ref": "#/$defs/affineTransform"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "URL of a WebGL 1.0 fragment shader, relative to the .pen file. @directives in its block comments describe the uniforms, like a vec2 @resolution that gets the node size in px.",
+          "required": ["type", "url"],
+          "properties": {
+            "type": { "const": "shader" },
+            "enabled": { "$ref": "#/$defs/booleanOrVariable" },
+            "blendMode": { "$ref": "#/$defs/blendMode" },
+            "opacity": {
+              "$ref": "#/$defs/numberOrVariable",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "url": { "type": "string" },
+            "uniforms": { "$ref": "#/$defs/shaderUniforms" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Bezier-interpolated color grid, row-major. Keep edge points at default positions.",
+          "required": ["type"],
+          "properties": {
+            "type": { "const": "mesh_gradient" },
+            "enabled": { "$ref": "#/$defs/booleanOrVariable" },
+            "blendMode": { "$ref": "#/$defs/blendMode" },
+            "opacity": {
+              "$ref": "#/$defs/numberOrVariable",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "columns": { "type": "number" },
+            "rows": { "type": "number" },
+            "colors": {
+              "description": "One per vertex, columns * rows, row by row from the top-left.",
+              "type": "array",
+              "items": { "$ref": "#/$defs/colorOrVariable" }
+            },
+            "points": {
+              "description": "columns * rows points in [0,1]. Defaults to an even grid.",
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "description": "Auto-generated handles.",
+                    "type": "array",
+                    "items": { "type": "number" },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  {
+                    "description": "Optional bezier handles (relative offsets); omitted = auto.",
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "position": {
+                        "type": "array",
+                        "items": { "type": "number" },
+                        "minItems": 2,
+                        "maxItems": 2
+                      },
+                      "leftHandle": {
+                        "type": "array",
+                        "items": { "type": "number" },
+                        "minItems": 2,
+                        "maxItems": 2
+                      },
+                      "rightHandle": {
+                        "type": "array",
+                        "items": { "type": "number" },
+                        "minItems": 2,
+                        "maxItems": 2
+                      },
+                      "topHandle": {
+                        "type": "array",
+                        "items": { "type": "number" },
+                        "minItems": 2,
+                        "maxItems": 2
+                      },
+                      "bottomHandle": {
+                        "type": "array",
+                        "items": { "type": "number" },
+                        "minItems": 2,
+                        "maxItems": 2
+                      }
+                    },
+                    "required": ["position"]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "fills": {
+      "oneOf": [
+        { "$ref": "#/$defs/fill" },
+        { "type": "array", "items": { "$ref": "#/$defs/fill" } }
+      ]
+    },
+
+    "canHaveStroke": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "stroke": {
+          "description": "Drawn in order, the last on top.",
+          "$ref": "#/$defs/fills"
+        },
+        "strokeWidth": {
+          "description": "Uniform or per side, missing sides 0. Only rectangles and frames draw sides apart, other shapes use the widest. Takes no layout space. Draws nothing without `stroke`.",
+          "oneOf": [
+            { "$ref": "#/$defs/numberOrVariable" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "top": { "$ref": "#/$defs/numberOrVariable" },
+                "right": { "$ref": "#/$defs/numberOrVariable" },
+                "bottom": { "$ref": "#/$defs/numberOrVariable" },
+                "left": { "$ref": "#/$defs/numberOrVariable" }
+              }
+            }
+          ],
+          "_requires": { "key": "stroke" },
+          "default": 0
+        },
+        "strokeLinecap": {
+          "enum": ["butt", "round", "square"],
+          "_requires": { "key": "stroke" },
+          "default": "butt"
+        },
+        "strokeLinejoin": {
+          "enum": ["miter", "bevel", "round"],
+          "_requires": { "key": "stroke" },
+          "default": "miter"
+        },
+        "strokeAlignment": {
+          "enum": ["inner", "center", "outer"],
+          "_requires": { "key": "stroke" },
+          "default": "center"
+        },
+        "strokeDash": {
+          "description": "Alternating dash and gap lengths. Rectangles and frames fit them to each side.",
+          "type": "array",
+          "items": { "type": "number", "minimum": 0 },
+          "_requires": { "key": "stroke" }
+        }
+      }
+    },
+
+    "effect": {
+      "oneOf": [
+        {
+          "description": "Blurs the entire node.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type"],
+          "properties": {
+            "enabled": { "$ref": "#/$defs/booleanOrVariable" },
+            "type": { "const": "blur" },
+            "radius": { "$ref": "#/$defs/numberOrVariable" }
+          }
+        },
+        {
+          "description": "Blurs the backdrop behind the node.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type"],
+          "properties": {
+            "enabled": { "$ref": "#/$defs/booleanOrVariable" },
+            "type": { "const": "background_blur" },
+            "radius": { "$ref": "#/$defs/numberOrVariable" }
+          }
+        },
+        {
+          "description": "Glass that refracts what's behind the node near its edges, with a lit rim. An opaque fill on the node covers it.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type"],
+          "properties": {
+            "enabled": { "$ref": "#/$defs/booleanOrVariable" },
+            "type": { "const": "glass" },
+            "tint": {
+              "$ref": "#/$defs/colorOrVariable",
+              "description": "Mixed in by its alpha, like #ffffff40 for milky glass.",
+              "default": "#00000000"
+            },
+            "refraction": {
+              "$ref": "#/$defs/numberOrVariable",
+              "description": "How far the edges bend the backdrop, in pixels.",
+              "minimum": 0,
+              "default": 0
+            },
+            "depth": {
+              "$ref": "#/$defs/numberOrVariable",
+              "description": "Width of the curved rim, px. The rest is flat.",
+              "minimum": 0,
+              "default": 0
+            },
+            "blur": {
+              "$ref": "#/$defs/numberOrVariable",
+              "description": "Blur radius of the backdrop seen through the glass.",
+              "minimum": 0,
+              "default": 0
+            }
+          }
+        },
+        {
+          "title": "Shadow Effect",
+          "description": "Shadow of everything the node draws, children included. A frame with a fill draws its inner shadow under the children.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type"],
+          "properties": {
+            "type": { "const": "shadow" },
+            "enabled": { "$ref": "#/$defs/booleanOrVariable" },
+            "shadowType": { "enum": ["inner", "outer"], "default": "outer" },
+            "offset": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["x", "y"],
+              "properties": {
+                "x": { "$ref": "#/$defs/numberOrVariable" },
+                "y": { "$ref": "#/$defs/numberOrVariable" }
+              }
+            },
+            "blur": {
+              "$ref": "#/$defs/numberOrVariable",
+              "minimum": 0,
+              "default": 0
+            },
+            "color": {
+              "$ref": "#/$defs/colorOrVariable",
+              "default": "#000000"
+            },
+            "blendMode": { "$ref": "#/$defs/blendMode" }
+          }
+        },
+        {
+          "title": "Shader Effect",
+          "description": "Post-processes the rendered node, 'pencil:object', with a shader in the shader fill's format.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "url"],
+          "properties": {
+            "type": { "const": "shader" },
+            "enabled": { "$ref": "#/$defs/booleanOrVariable" },
+            "url": { "type": "string" },
+            "uniforms": { "$ref": "#/$defs/shaderUniforms" }
+          }
+        }
+      ]
+    },
+
+    "effects": {
+      "oneOf": [
+        { "$ref": "#/$defs/effect" },
+        { "type": "array", "items": { "$ref": "#/$defs/effect" } }
+      ]
+    },
+
+    "canHaveGraphics": {
+      "type": "object",
+      "additionalProperties": false,
+      "_unknownKeyTransform": "propertyAlias",
+      "properties": {
+        "fill": {
+          "description": "Drawn in order, the last on top.",
+          "$ref": "#/$defs/fills"
+        }
+      },
+      "allOf": [
+        { "$ref": "#/$defs/canHaveEffects" },
+        { "$ref": "#/$defs/canHaveStroke" }
+      ]
+    },
+
+    "canHaveEffects": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "effect": {
+          "description": "Order only matters between shadows, the last on top, and between shaders, each applied to the previous result.",
+          "$ref": "#/$defs/effects"
+        }
+      }
+    },
+
+    "reusable": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reusable": {
+          "description": "true makes it a component for `ref` nodes. Default false. In a `variants` node, the axis -> value object that a ref's `variant` has to match, axes left out match any value.",
+          "oneOf": [{ "type": "boolean" }, { "$ref": "#/$defs/variant" }],
+          "_overridable": false
+        }
+      }
+    },
+
+    "entity": {
+      "required": ["id"],
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[^/]+$",
+          "_validationMessage": "string without slashes",
+          "description": "Unique, no '/'. Generated if omitted.",
+          "_overridable": false
+        },
+        "name": { "type": "string" },
+        "context": {
+          "description": "Notes for agents. Not drawn.",
+          "type": "string"
+        },
+        "theme": { "$ref": "#/$defs/theme" },
+        "enabled": {
+          "description": "false hides it and takes it out of layout.",
+          "$ref": "#/$defs/booleanOrVariable",
+          "default": true
+        },
+        "opacity": {
+          "description": "0..1, not a percent. Applies to the node and its children as one layer. Drawn clamped to 0..1.",
+          "$ref": "#/$defs/numberOrVariable",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 1
+        },
+        "flipX": {
+          "description": "Mirrors across the left edge. Add width to x to flip in place.",
+          "$ref": "#/$defs/booleanOrVariable",
+          "default": false
+        },
+        "flipY": {
+          "description": "Mirrors across the top edge. Add height to y to flip in place.",
+          "$ref": "#/$defs/booleanOrVariable",
+          "default": false
+        },
+        "layoutPosition": {
+          "description": "absolute: out of the parent's layout, placed by x/y from the parent's top-left corner, padding ignored.",
+          "enum": ["auto", "absolute"],
+          "default": "auto"
+        },
+        "metadata": {
+          "type": "object",
+          "required": ["type"],
+          "additionalProperties": true,
+          "properties": {
+            "type": { "type": "string" }
+          },
+          "_overridable": false
+        },
+        "rotation": {
+          "description": "Degrees CCW around the unrotated box's top-left corner, x/y. Layouts place the rotated bounding box.",
+          "$ref": "#/$defs/numberOrVariable",
+          "default": 0
+        }
+      },
+      "allOf": [{ "$ref": "#/$defs/position" }]
+    },
+
+    "rectangleish": {
+      "type": "object",
+      "additionalProperties": false,
+      "_unknownKeyTransform": "propertyAlias",
+      "properties": {
+        "cornerRadius": {
+          "description": "All radii are scaled down together until the two on each side fit its length, so a large number makes a pill.",
+          "oneOf": [
+            { "$ref": "#/$defs/numberOrVariable" },
+            {
+              "type": "array",
+              "description": "[top-left, top-right, bottom-right, bottom-left]",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": { "$ref": "#/$defs/numberOrVariable" }
+            }
+          ],
+          "default": 0
+        }
+      },
+      "allOf": [
+        { "$ref": "#/$defs/entity" },
+        { "$ref": "#/$defs/size" },
+        { "$ref": "#/$defs/canHaveGraphics" }
+      ]
+    },
+
+    "rectangle": {
+      "title": "Rectangle",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "const": "rectangle" }
+      },
+      "allOf": [
+        { "$ref": "#/$defs/rectangleish" },
+        { "$ref": "#/$defs/reusable" }
+      ]
+    },
+
+    "ellipse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "const": "ellipse" },
+        "innerRadius": {
+          "description": "Ring inner/outer radius ratio. 0=solid, 1=hollow.",
+          "$ref": "#/$defs/numberOrVariable",
+          "default": 0
+        },
+        "startAngle": {
+          "description": "Arc start angle, degrees CCW from right.",
+          "$ref": "#/$defs/numberOrVariable",
+          "default": 0
+        },
+        "sweepAngle": {
+          "description": "Arc length from startAngle. Positive=CCW, negative=CW. Range -360..360.",
+          "$ref": "#/$defs/numberOrVariable",
+          "default": 360
+        }
+      },
+      "allOf": [
+        { "$ref": "#/$defs/entity" },
+        { "$ref": "#/$defs/reusable" },
+        { "$ref": "#/$defs/size" },
+        { "$ref": "#/$defs/canHaveGraphics" }
+      ]
+    },
+
+    "line": {
+      "_PRIVATE": true,
+      "description": "Defined by its bounding rectangle.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": { "type": { "const": "line" } },
+      "allOf": [
+        { "$ref": "#/$defs/entity" },
+        { "$ref": "#/$defs/reusable" },
+        { "$ref": "#/$defs/size" },
+        { "$ref": "#/$defs/canHaveGraphics" }
+      ]
+    },
+
+    "polygon": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "const": "polygon" },
+        "polygonCount": {
+          "description": "Number of corners, the first pointing up. Nothing is drawn without it.",
+          "$ref": "#/$defs/numberOrVariable"
+        },
+        "cornerRadius": { "$ref": "#/$defs/numberOrVariable", "default": 0 }
+      },
+      "allOf": [
+        { "$ref": "#/$defs/entity" },
+        { "$ref": "#/$defs/reusable" },
+        { "$ref": "#/$defs/size" },
+        { "$ref": "#/$defs/canHaveGraphics" }
+      ]
+    },
+
+    "path": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "const": "path" }
+      },
+      "allOf": [
+        { "$ref": "#/$defs/entity" },
+        { "$ref": "#/$defs/reusable" },
+        { "$ref": "#/$defs/size" },
+        { "$ref": "#/$defs/canHaveGraphics" },
+        {
+          "type": "object",
+          "properties": {
+            "fillRule": {
+              "enum": ["nonzero", "evenodd"],
+              "default": "nonzero"
+            },
+            "geometry": {
+              "description": "SVG path.",
+              "type": "string"
+            },
+            "viewBox": {
+              "description": "SVG coord-space [x,y,w,h] stretched onto the node box, not uniformly. Default: tight bbox of geometry.",
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": { "type": "number" }
+            }
+          }
+        }
+      ]
+    },
+
+    "textStyle": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fontFamily": {
+          "description": "An unknown family draws in a fallback font.",
+          "$ref": "#/$defs/stringOrVariable",
+          "_writeDefault": true,
+          "default": "Inter"
+        },
+        "fontSize": {
+          "$ref": "#/$defs/numberOrVariable",
+          "_writeDefault": true,
+          "default": 14
+        },
+        "fontWeight": {
+          "description": "\"100\"..\"900\", \"normal\" or \"bold\".",
+          "$ref": "#/$defs/stringOrVariable",
+          "_errorTransform": "fontWeight",
+          "_writeDefault": true,
+          "default": "normal"
+        },
+        "letterSpacing": {
+          "description": "Pixels, not em.",
+          "$ref": "#/$defs/numberOrVariable",
+          "default": 0
+        },
+        "fontStyle": {
+          "description": "\"normal\" or \"italic\".",
+          "$ref": "#/$defs/stringOrVariable",
+          "default": "normal"
+        },
+        "underline": { "$ref": "#/$defs/booleanOrVariable" },
+        "lineHeight": {
+          "description": "Multiple of fontSize, so a line is fontSize × lineHeight tall. 0 uses the font's own.",
+          "$ref": "#/$defs/numberOrVariable",
+          "default": 0
+        },
+        "textAlign": {
+          "description": "Within the text box. With textGrowth auto the box is as wide as the longest line.",
+          "enum": ["left", "center", "right", "justify"],
+          "_errorTransform": "textAlign",
+          "default": "left"
+        },
+        "textAlignVertical": {
+          "description": "Visible only with textGrowth fixed-width-height.",
+          "enum": ["top", "middle", "bottom"],
+          "_errorTransform": "textAlignVertical",
+          "default": "top"
+        },
+        "strikethrough": { "$ref": "#/$defs/booleanOrVariable" },
+        "href": { "type": "string" }
+      }
+    },
+
+    "textContent": {
+      "description": "Plain string or array of styled spans.",
+      "oneOf": [
+        { "type": "string" },
+        {
+          "_PRIVATE": true,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "content": { "type": "string" }
+            },
+            "$ref": "#/$defs/textStyle"
+          }
+        }
+      ]
+    },
+
+    "text": {
+      "description": "Invisible without a fill, which can be any fill type. Emoji draw as single-color glyphs in the fill color. Stroke keys, underline, strikethrough and href are dropped, neither drawn nor saved.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "const": "text" },
+        "content": {
+          "$ref": "#/$defs/textContent",
+          "default": ""
+        },
+        "textGrowth": {
+          "description": "Required before width/height take effect.\n'auto': sized to the text, no wrapping, only \\n breaks lines, width/height ignored.\n'fixed-width': set width, or it is 0. Wraps at it, height grows.\n'fixed-width-height': set both, or they are 0. Wraps at width, overflows vertically, unclipped.",
+          "enum": ["auto", "fixed-width", "fixed-width-height"],
+          "_errorTransform": "textGrowth",
+          "default": "auto"
+        },
+        "width": {
+          "_requires": {
+            "key": "textGrowth",
+            "in": ["fixed-width", "fixed-width-height"]
+          }
+        },
+        "height": {
+          "_requires": { "key": "textGrowth", "in": ["fixed-width-height"] }
+        }
+      },
+      "allOf": [
+        { "$ref": "#/$defs/entity" },
+        { "$ref": "#/$defs/reusable" },
+        { "$ref": "#/$defs/size" },
+        { "$ref": "#/$defs/canHaveGraphics" },
+        { "$ref": "#/$defs/textStyle" }
+      ]
+    },
+
+    "child": {
+      "oneOf": [
+        { "$ref": "#/$defs/frame" },
+        { "$ref": "#/$defs/variants" },
+        { "$ref": "#/$defs/group" },
+        { "$ref": "#/$defs/rectangle" },
+        { "$ref": "#/$defs/ellipse" },
+        {
+          "_PRIVATE": true,
+          "$ref": "#/$defs/line"
+        },
+        { "$ref": "#/$defs/path" },
+        { "$ref": "#/$defs/polygon" },
+        { "$ref": "#/$defs/text" },
+        { "$ref": "#/$defs/note" },
+        { "$ref": "#/$defs/icon" },
+        { "$ref": "#/$defs/script" },
+        { "$ref": "#/$defs/browser" },
+        { "$ref": "#/$defs/ref" }
+      ]
+    },
+
+    "canHaveChildren": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "children": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/child" }
+        }
+      }
+    },
+
+    "frame": {
+      "title": "Frame",
+      "description": "Width and height default to fit_content.",
+      "additionalProperties": false,
+      "required": ["type"],
+      "type": "object",
+      "properties": {
+        "type": { "const": "frame" },
+        "clip": {
+          "description": "Clips what children draw, strokes and shadows included, to its shape, rounded corners included.",
+          "$ref": "#/$defs/booleanOrVariable",
+          "default": false
+        },
+        "placeholder": {
+          "description": "Shows a Generating label while you work on it. Cleared when the user saves.",
+          "type": "boolean",
+          "default": false
+        },
+        "slot": {
+          "description": "Marks a slot for instances to fill, listing IDs of suggested components. Any frame of an instance that is empty in the component can take children.",
+          "oneOf": [
+            {
+              "const": false
+            },
+            {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          ],
+          "_overridable": false
+        },
+        "width": { "default": "fit_content" },
+        "height": { "default": "fit_content" }
+      },
+      "allOf": [
+        { "$ref": "#/$defs/rectangleish" },
+        { "$ref": "#/$defs/reusable" },
+        { "$ref": "#/$defs/canHaveChildren" },
+        { "$ref": "#/$defs/layout" }
+      ]
+    },
+
+    "variant": {
+      "description": "Maps variant axis names to values.",
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+
+    "variants": {
+      "title": "Variants",
+      "description": "Frame, with a frame's defaults, whose top-level reusable descendants are a component's variants. A ref to it shows the first variant matching its `variant`, missing axes taking their first value.",
+      "additionalProperties": false,
+      "required": ["type"],
+      "type": "object",
+      "properties": {
+        "type": { "const": "variants" },
+        "reusable": {
+          "description": "Axis -> values, the first is the default.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "_overridable": false
+        },
+        "clip": {
+          "description": "Clips what children draw, strokes and shadows included, to its shape, rounded corners included.",
+          "$ref": "#/$defs/booleanOrVariable",
+          "default": false
+        },
+        "placeholder": {
+          "description": "Shows a Generating label while you work on it. Cleared when the user saves.",
+          "type": "boolean",
+          "default": false
+        },
+        "width": { "default": "fit_content" },
+        "height": { "default": "fit_content" }
+      },
+      "allOf": [
+        { "$ref": "#/$defs/rectangleish" },
+        { "$ref": "#/$defs/canHaveChildren" },
+        { "$ref": "#/$defs/layout" }
+      ]
+    },
+
+    "browser": {
+      "title": "Browser",
+      "description": "Live web page shown on the canvas.",
+      "additionalProperties": false,
+      "required": ["type"],
+      "type": "object",
+      "properties": {
+        "type": { "const": "browser" },
+        "url": {
+          "description": "Page URL with its scheme, like https://pen.dev. Without a scheme it is a file path relative to the document. Empty shows a URL prompt.",
+          "type": "string"
+        },
+        "deviceId": {
+          "description": "Device to emulate, 'phone' or 'tablet-landscape'. Omit for responsive.",
+          "type": "string"
+        },
+        "zoom": {
+          "description": "Page zoom factor.",
+          "type": "number",
+          "default": 1
+        },
+        "scrollX": { "type": "number", "default": 0 },
+        "scrollY": { "type": "number", "default": 0 },
+        "cornerRadius": {
+          "oneOf": [
+            { "$ref": "#/$defs/numberOrVariable" },
+            {
+              "type": "array",
+              "description": "[top-left, top-right, bottom-right, bottom-left]",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": { "$ref": "#/$defs/numberOrVariable" }
+            }
+          ],
+          "default": 16
+        }
+      },
+      "allOf": [
+        { "$ref": "#/$defs/entity" },
+        { "$ref": "#/$defs/size" },
+        { "$ref": "#/$defs/canHaveEffects" },
+        { "$ref": "#/$defs/canHaveStroke" }
+      ]
+    },
+
+    "icon": {
+      "title": "Icon",
+      "description": "Scaled to fit its box, 0x0 without width and height.",
+      "additionalProperties": false,
+      "_unknownKeyTransform": "iconAlias",
+      "required": ["type"],
+      "type": "object",
+      "properties": {
+        "type": { "const": "icon" },
+        "library": {
+          "description": "Valid: 'lucide', 'feather', 'Material Symbols Outlined', 'Material Symbols Rounded', 'Material Symbols Sharp', 'phosphor'.",
+          "$ref": "#/$defs/stringOrVariable",
+          "_writeDefault": true,
+          "default": "Material Symbols Rounded"
+        },
+        "icon": { "$ref": "#/$defs/stringOrVariable" },
+        "weight": {
+          "description": "100-700, Material Symbols only.",
+          "$ref": "#/$defs/numberOrVariable",
+          "default": 200
+        },
+        "fill": {
+          "description": "Invisible without one.",
+          "$ref": "#/$defs/fills"
+        }
+      },
+      "allOf": [
+        { "$ref": "#/$defs/entity" },
+        { "$ref": "#/$defs/reusable" },
+        { "$ref": "#/$defs/size" },
+        { "$ref": "#/$defs/canHaveEffects" }
+      ]
+    },
+
+    "group": {
+      "title": "Group",
+      "description": "Children are relative to its x/y. Its box is their bounds offset by its x/y, and a layout places that box.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "const": "group" },
+        "width": {
+          "_PRIVATE": true,
+          "$ref": "#/$defs/sizingBehavior",
+          "_requires": { "inLayout": true },
+          "default": "fit_content"
+        },
+        "height": {
+          "_PRIVATE": true,
+          "$ref": "#/$defs/sizingBehavior",
+          "_requires": { "inLayout": true },
+          "default": "fit_content"
+        }
+      },
+      "allOf": [
+        { "$ref": "#/$defs/entity" },
+        { "$ref": "#/$defs/reusable" },
+        { "$ref": "#/$defs/canHaveChildren" },
+        { "$ref": "#/$defs/canHaveEffects" }
+      ]
+    },
+
+    "connectionAnchor": {
+      "_PRIVATE": true,
+      "enum": ["center", "top", "left", "bottom", "right"]
+    },
+
+    "connection": {
+      "_PRIVATE": true,
+      "description": "Connection between objects.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "source", "target"],
+      "properties": {
+        "type": { "const": "connection" },
+        "source": { "$ref": "#/$defs/connectionEndpoint" },
+        "target": { "$ref": "#/$defs/connectionEndpoint" }
+      },
+      "allOf": [
+        { "$ref": "#/$defs/entity" },
+        { "$ref": "#/$defs/canHaveStroke" }
+      ]
+    },
+
+    "connectionEndpoint": {
+      "_PRIVATE": true,
+      "description": "Slash-separated path of object IDs.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "anchor"],
+      "properties": {
+        "path": { "$ref": "#/$defs/idPath" },
+        "anchor": { "$ref": "#/$defs/connectionAnchor" }
+      }
+    },
+
+    "idPath": {
+      "type": "string",
+      "pattern": "^[^/]+(/[^/]+)*$",
+      "_validationMessage": "slash-separated path of IDs"
+    },
+
+    "note": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "const": "note" },
+        "content": {
+          "$ref": "#/$defs/textContent",
+          "default": ""
+        },
+        "color": {
+          "description": "Default #FEE484.",
+          "$ref": "#/$defs/colorOrVariable"
+        }
+      },
+      "allOf": [{ "$ref": "#/$defs/entity" }, { "$ref": "#/$defs/size" }]
+    },
+
+    "script": {
+      "description": "Generates nested children from JavaScript.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "const": "script" },
+        "clip": {
+          "description": "Clip overflow.",
+          "$ref": "#/$defs/booleanOrVariable",
+          "default": false
+        },
+        "scriptUri": {
+          "description": "JS file URI, relative to the .pen file.",
+          "type": "string"
+        },
+        "inputs": {
+          "type": "object",
+          "description": "Input values by name.",
+          "additionalProperties": {
+            "oneOf": [
+              { "type": "string" },
+              { "type": "number" },
+              { "type": "boolean" },
+              { "$ref": "#/$defs/variable" }
+            ]
+          }
+        }
+      },
+      "allOf": [
+        { "$ref": "#/$defs/entity" },
+        { "$ref": "#/$defs/reusable" },
+        { "$ref": "#/$defs/size" }
+      ]
+    },
+
+    "ref": {
+      "description": "Instance of a component. Other keys, sizes included, override the component's root. Anything not overridden follows the component.",
+      "type": "object",
+      "required": ["type", "ref"],
+      "properties": {
+        "type": { "const": "ref" },
+        "ref": {
+          "description": "ID of the referenced object.",
+          "type": "string",
+          "pattern": "^[^/]+$",
+          "_validationMessage": "string without slashes"
+        },
+        "variant": {
+          "description": "When `ref` is a `variants` node, selects the variant. Axes left out take their first value.",
+          "$ref": "#/$defs/variant"
+        },
+        "descendants": {
+          "type": "object",
+          "propertyNames": {
+            "description": "ID path, like 'btn/label'.",
+            "$ref": "#/$defs/idPath"
+          },
+          "additionalProperties": {
+            "description": "Without `type`: properties merged into the descendant, and `children` replaces its children. With `type`: a new node tree replaces it.",
+            "type": "object"
+          }
+        }
+      },
+      "additionalProperties": true,
+      "allOf": [{ "$ref": "#/$defs/entity" }, { "$ref": "#/$defs/reusable" }]
+    }
+  }
+}

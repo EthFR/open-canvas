@@ -1,0 +1,66 @@
+#!/usr/bin/env node
+const path = require("node:path");
+const { pathToFileURL } = require("node:url");
+
+const platformPackages = {
+  "darwin-arm64": {
+    "executablePath": [
+      "dist",
+      "Open Computer Use.app",
+      "Contents",
+      "MacOS",
+      "OpenComputerUse"
+    ]
+  },
+  "darwin-x64": {
+    "executablePath": [
+      "dist",
+      "Open Computer Use.app",
+      "Contents",
+      "MacOS",
+      "OpenComputerUse"
+    ]
+  },
+  "linux-arm64": {
+    "executablePath": [
+      "dist",
+      "linux",
+      "arm64",
+      "open-computer-use"
+    ]
+  },
+  "linux-x64": {
+    "executablePath": [
+      "dist",
+      "linux",
+      "amd64",
+      "open-computer-use"
+    ]
+  },
+  "win32-arm64": {
+    "executablePath": [
+      "dist",
+      "windows",
+      "arm64",
+      "open-computer-use.exe"
+    ]
+  },
+  "win32-x64": {
+    "executablePath": [
+      "dist",
+      "windows",
+      "amd64",
+      "open-computer-use.exe"
+    ]
+  }
+};
+const packageRoot = path.resolve(__dirname, "..");
+const cliModule = pathToFileURL(path.join(packageRoot, "scripts", "node-repl", "open-computer-use-cli.mjs")).href;
+
+import(cliModule)
+  .then(({ main }) => main({ packageRoot, platformPackages }))
+  .then(code => { process.exitCode = Number.isInteger(code) ? code : 1; })
+  .catch(error => {
+    console.error(`open-computer-use: ${error instanceof Error ? error.message : String(error)}`);
+    process.exitCode = 1;
+  });

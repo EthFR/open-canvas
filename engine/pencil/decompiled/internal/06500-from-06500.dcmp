@@ -1,0 +1,2617 @@
+// Function 6500
+// Initial table slot: 8875
+function fn_6500(a:int_ptr):int { // func6500
+  return a + (a[0] - 68)[0]:int
+}
+
+// Function 6501
+// Initial table slot: 8874
+function fn_6501(a:int_ptr):int { // func6501
+  return a + (a[0] + -64)[0]:int
+}
+
+// Function 6502
+// Initial table slot: 8884
+function fn_6502(a:{ a:int, b:int, c:int }) { // func6502
+  a = a + (a.a - 32)[0]:int;
+  var b:int = a.b;
+  a.b = 0;
+  if (eqz(b)) goto B_a;
+  if (AtomicRmw(b, -1) != 1) goto B_a;
+  fn_241(b);
+  label B_a:
+  b = a.c;
+  a.c = 0;
+  if (eqz(b)) goto B_b;
+  if (AtomicRmw(b, -1) != 1) goto B_b;
+  fn_241(b);
+  label B_b:
+  fn_941(a + (a.a - 12)[0]:int);
+}
+
+// Function 6503
+// Initial table slot: 8883
+function fn_6503(a:{ a:int, b:int, c:int }) { // func6503
+  a = a + (a.a - 28)[0]:int;
+  var b:int = a.b;
+  a.b = 0;
+  if (eqz(b)) goto B_a;
+  if (AtomicRmw(b, -1) != 1) goto B_a;
+  fn_241(b);
+  label B_a:
+  b = a.c;
+  a.c = 0;
+  if (eqz(b)) goto B_b;
+  if (AtomicRmw(b, -1) != 1) goto B_b;
+  fn_241(b);
+  label B_b:
+  fn_941(a + (a.a - 12)[0]:int);
+}
+
+// Function 6504
+// Public source: GrAttachment::getResourceType() const | src/gpu/ganesh/GrAttachment.cpp (shared by several files) | match: exact
+// Initial table slot: 8843
+function fn_6504(a:ubyte_ptr):int { // func6504
+  return select_if(29815, 63562, a[160] == 1)
+}
+
+// Function 6505
+// Public source: portable::matrix_multiply_4(SkRasterPipelineStage*, unsigned long, unsigned long, std::byte*, float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4]) | src/core/SkOpts.cpp | match: exact
+// Initial table slot: 563
+function fn_6505(a:int_ptr, b:int, c:int, d:int, e:simd, f:simd, g:simd, h:simd, i:simd, j:simd, k:simd, l:simd) { // func6505
+  var m:int;
+  var r:int;
+  var p:int;
+  var q:int;
+  var n:{ a:simd, b:simd, c:simd, d:simd } = d + (m = a[1])[0]:int;
+  var o:{ a:simd, b:simd, c:simd, d:simd } = 
+    n + ((r = m[6]:ubyte) * (p = m[5]:ubyte) << 4);
+  var s:int = o + (p << 6);
+  var t:simd_ptr = o + (m = p << 4);
+  var u:simd_ptr = t + m;
+  var v:simd_ptr = u + m;
+  var w:simd_ptr = o + 48 + m;
+  var x:simd_ptr = w + m;
+  var y:simd_ptr = x + m;
+  var z:simd_ptr = o + 32 + m;
+  var aa:simd_ptr = z + m;
+  var ba:simd_ptr = aa + m;
+  var ca:simd_ptr = o + 16 + m;
+  var da:simd_ptr = ca + m;
+  var ea:simd_ptr = da + m;
+  var fa:int = p != 1;
+  var ga:int = p == 2;
+  p = p == 3;
+  loop L_a {
+    n.a =
+      (((o.a f32x4_mul (m = s + (q << 6))[0]:simd) f32x4_add
+        (t[0] f32x4_mul m[1]:simd)) f32x4_add
+       (u[0] f32x4_mul m[2]:simd)) f32x4_add
+      (v[0] f32x4_mul m[3]:simd);
+    n = 
+      {
+        n + 16;
+        if (eqz(fa)) goto B_b;
+        n.b =
+          (((o.b f32x4_mul m[0]:simd) f32x4_add (ca[0] f32x4_mul m[1]:simd)) f32x4_add
+           (da[0] f32x4_mul m[2]:simd)) f32x4_add
+          (ea[0] f32x4_mul m[3]:simd);
+        n + 32;
+        if (ga) goto B_b;
+        n.c =
+          (((o.c f32x4_mul m[0]:simd) f32x4_add (z[0] f32x4_mul m[1]:simd)) f32x4_add
+           (aa[0] f32x4_mul m[2]:simd)) f32x4_add
+          (ba[0] f32x4_mul m[3]:simd);
+        n + 48;
+        if (p) goto B_b;
+        n.d =
+          (((o.d f32x4_mul m[0]:simd) f32x4_add (w[0] f32x4_mul m[1]:simd)) f32x4_add
+           (x[0] f32x4_mul m[2]:simd)) f32x4_add
+          (y[0] f32x4_mul m[3]:simd);
+        n - -64;
+        label B_b:
+      }
+    q = q + 1;
+    if (q != r) continue L_a;
+  }
+  call_indirect(a + 8, b, c, d, e, f, g, h, i, j, k, l, a[2]);
+}
+
+// Function 6506
+// Initial table slot: 8848
+function fn_6506(a:int, b:int) { // func6506
+  var d:int;
+  var i:long;
+  var g:int;
+  var h:int;
+  var c:long_ptr = g_a - 128;
+  g_a = c;
+  if (eqz(a[160]:ubyte & 5)) {
+    var e:int = a[152]:ubyte;
+    let t0 = (a[28]:int)[2]:int;
+    call_indirect(d = c + 24, a, (a[0]:int)[11]:int);
+    c[2] = (i = a[35]:long@4);
+    g = a[188]:ubyte;
+    h = a[41]:int;
+    a = a[160]:ubyte;
+    c[1] = i;
+    fn_3863(t0, d, c + 8, a, h, e, g, b);
+    if (d[80]:ubyte == 1) { call_indirect(d, (d[0]:int)[0]:int) }
+    d[80]:byte = 0;
+  }
+  g_a = c + 128;
+}
+
+// Function 6507
+// Initial table slot: 8849
+function fn_6507(a:int):int { // func6507
+  var g:long;
+  var b:int;
+  var c:int = g_a - 224;
+  g_a = c;
+  if (a[160]:ubyte & 4) goto B_a;
+  if (a[188]:ubyte & 1) goto B_a;
+  var d:int = c + 120;
+  call_indirect(d, a, (a[0]:int)[11]:int);
+  b = 
+    if (d[96]:ubyte == 1) { call_indirect(d, (d[0]:int)[2]:int) } else { 0 }
+  c[0]:long = (g = a[35]:long@4);
+  c[14]:long = g;
+  var e:int = {
+                if (b - 1 >= 3) {
+                  if (eqz(b)) {
+                    c[1]:int * c[0]:int;
+                    goto B_c;
+                  }
+                  unreachable;
+                }
+                (c[1]:int + 3 >> 2) * (c[0]:int + 3 >> 2);
+                label B_c:
+              }
+  b = c + 8;
+  call_indirect(b, a, (a[0]:int)[11]:int);
+  var f:int = 
+    if (b[96]:ubyte == 1) { call_indirect(b, (b[0]:int)[3]:int) } else { 0 }
+  if (b[80]:ubyte == 1) { call_indirect(b, (b[0]:int)[0]:int) }
+  b[80]:byte = 0;
+  b = a[41]:int * e * f;
+  if (d[80]:ubyte == 1) { call_indirect(d, (d[0]:int)[0]:int) }
+  d[80]:byte = 0;
+  label B_a:
+  g_a = c + 224;
+  return b;
+}
+
+// Function 6508
+// Public source: portable::matrix_multiply_3(SkRasterPipelineStage*, unsigned long, unsigned long, std::byte*, float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4]) | src/core/SkOpts.cpp | match: exact
+// Initial table slot: 562
+function fn_6508(a:int_ptr, b:int, c:int, d:int, e:simd, f:simd, g:simd, h:simd, i:simd, j:simd, k:simd, l:simd) { // func6508
+  var m:int;
+  var r:int;
+  var p:int;
+  var q:int;
+  var n:{ a:simd, b:simd, c:simd, d:simd } = d + (m = a[1])[0]:int;
+  var o:{ a:simd, b:simd, c:simd, d:simd } = 
+    n + ((r = m[6]:ubyte) * (p = m[5]:ubyte) << 4);
+  var s:int = o + p * 48;
+  var t:simd_ptr = o + (m = p << 4);
+  var u:simd_ptr = t + m;
+  var v:simd_ptr = o + 48 + m;
+  var w:simd_ptr = v + m;
+  var x:simd_ptr = o + 32 + m;
+  var y:simd_ptr = x + m;
+  var z:simd_ptr = o + 16 + m;
+  var aa:simd_ptr = z + m;
+  var ba:int = p != 1;
+  var ca:int = p == 2;
+  p = p == 3;
+  loop L_a {
+    n.a =
+      ((o.a f32x4_mul (m = s + q * 48)[0]:simd) f32x4_add
+       (t[0] f32x4_mul m[1]:simd)) f32x4_add
+      (u[0] f32x4_mul m[2]:simd);
+    n = 
+      {
+        n + 16;
+        if (eqz(ba)) goto B_b;
+        n.b =
+          ((o.b f32x4_mul m[0]:simd) f32x4_add (z[0] f32x4_mul m[1]:simd)) f32x4_add
+          (aa[0] f32x4_mul m[2]:simd);
+        n + 32;
+        if (ca) goto B_b;
+        n.c =
+          ((o.c f32x4_mul m[0]:simd) f32x4_add (x[0] f32x4_mul m[1]:simd)) f32x4_add
+          (y[0] f32x4_mul m[2]:simd);
+        n + 48;
+        if (p) goto B_b;
+        n.d =
+          ((o.d f32x4_mul m[0]:simd) f32x4_add (v[0] f32x4_mul m[1]:simd)) f32x4_add
+          (w[0] f32x4_mul m[2]:simd);
+        n - -64;
+        label B_b:
+      }
+    q = q + 1;
+    if (q != r) continue L_a;
+  }
+  call_indirect(a + 8, b, c, d, e, f, g, h, i, j, k, l, a[2]);
+}
+
+// Function 6509
+// Public source: portable::matrix_multiply_2(SkRasterPipelineStage*, unsigned long, unsigned long, std::byte*, float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4]) | src/core/SkOpts.cpp | match: exact
+// Initial table slot: 561
+function fn_6509(a:int_ptr, b:int, c:int, d:int, e:simd, f:simd, g:simd, h:simd, i:simd, j:simd, k:simd, l:simd) { // func6509
+  var m:int;
+  var r:int;
+  var p:int;
+  var o:{ a:simd, b:simd, c:simd, d:simd, e:simd, f:simd, g:simd, h:simd }
+  var q:int;
+  var n:{ a:simd, b:simd, c:simd, d:simd } = d + (m = a[1])[0]:int;
+  n.a =
+    ((m = n + (((r = m[6]:ubyte) * (p = m[5]:ubyte) & 255) << 4))[0]:simd f32x4_mul
+     (o = m + (p << 5)).a) f32x4_add
+    ((m + (q = p << 4))[0]:simd f32x4_mul o.b);
+  n = {
+        n + 16;
+        if (p == 1) goto B_a;
+        n.b =
+          (m[1]:simd f32x4_mul o.a) f32x4_add
+          ((m + 16 + q)[0]:simd f32x4_mul o.b);
+        n + 32;
+        if (p == 2) goto B_a;
+        n.c =
+          (m[2]:simd f32x4_mul o.a) f32x4_add
+          (((q = p << 4) + m + 32)[0]:simd f32x4_mul o.b);
+        n + 48;
+        if (p == 3) goto B_a;
+        n.d =
+          (m[3]:simd f32x4_mul o.a) f32x4_add
+          ((m + 48 + q)[0]:simd f32x4_mul o.b);
+        n - -64;
+        label B_a:
+      }
+  if (r == 1) goto B_b;
+  n.a =
+    (m[0]:simd f32x4_mul o.c) f32x4_add
+    ((m + (q = p << 4))[0]:simd f32x4_mul o.d);
+  n = {
+        n + 16;
+        if (p == 1) goto B_c;
+        n.b =
+          (m[1]:simd f32x4_mul o.c) f32x4_add
+          ((m + 16 + q)[0]:simd f32x4_mul o.d);
+        n + 32;
+        if (p == 2) goto B_c;
+        n.c =
+          (m[2]:simd f32x4_mul o.c) f32x4_add
+          (((q = p << 4) + m + 32)[0]:simd f32x4_mul o.d);
+        n + 48;
+        if (p == 3) goto B_c;
+        n.d =
+          (m[3]:simd f32x4_mul o.c) f32x4_add
+          ((m + 48 + q)[0]:simd f32x4_mul o.d);
+        n - -64;
+        label B_c:
+      }
+  if (r == 2) goto B_b;
+  n.a =
+    (m[0]:simd f32x4_mul o.e) f32x4_add
+    ((m + (q = p << 4))[0]:simd f32x4_mul o.f);
+  n = {
+        n + 16;
+        if (p == 1) goto B_d;
+        n.b =
+          (m[1]:simd f32x4_mul o.e) f32x4_add
+          ((m + 16 + q)[0]:simd f32x4_mul o.f);
+        n + 32;
+        if (p == 2) goto B_d;
+        n.c =
+          (m[2]:simd f32x4_mul o.e) f32x4_add
+          (((q = p << 4) + m + 32)[0]:simd f32x4_mul o.f);
+        n + 48;
+        if (p == 3) goto B_d;
+        n.d =
+          (m[3]:simd f32x4_mul o.e) f32x4_add
+          ((m + 48 + q)[0]:simd f32x4_mul o.f);
+        n - -64;
+        label B_d:
+      }
+  if (r == 3) goto B_b;
+  n.a =
+    (m[0]:simd f32x4_mul o.g) f32x4_add
+    ((m + (r = p << 4))[0]:simd f32x4_mul o.h);
+  if (p == 1) goto B_b;
+  n.b =
+    (m[1]:simd f32x4_mul o.g) f32x4_add
+    ((m + 16 + r)[0]:simd f32x4_mul o.h);
+  if (p == 2) goto B_b;
+  n.c =
+    (m[2]:simd f32x4_mul o.g) f32x4_add
+    ((m + 32 + r)[0]:simd f32x4_mul o.h);
+  if (p == 3) goto B_b;
+  n.d =
+    (m[3]:simd f32x4_mul o.g) f32x4_add
+    ((m + 48 + r)[0]:simd f32x4_mul o.h);
+  label B_b:
+  call_indirect(a + 8, b, c, d, e, f, g, h, i, j, k, l, a[2]);
+}
+
+// Function 6510
+// Public source: GrColorSpaceXformEffect::onMakeProgramImpl() const::Impl::onSetData(GrGLSLProgramDataManager const&, GrFragmentProcessor const&) | src/gpu/ganesh/GrColorSpaceXform.cpp | match: exact
+// Initial table slot: 7140
+function fn_6510(a:int, b:int_ptr, c:int_ptr) { // func6510
+  c = c[11];
+  if (a[41]:ubyte == 1) { call_indirect(b, a[5]:int, 7, c + 16, (b[0])[5]:int) }
+  if (a[42]:ubyte == 1) { call_indirect(b, a[6]:int, 1, c + 108, (b[0])[17]:int) }
+  if (a[43]:ubyte == 1) { call_indirect(b, a[7]:int, c + 72, (b[0])[19]:int) }
+  if (a[44]:ubyte == 1) { call_indirect(b, a[8]:int, 1, c + 124, (b[0])[17]:int) }
+  if (a[45]:ubyte == 1) { call_indirect(b, a[9]:int, 7, c + 44, (b[0])[5]:int) }
+}
+
+// Function 6511
+// Public source: GrColorSpaceXformEffect::onMakeProgramImpl() const::Impl::emitCode(GrFragmentProcessor::ProgramImpl::EmitArgs&) | src/gpu/ganesh/GrColorSpaceXform.cpp | match: exact
+// Initial table slot: 7139
+function fn_6511(a:int_ptr, b:int_ptr) { // func6511
+  var c:int = g_a - 32;
+  g_a = c;
+  var d:int_ptr = b[0];
+  var e:int = a + 20;
+  fn_1855(e, b[1], (b[3])[11]:int);
+  c[1]:long = 0L;
+  c[6]:long@4 = 0L;
+  var f:int = c + 20;
+  fn_430(f, a, 0, 0, 0, b, c + 8);
+  a = c + 24;
+  a[0] = 1853300;
+  fn_1859(d + (d[0] - 12)[0]:int, a, c[5]:int + 8, e);
+  let t0 = (d[0] - 12)[0]:int;
+  c[0]:int = a[0] + 8;
+  fn_213(t0 + d, 83616, c);
+  fn_209(a);
+  fn_209(f);
+  g_a = c + 32;
+}
+
+// Function 6512
+// Public source: GrFragmentProcessor::ProgramImpl::~ProgramImpl() | src/gpu/ganesh/GrColorSpaceXform.cpp (shared by several files) | match: exact
+// Initial table slot: 7071
+function fn_6512(a:int):int { // func6512
+  a[0]:int = 1837868;
+  var b:int_ptr = a[3]:int;
+  if (b) {
+    var c:int_ptr = a[2]:int;
+    var d:int = c + (b << 2);
+    loop L_b {
+      b = c[0];
+      c[0] = 0;
+      if (b) { call_indirect(b, (b[0])[1]:int) }
+      c = c + 4;
+      if (c < d) continue L_b;
+    }
+  }
+  if (a[16]:ubyte & 1) { free_if_nonzero_208(a[2]:int) }
+  fn_209(a + 4);
+  return a;
+}
+
+// Function 6513
+// Public source: GrFragmentProcessor::constantOutputForConstantInput(SkRGBA4f<(SkAlphaType)2> const&) const | src/gpu/ganesh/GrColorSpaceXform.cpp (shared by several files) | match: likely
+// Initial table slot: 7097
+function fn_6513(a:{ a:int, b:int }, b:int, c:int) { // func6513
+  a = g_a - 16;
+  g_a = a;
+  a.b = 438;
+  a.a = 56474;
+  fn_231(124483, a);
+  unreachable;
+}
+
+// Function 6514
+// Public source: portable::shuffle(SkRasterPipelineStage*, unsigned long, unsigned long, std::byte*, float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4]) | src/core/SkOpts.cpp | match: exact
+// Initial table slot: 560
+function fn_6514(a:int_ptr, b:int, c:int, d:int, e:simd, f:simd, g:simd, h:simd, i:simd, j:simd, k:simd, l:simd) { // func6514
+  var n:{ a:int, b:int, c:ushort, d:ushort, e:ushort, f:ushort, g:ushort, h:ushort, i:ushort, j:ushort, k:ushort, l:ushort, m:ushort, n:ushort, o:ushort, p:ushort, q:ushort, r:ushort } = 
+    a[1];
+  var m:{ a:simd, b:simd, c:simd, d:simd, e:simd, f:simd, g:simd, h:simd, i:simd, j:simd, k:simd, l:simd, m:simd, n:simd, o:simd, p:simd } = 
+    n.a;
+  var o:simd = (m + n.q)[0]:simd;
+  var p:simd = (m + n.p)[0]:simd;
+  var q:simd = (m + n.o)[0]:simd;
+  var r:simd = (m + n.n)[0]:simd;
+  var s:simd = (m + n.m)[0]:simd;
+  var t:simd = (m + n.l)[0]:simd;
+  var u:simd = (m + n.k)[0]:simd;
+  var v:simd = (m + n.j)[0]:simd;
+  var w:simd = (m + n.i)[0]:simd;
+  var x:simd = (m + n.h)[0]:simd;
+  var y:simd = (m + n.g)[0]:simd;
+  var z:simd = (m + n.f)[0]:simd;
+  var aa:simd = (m + n.e)[0]:simd;
+  var ba:simd = (m + n.d)[0]:simd;
+  var ca:simd = (m + n.c)[0]:simd;
+  br_table[B_b, B_c, B_d, B_e, B_f, B_g, B_h, B_i, B_j, B_k, B_l, B_m, B_n, B_o, B_p, B_q, ..B_a](
+    n.b - 1)
+  label B_q:
+  m.p = (m + n.r)[0]:simd;
+  label B_p:
+  m.o = o;
+  label B_o:
+  m.n = p;
+  label B_n:
+  m.m = q;
+  label B_m:
+  m.l = r;
+  label B_l:
+  m.k = s;
+  label B_k:
+  m.j = t;
+  label B_j:
+  m.i = u;
+  label B_i:
+  m.h = v;
+  label B_h:
+  m.g = w;
+  label B_g:
+  m.f = x;
+  label B_f:
+  m.e = y;
+  label B_e:
+  m.d = z;
+  label B_d:
+  m.c = aa;
+  label B_c:
+  m.b = ba;
+  label B_b:
+  m.a = ca;
+  label B_a:
+  call_indirect(a + 8, b, c, d, e, f, g, h, i, j, k, l, a[2]);
+}
+
+// Function 6515
+// Public source: GrColorSpaceXformEffect::name() const | src/gpu/ganesh/GrColorSpaceXform.cpp | match: exact
+// Initial table slot: 7130
+function fn_6515(a:int):int { // func6515
+  return 49998
+}
+
+// Function 6516
+// Public source: GrColorSpaceXformEffect::~GrColorSpaceXformEffect() | match: likely
+// Initial table slot: 7129
+function fn_6516(a:int) { // func6516
+  var b:int_ptr;
+  a[0]:int = 1837744;
+  b = a[11]:int;
+  if (eqz(b)) goto B_a;
+  if (AtomicRmw(b, -1) != 1) goto B_a;
+  call_indirect(b, (b[0])[2]:int);
+  label B_a:
+  a[0]:int = 1837784;
+  var c:int_ptr = a[5]:int;
+  if (c) {
+    b = a[4]:int;
+    var d:int = b + (c << 2);
+    loop L_c {
+      c = b[0];
+      b[0] = 0;
+      if (c) { call_indirect(c, (c[0])[1]:int) }
+      b = b + 4;
+      if (b < d) continue L_c;
+    }
+  }
+  if (a[24]:ubyte & 1) { free_if_nonzero_208(a[4]:int) }
+  fn_676(a);
+}
+
+// Function 6517
+// Public source: GrColorSpaceXformEffect::~GrColorSpaceXformEffect() | src/gpu/ganesh/GrColorSpaceXform.cpp | match: close
+// Initial table slot: 7128
+function fn_6517(a:int):int { // func6517
+  var b:int_ptr;
+  a[0]:int = 1837744;
+  b = a[11]:int;
+  if (eqz(b)) goto B_a;
+  if (AtomicRmw(b, -1) != 1) goto B_a;
+  call_indirect(b, (b[0])[2]:int);
+  label B_a:
+  a[0]:int = 1837784;
+  var c:int_ptr = a[5]:int;
+  if (c) {
+    b = a[4]:int;
+    var d:int = b + (c << 2);
+    loop L_c {
+      c = b[0];
+      b[0] = 0;
+      if (c) { call_indirect(c, (c[0])[1]:int) }
+      b = b + 4;
+      if (b < d) continue L_c;
+    }
+  }
+  if (a[24]:ubyte & 1) { free_if_nonzero_208(a[4]:int) }
+  return a;
+}
+
+// Function 6518
+// Public source: GrColorSpaceXformEffect::constantOutputForConstantInput(SkRGBA4f<(SkAlphaType)2> const&) const | src/gpu/ganesh/GrColorSpaceXform.cpp | match: exact
+// Initial table slot: 7132
+function fn_6518(a:{ a:float, b:float, c:float, d:float }, b:int_ptr, c:simd_ptr@4) { // func6518
+  var g:float;
+  var f:float;
+  var i:float;
+  var h:float;
+  var d:int = g_a - 32;
+  g_a = d;
+  if (b[5] > 0) {
+    var e:int_ptr = (b[4])[0]:int;
+    if (e) {
+      call_indirect(d + 16, e, c, (e[0])[4]:int);
+      goto B_b;
+    }
+    d[2]:simd@8 = c[0];
+    label B_b:
+    let t0 = b[11];
+    d[3]:float =
+      if ((g = d[7]:float) != 0.0f) {
+        i = (f = 1.0f / g) * d[6]:float;
+        h = f * d[5]:float;
+        f = f * d[4]:float;
+        g;
+      } else {
+        0.0f
+      }
+    d[2]:float = i;
+    d[1]:float = h;
+    d[0]:float = f;
+    fn_629(t0 + 8, d);
+    a.a = d[0]:float * (f = d[3]:float);
+    a.b = f * d[1]:float;
+    g = d[2]:float;
+    a.d = f;
+    a.c = f * g;
+    g_a = d + 32;
+    return ;
+  }
+  unreachable;
+}
+
+// Function 6519
+// Public source: GrColorSpaceXformEffect::onMakeProgramImpl() const | src/gpu/ganesh/GrColorSpaceXform.cpp | match: exact
+// Initial table slot: 7133
+function fn_6519(a:int):int { // func6519
+  a = allocate_or_abort_207(56);
+  a[0]:simd@8 = V128;
+  a[6]:long = 0L;
+  a[4]:simd@8 = V128;
+  a[2]:simd@8 = V128;
+  a[0]:int = 1837868;
+  (a + 4)[0]:int = 1853300;
+  a[4]:int = 1;
+  a[2]:long@4 = 0L;
+  a[5]:long@4 = -1L;
+  a[0]:int = 1837844;
+  a[7]:long@4 = -1L;
+  a[9]:long@4 = 4294967295L;
+  a[43]:int@1 = 0;
+  return a;
+}
+
+// Function 6520
+// Public source: GrColorSpaceXformEffect::onAddToKey(GrShaderCaps const&, skgpu::KeyBuilder*) const | src/gpu/ganesh/GrColorSpaceXform.cpp | match: exact
+// Initial table slot: 7134
+function fn_6520(a:int, b:int, c:int_ptr) { // func6520
+  var e:int;
+  var f:int;
+  var d:int;
+  b = g_a - 16;
+  g_a = b;
+  a = a[11]:int;
+  if (eqz(a)) goto B_a;
+  d = ((((((a[8]:ubyte | (e = a[9]:ubyte) << 1) | a[10]:ubyte << 5) |
+          a[11]:ubyte << 2) |
+         a[12]:ubyte << 6) |
+        (f = a[13]:ubyte) << 3) |
+       a[14]:ubyte << 4) &
+      255;
+  if (e == 1) {
+    d = fn_603(a + 16, 0, 0) << 8 | d;
+    if (a[13]:ubyte & 1) goto B_b;
+    goto B_a;
+  }
+  if (eqz(f & 1)) goto B_a;
+  label B_b:
+  d = fn_603(a + 44, 0, 0) << 16 | d;
+  label B_a:
+  b[3]:int = 7;
+  b[2]:int = 46881;
+  a = (c[0])[2]:int;
+  b[0]:long = b[2]:long@4;
+  call_indirect(c, 32, d, b, a);
+  g_a = b + 16;
+}
+
+// Function 6521
+// Public source: portable::swizzle_4(SkRasterPipelineStage*, unsigned long, unsigned long, std::byte*, float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4]) | src/core/SkOpts.cpp | match: exact
+// Initial table slot: 559
+function fn_6521(a:int_ptr, b:int, c:int, d:int, e:simd, f:simd, g:simd, h:simd, i:simd, j:simd, k:simd, l:simd) { // func6521
+  var n:long;
+  var m:{ a:simd, b:simd, c:simd, d:simd } = 
+    d + i32_wrap_i64(n = (a[1])[0]:long@4);
+  var o:simd = (m + (i32_wrap_i64(n >> 32L) & 255))[0]:simd;
+  var p:simd = (m + (i32_wrap_i64(n >> 40L) & 255))[0]:simd;
+  var q:simd = (m + i32_wrap_i64(n >> 56L))[0]:simd;
+  m.c = (m + (i32_wrap_i64(n >> 48L) & 255))[0]:simd;
+  m.d = q;
+  m.b = p;
+  m.a = o;
+  call_indirect(a + 8, b, c, d, e, f, g, h, i, j, k, l, a[2]);
+}
+
+// Function 6522
+// Public source: GrColorSpaceXformEffect::onIsEqual(GrFragmentProcessor const&) const | src/gpu/ganesh/GrColorSpaceXform.cpp | match: exact
+// Initial table slot: 7135
+function fn_6522(a:int_ptr, b:int_ptr):int { // func6522
+  return fn_2815(a[11], b[11])
+}
+
+// Function 6523
+// Public source: GrColorSpaceXformEffect::clone() const | src/gpu/ganesh/GrColorSpaceXform.cpp | match: likely
+// Initial table slot: 7131
+function fn_6523(a:int_ptr):int { // func6523
+  var b:int = fn_357(48);
+  var c:int = a[1];
+  b[4]:int = b + 8;
+  b[0]:int = 1837784;
+  b[1]:int = c;
+  b[7]:int = 0;
+  b[5]:long@4 = 17179869184L;
+  c = a[8];
+  b[40]:byte = 0;
+  b[9]:int = 0;
+  b[8]:int = c;
+  fn_800(b, a);
+  b[0]:int = 1837744;
+  a = a[11];
+  if (a) { AtomicRmw(a, 1) }
+  b[11]:int = a;
+  return b;
+}
+
+// Function 6524
+// Public source: std::__2::__function::__func<GrFragmentProcessor::visitProxies(std::__2::function<void (GrSurfaceProxy*, skgpu::Mipmapped)> const&) const::$_0, std::__2::allocator<GrFragmentProcessor::visitProxies(std::__2::function<void (GrSurfaceProxy*, skgpu::Mipmapped)> const&) const::$_0>, void (GrTextureEffect const&)>::operator()(GrTextureEffect const&) | src/gpu/ganesh/GrFragmentProcessor.cpp | match: likely
+// Initial table slot: 7127
+function fn_6524(a:{ a:int, b:int }, b:int_ptr) { // func6524
+  var c:int = g_a - 16;
+  g_a = c;
+  a = a.b[4]:int;
+  var d:int = b[16];
+  c[3]:int = b[11];
+  c[11]:byte = d != 0;
+  if (eqz(a)) {
+    fn_237();
+    unreachable;
+  }
+  call_indirect(a, c + 12, c + 11, a.a[6]:int);
+  g_a = c + 16;
+}
+
+// Function 6525
+// Public source: std::__2::__function::__func<GrFragmentProcessor::visitProxies(std::__2::function<void (GrSurfaceProxy*, skgpu::Mipmapped)> const&) const::$_0, std::__2::allocator<GrFragmentProcessor::visitProxies(std::__2::function<void (GrSurfaceProxy*, skgpu::Mipmapped)> const&) const::$_0>, void (GrTextureEffect const&)>::__clone(std::__2::__function::__base<void (GrTextureEffect const&)>*) const | src/gpu/ganesh/GrFragmentProcessor.cpp | match: likely
+// Initial table slot: 7124
+function fn_6525(a:int_ptr, b:{ a:int, b:int }) { // func6525
+  b.b = a[1];
+  b.a = 1837708;
+}
+
+// Function 6526
+// Public source: std::__2::__function::__func<GrFragmentProcessor::visitProxies(std::__2::function<void (GrSurfaceProxy*, skgpu::Mipmapped)> const&) const::$_0, std::__2::allocator<GrFragmentProcessor::visitProxies(std::__2::function<void (GrSurfaceProxy*, skgpu::Mipmapped)> const&) const::$_0>, void (GrTextureEffect const&)>::__clone() const | src/gpu/ganesh/GrFragmentProcessor.cpp | match: likely
+// Initial table slot: 7123
+function fn_6526(a:int_ptr):int { // func6526
+  var b:{ a:int, b:int } = allocate_or_abort_207(8);
+  b.b = a[1];
+  b.a = 1837708;
+  return b;
+}
+
+// Function 6527
+// Public source: portable::swizzle_3(SkRasterPipelineStage*, unsigned long, unsigned long, std::byte*, float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4]) | src/core/SkOpts.cpp | match: exact
+// Initial table slot: 558
+function fn_6527(a:int_ptr, b:int, c:int, d:int, e:simd, f:simd, g:simd, h:simd, i:simd, j:simd, k:simd, l:simd) { // func6527
+  var n:long;
+  var m:{ a:simd, b:simd, c:simd } = 
+    d + i32_wrap_i64(n = (a[1])[0]:long@4);
+  var o:simd = (m + (i32_wrap_i64(n >> 32L) & 255))[0]:simd;
+  var p:simd = (m + (i32_wrap_i64(n >> 48L) & 255))[0]:simd;
+  m.b = (m + (i32_wrap_i64(n >> 40L) & 255))[0]:simd;
+  m.c = p;
+  m.a = o;
+  call_indirect(a + 8, b, c, d, e, f, g, h, i, j, k, l, a[2]);
+}
+
+// Function 6528
+// Public source: GrFragmentProcessor::HighPrecision(std::__2::unique_ptr<GrFragmentProcessor, std::__2::default_delete<GrFragmentProcessor>>)::HighPrecisionFragmentProcessor::onMakeProgramImpl() const::Impl::emitCode(GrFragmentProcessor::ProgramImpl::EmitArgs&) | src/gpu/ganesh/GrFragmentProcessor.cpp | match: exact
+// Initial table slot: 7120
+function fn_6528(a:int_ptr, b:int_ptr) { // func6528
+  var c:int = g_a - 32;
+  g_a = c;
+  c[1]:long = 0L;
+  c[6]:long@4 = 0L;
+  var d:int = c + 20;
+  fn_430(d, a, 0, 0, 0, b, c + 8);
+  a = b[0];
+  call_indirect(a, (a[0])[0]:int);
+  a = b[0];
+  b = (a[0] - 12)[0]:int;
+  c[0]:int = c[5]:int + 8;
+  fn_213(a + b, 83616, c);
+  fn_209(d);
+  g_a = c + 32;
+}
+
+// Function 6529
+// Public source: GrFragmentProcessor::HighPrecision(std::__2::unique_ptr<GrFragmentProcessor, std::__2::default_delete<GrFragmentProcessor>>)::HighPrecisionFragmentProcessor::onMakeProgramImpl() const | src/gpu/ganesh/GrFragmentProcessor.cpp | match: exact
+// Initial table slot: 7116
+function fn_6529(a:int):int { // func6529
+  a = allocate_or_abort_207(20);
+  a[0]:simd@8 = V128;
+  a[4]:int = 0;
+  a[0]:int = 1837868;
+  (a + 4)[0]:int = 1853300;
+  a[4]:int = 1;
+  a[2]:long@4 = 0L;
+  a[0]:int = 1837684;
+  return a;
+}
+
+// Function 6530
+// Public source: GrFragmentProcessor::HighPrecision(std::__2::unique_ptr<GrFragmentProcessor, std::__2::default_delete<GrFragmentProcessor>>)::HighPrecisionFragmentProcessor::clone() const | src/gpu/ganesh/GrFragmentProcessor.cpp | match: exact
+// Initial table slot: 7114
+function fn_6530(a:int_ptr):int { // func6530
+  if (a[5] <= 0) { unreachable }
+  a = (a[4])[0]:int;
+  return fn_2817(call_indirect(a, (a[0])[3]:int));
+}
+
+// Function 6531
+// Public source: GrFragmentProcessor::HighPrecision(std::__2::unique_ptr<GrFragmentProcessor, std::__2::default_delete<GrFragmentProcessor>>)::HighPrecisionFragmentProcessor::name() const | src/gpu/ganesh/GrFragmentProcessor.cpp | match: exact
+// Initial table slot: 7113
+function fn_6531(a:int):int { // func6531
+  return 49080
+}
+
+// Function 6532
+// Public source: GrFragmentProcessor::DeviceSpace(std::__2::unique_ptr<GrFragmentProcessor, std::__2::default_delete<GrFragmentProcessor>>)::DeviceSpace::onMakeProgramImpl() const::Impl::emitCode(GrFragmentProcessor::ProgramImpl::EmitArgs&) | src/gpu/ganesh/GrFragmentProcessor.cpp | match: exact
+// Initial table slot: 7111
+function fn_6532(a:int_ptr, b:int_ptr) { // func6532
+  var c:int = g_a - 32;
+  g_a = c;
+  var d:int = b[4];
+  c[7]:int = 15;
+  c[6]:int = 24525;
+  c[1]:long = c[6]:long@4;
+  var e:int = c + 20;
+  fn_430(e, a, 0, d, 0, b, c + 8);
+  a = b[0];
+  b = (a[0] - 12)[0]:int;
+  c[0]:int = c[5]:int + 8;
+  fn_213(a + b, 83616, c);
+  fn_209(e);
+  g_a = c + 32;
+}
+
+// Function 6533
+// Public source: GrFragmentProcessor::DeviceSpace(std::__2::unique_ptr<GrFragmentProcessor, std::__2::default_delete<GrFragmentProcessor>>)::DeviceSpace::onMakeProgramImpl() const | src/gpu/ganesh/GrFragmentProcessor.cpp | match: exact
+// Initial table slot: 7107
+function fn_6533(a:int):int { // func6533
+  a = allocate_or_abort_207(20);
+  a[0]:simd@8 = V128;
+  a[4]:int = 0;
+  a[0]:int = 1837868;
+  (a + 4)[0]:int = 1853300;
+  a[4]:int = 1;
+  a[2]:long@4 = 0L;
+  a[0]:int = 1837620;
+  return a;
+}
+
+// Function 6534
+// Public source: GrFragmentProcessor::DeviceSpace(std::__2::unique_ptr<GrFragmentProcessor, std::__2::default_delete<GrFragmentProcessor>>)::DeviceSpace::constantOutputForConstantInput(SkRGBA4f<(SkAlphaType)2> const&) const | src/gpu/ganesh/GrFragmentProcessor.cpp | match: exact
+// Initial table slot: 7106
+function fn_6534(a:int_ptr, b:int_ptr, c:int) { // func6534
+  if (b[5] <= 0) { unreachable }
+  call_indirect(a, a = (b[4])[0]:int, c, (a[0])[4]:int);
+}
+
+// Function 6535
+// Public source: GrFragmentProcessor::DeviceSpace(std::__2::unique_ptr<GrFragmentProcessor, std::__2::default_delete<GrFragmentProcessor>>)::DeviceSpace::clone() const | src/gpu/ganesh/GrFragmentProcessor.cpp | match: exact
+// Initial table slot: 7105
+function fn_6535(a:int):int { // func6535
+  var c:int_ptr = g_a - 16;
+  g_a = c;
+  if (a[5]:int > 0) {
+    a = (a[4]:int)[0]:int;
+    var b:int = call_indirect(a, (a[0]:int)[3]:int);
+    a = fn_357(44);
+    var d:int = b[8]:int;
+    a[4]:int = a + 8;
+    a[1]:int = 15;
+    a[40]:byte = 0;
+    a[9]:int = 0;
+    a[7]:int = 0;
+    a[5]:long@4 = 17179869184L;
+    a[0]:int = 1837580;
+    a[8]:int = (d = d & 7);
+    c[3] = b;
+    b[40]:byte = 0;
+    b[9]:int = 3;
+    if (b[32]:ubyte & 64) { a[8]:int = d | 64 }
+    b[7]:int = a;
+    fn_311(a + 16, c + 12);
+    b = c[3];
+    c[3] = 0;
+    if (b) { call_indirect(b, (b[0]:int)[1]:int) }
+    g_a = c + 16;
+    return a;
+  }
+  return unreachable;
+}
+
+// Function 6536
+// Public source: GrFragmentProcessor::DeviceSpace(std::__2::unique_ptr<GrFragmentProcessor, std::__2::default_delete<GrFragmentProcessor>>)::DeviceSpace::name() const | src/gpu/ganesh/GrFragmentProcessor.cpp | match: exact
+// Initial table slot: 7104
+function fn_6536(a:int):int { // func6536
+  return 63537
+}
+
+// Function 6537
+// Public source: portable::swizzle_2(SkRasterPipelineStage*, unsigned long, unsigned long, std::byte*, float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4]) | src/core/SkOpts.cpp | match: exact
+// Initial table slot: 557
+function fn_6537(a:int_ptr, b:int, c:int, d:int, e:simd, f:simd, g:simd, h:simd, i:simd, j:simd, k:simd, l:simd) { // func6537
+  var n:long;
+  var m:{ a:simd, b:simd } = d + i32_wrap_i64(n = (a[1])[0]:long@4);
+  var o:simd = (m + (i32_wrap_i64(n >> 40L) & 255))[0]:simd;
+  m.a = (m + (i32_wrap_i64(n >> 32L) & 255))[0]:simd;
+  m.b = o;
+  call_indirect(a + 8, b, c, d, e, f, g, h, i, j, k, l, a[2]);
+}
+
+// Function 6538
+// Public source: GrFragmentProcessor::SurfaceColor()::SurfaceColorProcessor::onMakeProgramImpl() const::Impl::emitCode(GrFragmentProcessor::ProgramImpl::EmitArgs&) | src/gpu/ganesh/GrFragmentProcessor.cpp | match: exact
+// Initial table slot: 7102
+function fn_6538(a:int_ptr, b:int_ptr) { // func6538
+  a = g_a - 16;
+  g_a = a;
+  var c:int_ptr = b[0];
+  c = call_indirect(c, (c[0])[1]:int);
+  b = b[0];
+  var d:int = (b[0] - 12)[0]:int;
+  a[0] = c;
+  fn_213(b + d, 83616, a);
+  g_a = a + 16;
+}
+
+// Function 6539
+// Public source: GrFragmentProcessor::SurfaceColor()::SurfaceColorProcessor::onMakeProgramImpl() const | src/gpu/ganesh/GrFragmentProcessor.cpp | match: exact
+// Initial table slot: 7098
+function fn_6539(a:int):int { // func6539
+  a = allocate_or_abort_207(20);
+  a[0]:simd@8 = V128;
+  a[4]:int = 0;
+  a[0]:int = 1837868;
+  (a + 4)[0]:int = 1853300;
+  a[4]:int = 1;
+  a[2]:long@4 = 0L;
+  a[0]:int = 1837556;
+  return a;
+}
+
+// Function 6540
+// Public source: GrFragmentProcessor::SurfaceColor()::SurfaceColorProcessor::clone() const | src/gpu/ganesh/GrFragmentProcessor.cpp | match: exact
+// Initial table slot: 7096
+function fn_6540(a:int):int { // func6540
+  a = fn_357(44);
+  a[7]:long@4 = 0L;
+  a[33]:long@1 = 0L;
+  a[1]:int = 57;
+  a[5]:long@4 = 17179869184L;
+  a[4]:int = a + 8;
+  a[0]:int = 1837516;
+  a[8]:int = 64;
+  return a;
+}
+
+// Function 6541
+// Public source: GrFragmentProcessor::SurfaceColor()::SurfaceColorProcessor::name() const | src/gpu/ganesh/GrFragmentProcessor.cpp | match: exact
+// Initial table slot: 7095
+function fn_6541(a:int):int { // func6541
+  return 39400
+}
+
+// Function 6542
+// Public source: GrFragmentProcessor::Compose(std::__2::unique_ptr<GrFragmentProcessor, std::__2::default_delete<GrFragmentProcessor>>, std::__2::unique_ptr<GrFragmentProcessor, std::__2::default_delete<GrFragmentProcessor>>)::ComposeProcessor::onMakeProgramImpl() const::Impl::emitCode(GrFragmentProcessor::ProgramImpl::EmitArgs&) | src/gpu/ganesh/GrFragmentProcessor.cpp | match: exact
+// Initial table slot: 7093
+function fn_6542(a:int_ptr, b:int_ptr) { // func6542
+  var c:int = g_a - 48;
+  g_a = c;
+  c[3]:long = 0L;
+  c[10]:long@4 = 0L;
+  var d:int_ptr = c + 36;
+  fn_430(d, a, 1, 0, 0, b, c + 24);
+  c[2]:long = 0L;
+  var e:int = c[9]:int;
+  c[10]:long@4 = 0L;
+  var f:int_ptr = c + 32;
+  fn_430(f, a, 0, e + 8, 0, b, c + 16);
+  a = d[0];
+  if (a != (e = f[0])) {
+    d[0] = e;
+    f[0] = a;
+  }
+  fn_209(f);
+  a = b[0];
+  b = (a[0] - 12)[0]:int;
+  c[0]:int = c[9]:int + 8;
+  fn_213(a + b, 83616, c);
+  fn_209(d);
+  g_a = c + 48;
+}
+
+// Function 6543
+// Public source: GrFragmentProcessor::Compose(std::__2::unique_ptr<GrFragmentProcessor, std::__2::default_delete<GrFragmentProcessor>>, std::__2::unique_ptr<GrFragmentProcessor, std::__2::default_delete<GrFragmentProcessor>>)::ComposeProcessor::onMakeProgramImpl() const | src/gpu/ganesh/GrFragmentProcessor.cpp | match: exact
+// Initial table slot: 7089
+function fn_6543(a:int):int { // func6543
+  a = allocate_or_abort_207(20);
+  a[0]:simd@8 = V128;
+  a[4]:int = 0;
+  a[0]:int = 1837868;
+  (a + 4)[0]:int = 1853300;
+  a[4]:int = 1;
+  a[2]:long@4 = 0L;
+  a[0]:int = 1837492;
+  return a;
+}
+
+// Function 6544
+// Public source: GrFragmentProcessor::Compose(std::__2::unique_ptr<GrFragmentProcessor, std::__2::default_delete<GrFragmentProcessor>>, std::__2::unique_ptr<GrFragmentProcessor, std::__2::default_delete<GrFragmentProcessor>>)::ComposeProcessor::constantOutputForConstantInput(SkRGBA4f<(SkAlphaType)2> const&) const | src/gpu/ganesh/GrFragmentProcessor.cpp | match: exact
+// Initial table slot: 7088
+function fn_6544(a:simd_ptr@4, b:int_ptr, c:simd_ptr@4) { // func6544
+  var d:int = g_a - 16;
+  g_a = d;
+  a[0] = c[0];
+  if (b[5] <= 1) goto B_a;
+  var e:int_ptr = (b[4])[1]:int;
+  if (eqz(e)) {
+    a[0] = c[0];
+    goto B_b;
+  }
+  call_indirect(d, e, a, (e[0])[4]:int);
+  let t0 = b[5];
+  a[0] = d[0]:simd@4;
+  if (t0 <= 0) goto B_a;
+  label B_b:
+  b = (b[4])[0]:int;
+  if (b) {
+    call_indirect(d, b, a, (b[0])[4]:int);
+    goto B_d;
+  }
+  d[0]:simd@8 = a[0];
+  label B_d:
+  a[0] = d[0]:simd@8;
+  g_a = d + 16;
+  return ;
+  label B_a:
+  unreachable;
+}
+
+// Function 6545
+// Public source: GrFragmentProcessor::Compose(std::__2::unique_ptr<GrFragmentProcessor, std::__2::default_delete<GrFragmentProcessor>>, std::__2::unique_ptr<GrFragmentProcessor, std::__2::default_delete<GrFragmentProcessor>>)::ComposeProcessor::clone() const | src/gpu/ganesh/GrFragmentProcessor.cpp | match: exact
+// Initial table slot: 7087
+function fn_6545(a:int_ptr):int { // func6545
+  var b:int = fn_357(44);
+  var c:int = a[1];
+  b[4]:int = b + 8;
+  b[0]:int = 1837784;
+  b[1]:int = c;
+  b[7]:int = 0;
+  b[5]:long@4 = 17179869184L;
+  c = a[8];
+  b[40]:byte = 0;
+  b[9]:int = 0;
+  b[8]:int = c;
+  fn_800(b, a);
+  b[0]:int = 1837452;
+  return b;
+}
+
+// Function 6546
+// Public source: GrFragmentProcessor::Compose(std::__2::unique_ptr<GrFragmentProcessor, std::__2::default_delete<GrFragmentProcessor>>, std::__2::unique_ptr<GrFragmentProcessor, std::__2::default_delete<GrFragmentProcessor>>)::ComposeProcessor::name() const | src/gpu/ganesh/GrFragmentProcessor.cpp | match: exact
+// Initial table slot: 7086
+function fn_6546(a:int):int { // func6546
+  return 59061
+}
+
+// Function 6547
+// Public source: GrFragmentProcessor::SwizzleOutput(std::__2::unique_ptr<GrFragmentProcessor, std::__2::default_delete<GrFragmentProcessor>>, skgpu::Swizzle const&)::SwizzleFragmentProcessor::onMakeProgramImpl() const::Impl::emitCode(GrFragmentProcessor::ProgramImpl::EmitArgs&) | src/gpu/ganesh/GrFragmentProcessor.cpp | match: exact
+// Initial table slot: 7083
+function fn_6547(a:int_ptr, b:int_ptr) { // func6547
+  var c:int = g_a - 32;
+  g_a = c;
+  c[1]:long = 0L;
+  c[6]:long@4 = 0L;
+  var d:int = c + 20;
+  fn_430(d, a, 0, 0, 0, b, c + 8);
+  a = b[0];
+  var e:int = (a[0] - 12)[0]:int;
+  var f:int = c[5]:int;
+  var g:int = c + 24;
+  fn_1862(g, b[3] + 44);
+  c[0]:int = f + 8;
+  c[1]:int = c[6]:int + 8;
+  fn_213(a + e, 83253, c);
+  fn_209(g);
+  fn_209(d);
+  g_a = c + 32;
+}
+
+// Function 6548
+// Public source: portable::swizzle_1(SkRasterPipelineStage*, unsigned long, unsigned long, std::byte*, float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4]) | src/core/SkOpts.cpp | match: exact
+// Initial table slot: 556
+function fn_6548(a:int_ptr, b:int, c:int, d:int, e:simd, f:simd, g:simd, h:simd, i:simd, j:simd, k:simd, l:simd) { // func6548
+  var m:long;
+  var n:simd_ptr = d + i32_wrap_i64(m = (a[1])[0]:long@4);
+  n[0] = (n + (i32_wrap_i64(m >> 32L) & 255))[0]:simd;
+  call_indirect(a + 8, b, c, d, e, f, g, h, i, j, k, l, a[2]);
+}
+
+// Function 6549
+// Public source: GrFragmentProcessor::SwizzleOutput(std::__2::unique_ptr<GrFragmentProcessor, std::__2::default_delete<GrFragmentProcessor>>, skgpu::Swizzle const&)::SwizzleFragmentProcessor::onIsEqual(GrFragmentProcessor const&) const | src/gpu/ganesh/GrFragmentProcessor.cpp | match: exact
+// Initial table slot: 7081
+function fn_6549(a:ushort_ptr, b:ushort_ptr):int { // func6549
+  return a[22] == b[22]
+}
+
+// Function 6550
+// Public source: GrFragmentProcessor::SwizzleOutput(std::__2::unique_ptr<GrFragmentProcessor, std::__2::default_delete<GrFragmentProcessor>>, skgpu::Swizzle const&)::SwizzleFragmentProcessor::onAddToKey(GrShaderCaps const&, skgpu::KeyBuilder*) const | src/gpu/ganesh/GrFragmentProcessor.cpp | match: exact
+// Initial table slot: 7080
+function fn_6550(a:ushort_ptr, b:int, c:int_ptr) { // func6550
+  b = g_a - 16;
+  g_a = b;
+  a = a[22];
+  b[3]:int = 7;
+  b[2]:int = 46881;
+  var d:int = (c[0])[2]:int;
+  b[0]:long = b[2]:long@4;
+  call_indirect(c, 32, a, b, d);
+  g_a = b + 16;
+}
+
+// Function 6551
+// Public source: GrFragmentProcessor::SwizzleOutput(std::__2::unique_ptr<GrFragmentProcessor, std::__2::default_delete<GrFragmentProcessor>>, skgpu::Swizzle const&)::SwizzleFragmentProcessor::onMakeProgramImpl() const | src/gpu/ganesh/GrFragmentProcessor.cpp | match: exact
+// Initial table slot: 7079
+function fn_6551(a:int):int { // func6551
+  a = allocate_or_abort_207(20);
+  a[0]:simd@8 = V128;
+  a[4]:int = 0;
+  a[0]:int = 1837868;
+  (a + 4)[0]:int = 1853300;
+  a[4]:int = 1;
+  a[2]:long@4 = 0L;
+  a[0]:int = 1837428;
+  return a;
+}
+
+// Function 6552
+// Public source: GrFragmentProcessor::SwizzleOutput(std::__2::unique_ptr<GrFragmentProcessor, std::__2::default_delete<GrFragmentProcessor>>, skgpu::Swizzle const&)::SwizzleFragmentProcessor::constantOutputForConstantInput(SkRGBA4f<(SkAlphaType)2> const&) const | src/gpu/ganesh/GrFragmentProcessor.cpp | match: exact
+// Initial table slot: 7078
+function fn_6552(a:int, b:int_ptr, c:simd_ptr@4) { // func6552
+  var d:simd_ptr@8 = g_a - 32;
+  g_a = d;
+  if (b[5] > 0) {
+    var e:int_ptr = (b[4])[0]:int;
+    if (e) {
+      call_indirect(d + 16, e, c, (e[0])[4]:int);
+      goto B_b;
+    }
+    d[2] = c[0];
+    label B_b:
+    d[0] = d[2];
+    fn_3872(a, b + 44, d);
+    g_a = d + 32;
+    return ;
+  }
+  unreachable;
+}
+
+// Function 6553
+// Public source: GrFragmentProcessor::SwizzleOutput(std::__2::unique_ptr<GrFragmentProcessor, std::__2::default_delete<GrFragmentProcessor>>, skgpu::Swizzle const&)::SwizzleFragmentProcessor::clone() const | src/gpu/ganesh/GrFragmentProcessor.cpp | match: exact
+// Initial table slot: 7077
+function fn_6553(a:int_ptr):int { // func6553
+  if (a[5] <= 0) { unreachable }
+  var b:int_ptr = (a[4])[0]:int;
+  return fn_3874(call_indirect(b, (b[0])[3]:int), a + 44);
+}
+
+// Function 6554
+// Public source: GrFragmentProcessor::SwizzleOutput(std::__2::unique_ptr<GrFragmentProcessor, std::__2::default_delete<GrFragmentProcessor>>, skgpu::Swizzle const&)::SwizzleFragmentProcessor::name() const | src/gpu/ganesh/GrFragmentProcessor.cpp | match: exact
+// Initial table slot: 7076
+function fn_6554(a:int):int { // func6554
+  return 60694
+}
+
+// Function 6555
+// Public source: portable::swizzle_copy_4_slots_masked(SkRasterPipelineStage*, unsigned long, unsigned long, std::byte*, float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4]) | src/core/SkOpts.cpp | match: exact
+// Initial table slot: 555
+function fn_6555(a:int_ptr, b:int, c:int, d:int, e:simd, f:simd, g:simd, h:simd, i:simd, j:simd, k:simd, l:simd) { // func6555
+  var p:{ a:simd, b:simd, c:simd, d:simd }
+  var m:int = a[1];
+  var o:int = m[0]:int;
+  var n:simd_ptr = o + m[4]:ushort;
+  n[0] = v128_bitselect((p = m[1]:int).a, n[0], h);
+  n = o + m[5]:ushort;
+  n[0] = v128_bitselect(p.b, n[0], h);
+  n = o + m[6]:ushort;
+  n[0] = v128_bitselect(p.c, n[0], h);
+  m = o + m[7]:ushort;
+  m[0]:simd = v128_bitselect(p.d, m[0]:simd, h);
+  call_indirect(a + 8, b, c, d, e, f, g, h, i, j, k, l, a[2]);
+}
+
+// Function 6556
+// Public source: portable::swizzle_copy_3_slots_masked(SkRasterPipelineStage*, unsigned long, unsigned long, std::byte*, float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4]) | src/core/SkOpts.cpp | match: exact
+// Initial table slot: 554
+function fn_6556(a:int_ptr, b:int, c:int, d:int, e:simd, f:simd, g:simd, h:simd, i:simd, j:simd, k:simd, l:simd) { // func6556
+  var p:{ a:simd, b:simd, c:simd }
+  var m:int = a[1];
+  var o:int = m[0]:int;
+  var n:simd_ptr = o + m[4]:ushort;
+  n[0] = v128_bitselect((p = m[1]:int).a, n[0], h);
+  n = o + m[5]:ushort;
+  n[0] = v128_bitselect(p.b, n[0], h);
+  m = o + m[6]:ushort;
+  m[0]:simd = v128_bitselect(p.c, m[0]:simd, h);
+  call_indirect(a + 8, b, c, d, e, f, g, h, i, j, k, l, a[2]);
+}
+
+// Function 6557
+// Public source: BlendFragmentProcessor::onMakeProgramImpl() const::Impl::onSetData(GrGLSLProgramDataManager const&, GrFragmentProcessor const&) | src/gpu/ganesh/effects/GrBlendFragmentProcessor.cpp | match: exact
+// Initial table slot: 7074
+function fn_6557(a:int_ptr, b:int, c:int) { // func6557
+  if (c[48]:ubyte == 1) { fn_3904(b, a[5], c[11]:int) }
+}
+
+// Function 6558
+// Public source: BlendFragmentProcessor::onMakeProgramImpl() const::Impl::emitCode(GrFragmentProcessor::ProgramImpl::EmitArgs&) | src/gpu/ganesh/effects/GrBlendFragmentProcessor.cpp | match: exact
+// Initial table slot: 7073
+function fn_6558(a:int, b:int_ptr) { // func6558
+  var c:int = g_a - 80;
+  g_a = c;
+  var d:int_ptr = b[0];
+  var e:int = b[3];
+  var f:int = e[11]:int;
+  c[6]:long = 0L;
+  c[15]:long@4 = 0L;
+  fn_430(c + 76, a, 0, 0, 0, b, c + 48);
+  c[5]:long = 0L;
+  c[15]:long@4 = 0L;
+  fn_430(c + 72, a, 1, 0, 0, b, c + 40);
+  if (e[48]:ubyte == 1) {
+    e = c + 60;
+    fn_3905(e, b[3], b[1], a + 20, c[19]:int + 8, c[18]:int + 8, f);
+    let t0 = (d[0] - 12)[0]:int;
+    c[0]:int = select_if(c[15]:int, e, c[71]:byte < 0);
+    fn_213(t0 + d, 83616, c);
+    if (c[71]:byte >= 0) goto B_a;
+    c[17]:int;
+    free(c[15]:int);
+    goto B_a;
+  }
+  let t1 = (d[0] - 12)[0]:int;
+  if (f >= 29) { unreachable }
+  c[4]:int = ((f << 2) + 1835896)[0]:int;
+  c[5]:int = c[19]:int + 8;
+  c[6]:int = c[18]:int + 8;
+  fn_213(t1 + d, 94759, c + 16);
+  label B_a:
+  fn_209(c + 72);
+  fn_209(c + 76);
+  g_a = c + 80;
+}
+
+// Function 6559
+// Public source: portable::swizzle_copy_2_slots_masked(SkRasterPipelineStage*, unsigned long, unsigned long, std::byte*, float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4]) | src/core/SkOpts.cpp | match: exact
+// Initial table slot: 553
+function fn_6559(a:int_ptr, b:int, c:int, d:int, e:simd, f:simd, g:simd, h:simd, i:simd, j:simd, k:simd, l:simd) { // func6559
+  var p:{ a:simd, b:simd }
+  var m:int = a[1];
+  var n:int = m[0]:int;
+  var o:simd_ptr = n + m[4]:ushort;
+  o[0] = v128_bitselect((p = m[1]:int).a, o[0], h);
+  m = n + m[5]:ushort;
+  m[0]:simd = v128_bitselect(p.b, m[0]:simd, h);
+  call_indirect(a + 8, b, c, d, e, f, g, h, i, j, k, l, a[2]);
+}
+
+// Function 6560
+// Public source: BlendFragmentProcessor::onIsEqual(GrFragmentProcessor const&) const | src/gpu/ganesh/effects/GrBlendFragmentProcessor.cpp | match: exact
+// Initial table slot: 7070
+function fn_6560(a:int_ptr, b:int_ptr):int { // func6560
+  return a[11] == b[11]
+}
+
+// Function 6561
+// Public source: BlendFragmentProcessor::onAddToKey(GrShaderCaps const&, skgpu::KeyBuilder*) const | src/gpu/ganesh/effects/GrBlendFragmentProcessor.cpp | match: exact
+// Initial table slot: 7069
+function fn_6561(a:int, b:int, c:int_ptr) { // func6561
+  b = g_a - 32;
+  g_a = b;
+  var d:int = a[11]:int;
+  if (a[48]:ubyte == 1) {
+    a = fn_2829(d);
+    b[7]:int = 7;
+    b[6]:int = 46881;
+    d = (c[0])[2]:int;
+    b[1]:long = b[6]:long@4;
+    call_indirect(c, 32, a, b + 8, d);
+    goto B_a;
+  }
+  b[7]:int = 7;
+  b[6]:int = 46881;
+  a = (c[0])[2]:int;
+  b[2]:long = b[6]:long@4;
+  call_indirect(c, 32, d, b + 16, a);
+  label B_a:
+  g_a = b + 32;
+}
+
+// Function 6562
+// Public source: BlendFragmentProcessor::constantOutputForConstantInput(SkRGBA4f<(SkAlphaType)2> const&) const | src/gpu/ganesh/effects/GrBlendFragmentProcessor.cpp | match: exact
+// Initial table slot: 7067
+function fn_6562(a:simd_ptr@4, b:int, c:int) { // func6562
+  var d:int = g_a - 32;
+  g_a = d;
+  var e:int_ptr = b[5]:int;
+  if (e <= 0) goto B_a;
+  if (e == 1) goto B_a;
+  var f:{ a:int, b:int } = b[4]:int;
+  e = f.b;
+  f = f.a;
+  if (f) {
+    call_indirect(d + 16, f, c, f.a[4]:int);
+    goto B_b;
+  }
+  d[2]:simd@8 = c[0]:simd@4;
+  label B_b:
+  if (e) {
+    call_indirect(d, e, c, (e[0])[4]:int);
+    goto B_d;
+  }
+  d[0]:simd@8 = c[0]:simd@4;
+  label B_d:
+  e = b[11]:int;
+  b = g_a - 384;
+  g_a = b;
+  br_table[B_k, B_j, B_i, B_h, ..B_g](e)
+  label B_k:
+  a[0] = V128;
+  goto B_f;
+  label B_j:
+  a[0] = d[4]:simd@4;
+  goto B_f;
+  label B_i:
+  a[0] = d[0]:simd@4;
+  goto B_f;
+  label B_h:
+  a[0] =
+    d[4]:simd@4 f32x4_add
+    (f32x4_splat(1.0f - d[7]:float) f32x4_mul d[0]:simd@4);
+  goto B_f;
+  label B_g:
+  c = b + 56;
+  c[0]:int = (f = b + 368);
+  c[12]:long@4 = 17179869184L;
+  c[1]:simd@4 = V128;
+  c[11]:int = c + 20;
+  let t0 = fn_375(f, b + 112, 256, 256);
+  b[5]:simd@8 = d[4]:simd@4;
+  b[3]:simd@8 = d[0]:simd@4;
+  b[5]:int = 0;
+  b[4]:int = b + 40;
+  b[3]:int = 0;
+  b[2]:int = b + 24;
+  b[1]:int = 0;
+  b[0]:int = a;
+  via_image_encode_to_bytes_227(c, 150, b + 8);
+  via_image_encode_to_bytes_227(c, 0, 0);
+  via_image_encode_to_bytes_227(c, 150, b + 16);
+  via_image_encode_to_bytes_227(
+    c,
+    if ((a = e - 4) <= 24) { ((a << 2) + 361992)[0]:int } else { 67 },
+    0);
+  via_image_encode_to_bytes_227(c, 152, b);
+  via_image_encode_to_bytes_1054(c, 1, 1);
+  fn_280(t0);
+  if (eqz(c[52]:ubyte & 1)) goto B_f;
+  free_if_nonzero_208(c[11]:int);
+  label B_f:
+  g_a = b + 384;
+  g_a = d + 32;
+  return ;
+  label B_a:
+  unreachable;
+}
+
+// Function 6563
+// Public source: BlendFragmentProcessor::name() const | src/gpu/ganesh/effects/GrBlendFragmentProcessor.cpp | match: exact
+// Initial table slot: 7065
+function fn_6563(a:int):int { // func6563
+  return 64188
+}
+
+// Function 6564
+// Public source: BlendFragmentProcessor::onMakeProgramImpl() const | src/gpu/ganesh/effects/GrBlendFragmentProcessor.cpp | match: exact
+// Initial table slot: 7068
+function fn_6564(a:int):int { // func6564
+  a = allocate_or_abort_207(24);
+  a[0]:simd@8 = V128;
+  a[2]:long = 0L;
+  a[0]:int = 1837868;
+  (a + 4)[0]:int = 1853300;
+  a[2]:long@4 = 0L;
+  a[4]:long@4 = -4294967295L;
+  a[0]:int = 1837364;
+  return a;
+}
+
+// Function 6565
+// Public source: BlendFragmentProcessor::clone() const | src/gpu/ganesh/effects/GrBlendFragmentProcessor.cpp | match: exact
+// Initial table slot: 7066
+function fn_6565(a:int):int { // func6565
+  var b:int = fn_357(52);
+  var c:int = a[1]:int;
+  b[4]:int = b + 8;
+  b[0]:int = 1837784;
+  b[1]:int = c;
+  b[7]:int = 0;
+  b[5]:long@4 = 17179869184L;
+  c = a[8]:int;
+  b[40]:byte = 0;
+  b[9]:int = 0;
+  b[8]:int = c;
+  fn_800(b, a);
+  b[0]:int = 1837324;
+  b[11]:int = a[11]:int;
+  b[48]:byte = a[48]:ubyte;
+  return b;
+}
+
+// Function 6566
+// Public source: GrSkSLFP::Impl::emitCode(GrFragmentProcessor::ProgramImpl::EmitArgs&)::FPCallbacks::fromLinearSrgb(std::__2::basic_string<char, std::__2::char_traits<char>, std::__2::allocator<char>>) | src/gpu/ganesh/effects/GrSkSLFP.cpp | match: exact
+// Initial table slot: 7062
+function fn_6566(a:int, b:int_ptr, c:int) { // func6566
+  var d:int = g_a - 48;
+  g_a = d;
+  var e:int_ptr = (b[2])[3]:int;
+  if (e[17] < 0) {
+    a[0]:long@4 = c[0]:long@4;
+    a[2]:int = c[2]:int;
+    c[0]:long@4 = 0L;
+    c[2]:int = 0;
+    goto B_a;
+  }
+  d[4]:int = select_if(c[0]:int, c, c[11]:byte < 0);
+  fn_421(d + 36, 106378, d + 16);
+  if (c[11]:byte < 0) {
+    c[2]:int;
+    free(c[0]:int);
+  }
+  c[0]:long@4 = d[9]:long@4;
+  c[2]:int = d[11]:int;
+  var f:int = b[2];
+  e = e[17];
+  b = b[1];
+  var g:int = c[0]:int;
+  var h:int = c[11]:byte;
+  d[1]:long = 0L;
+  d[9]:long@4 = 0L;
+  var i:int = d + 32;
+  fn_430(i, b, e, select_if(g, c, h < 0), 0, f, d + 8);
+  d[0]:int = d[8]:int + 8;
+  fn_421(a, 69257, d);
+  fn_209(i);
+  label B_a:
+  g_a = d + 48;
+}
+
+// Function 6567
+// Public source: portable::swizzle_copy_slot_masked(SkRasterPipelineStage*, unsigned long, unsigned long, std::byte*, float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4]) | src/core/SkOpts.cpp | match: exact
+// Initial table slot: 552
+function fn_6567(a:int_ptr, b:int, c:int, d:int, e:simd, f:simd, g:simd, h:simd, i:simd, j:simd, k:simd, l:simd) { // func6567
+  var m:{ a:int, b:int, c:ushort } = a[1];
+  var n:simd_ptr = m.a + m.c;
+  n[0] = v128_bitselect(m.b[0]:simd, n[0], h);
+  call_indirect(a + 8, b, c, d, e, f, g, h, i, j, k, l, a[2]);
+}
+
+// Function 6568
+// Public source: GrSkSLFP::Impl::emitCode(GrFragmentProcessor::ProgramImpl::EmitArgs&)::FPCallbacks::toLinearSrgb(std::__2::basic_string<char, std::__2::char_traits<char>, std::__2::allocator<char>>) | src/gpu/ganesh/effects/GrSkSLFP.cpp | match: exact
+// Initial table slot: 7061
+function fn_6568(a:int, b:int_ptr, c:int) { // func6568
+  var d:int = g_a - 48;
+  g_a = d;
+  var e:int_ptr = (b[2])[3]:int;
+  if (e[16] < 0) {
+    a[0]:long@4 = c[0]:long@4;
+    a[2]:int = c[2]:int;
+    c[0]:long@4 = 0L;
+    c[2]:int = 0;
+    goto B_a;
+  }
+  d[4]:int = select_if(c[0]:int, c, c[11]:byte < 0);
+  fn_421(d + 36, 106378, d + 16);
+  if (c[11]:byte < 0) {
+    c[2]:int;
+    free(c[0]:int);
+  }
+  c[0]:long@4 = d[9]:long@4;
+  c[2]:int = d[11]:int;
+  var f:int = b[2];
+  e = e[16];
+  b = b[1];
+  var g:int = c[0]:int;
+  var h:int = c[11]:byte;
+  d[1]:long = 0L;
+  d[9]:long@4 = 0L;
+  var i:int = d + 32;
+  fn_430(i, b, e, select_if(g, c, h < 0), 0, f, d + 8);
+  d[0]:int = d[8]:int + 8;
+  fn_421(a, 69257, d);
+  fn_209(i);
+  label B_a:
+  g_a = d + 48;
+}
+
+// Function 6569
+// Public source: GrSkSLFP::Impl::emitCode(GrFragmentProcessor::ProgramImpl::EmitArgs&)::FPCallbacks::sampleBlender(int, std::__2::basic_string<char, std::__2::char_traits<char>, std::__2::allocator<char>>, std::__2::basic_string<char, std::__2::char_traits<char>, std::__2::allocator<char>>) | src/gpu/ganesh/effects/GrSkSLFP.cpp | match: exact
+// Initial table slot: 7060
+function fn_6569(a:int, b:int_ptr, c:int, d:int, e:int) { // func6569
+  var g:int_ptr;
+  var f:int = g_a - 32;
+  g_a = f;
+  if (c < 0) goto B_b;
+  if (c >= (g = b[1])[3]) goto B_b;
+  if (eqz((g[2])[c]:int)) {
+    b = d[0]:int;
+    c = d[11]:byte;
+    f[1]:int = select_if(e[0]:int, e, e[11]:byte < 0);
+    f[0]:int = select_if(b, d, c < 0);
+    fn_421(a, 109123, f);
+    goto B_c;
+  }
+  b = b[2];
+  var h:int = d[0]:int;
+  var i:int = d[11]:byte;
+  var j:int = e[0]:int;
+  var k:int = e[11]:byte;
+  f[1]:long = 0L;
+  f[5]:long@4 = 0L;
+  fn_430(f + 28, g, c, select_if(h, d, i < 0), select_if(j, e, k < 0), b, f + 8);
+  d = f[7]:int + 8;
+  c = fn_218(d);
+  if (c >= 2147483640) goto B_a;
+  if (c >= 11) {
+    e = c | 7;
+    b = allocate_or_abort_207(e + 1);
+    a[2]:int = e - 2147483647;
+    a[0]:int = b;
+    a[1]:int = c;
+    a = b;
+    goto B_f;
+  }
+  a[11]:byte = c;
+  if (eqz(c)) goto B_e;
+  label B_f:
+  if (eqz(c)) goto B_e;
+  memory_copy(a, d, c);
+  label B_e:
+  (a + c)[0]:byte = 0;
+  fn_209(f + 28);
+  label B_c:
+  g_a = f + 32;
+  return ;
+  label B_b:
+  unreachable;
+  label B_a:
+  fn_225();
+  unreachable;
+}
+
+// Function 6570
+// Public source: GrSkSLFP::Impl::emitCode(GrFragmentProcessor::ProgramImpl::EmitArgs&)::FPCallbacks::sampleColorFilter(int, std::__2::basic_string<char, std::__2::char_traits<char>, std::__2::allocator<char>>) | src/gpu/ganesh/effects/GrSkSLFP.cpp | match: exact
+// Initial table slot: 7059
+function fn_6570(a:int, b:int_ptr, c:int, d:int) { // func6570
+  var g:int;
+  var e:int = g_a - 32;
+  g_a = e;
+  var f:int = b[1];
+  d = {
+        if (eqz(select_if(d[1]:int, g = d[11]:byte, g = g < 0))) {
+          b[3];
+          goto B_a;
+        }
+        select_if(d[0]:int, d, g);
+        label B_a:
+      }
+  b = b[2];
+  e[1]:long = 0L;
+  e[6]:long@4 = 0L;
+  fn_430(e + 20, f, c, d, 0, b, e + 8);
+  d = e[5]:int + 8;
+  c = fn_218(d);
+  if (c < 2147483640) {
+    if (c >= 11) {
+      f = c | 7;
+      b = allocate_or_abort_207(f + 1);
+      a[2]:int = f - 2147483647;
+      a[0]:int = b;
+      a[1]:int = c;
+      a = b;
+      goto B_e;
+    }
+    a[11]:byte = c;
+    if (eqz(c)) goto B_d;
+    label B_e:
+    if (eqz(c)) goto B_d;
+    memory_copy(a, d, c);
+    label B_d:
+    (a + c)[0]:byte = 0;
+    fn_209(e + 20);
+    g_a = e + 32;
+    return ;
+  }
+  fn_225();
+  unreachable;
+}
+
+// Function 6571
+// Public source: GrSkSLFP::Impl::emitCode(GrFragmentProcessor::ProgramImpl::EmitArgs&)::FPCallbacks::sampleShader(int, std::__2::basic_string<char, std::__2::char_traits<char>, std::__2::allocator<char>>) | src/gpu/ganesh/effects/GrSkSLFP.cpp | match: exact
+// Initial table slot: 7058
+function fn_6571(a:int, b:int_ptr, c:int, d:int) { // func6571
+  var f:int_ptr;
+  var g:int;
+  var e:int = g_a - 32;
+  g_a = e;
+  if (c < 0) goto B_d;
+  if (c >= (f = (b[2])[3]:int)[5]) goto B_d;
+  f = (f[4])[c]:int;
+  if (eqz(f)) goto B_b;
+  if (f[9] != 1) goto B_e;
+  if (d[11]:byte < 0) {
+    (d[0]:int)[0]:byte = 0;
+    d[1]:int = 0;
+    goto B_e;
+  }
+  d[11]:byte = 0;
+  d[0]:byte = 0;
+  label B_e:
+  f = b[2];
+  var h:int = b[3];
+  b = b[1];
+  var i:int = d[0]:int;
+  e[7]:int = select_if(d[1]:int, g = d[11]:byte, g = g < 0);
+  e[6]:int = select_if(i, d, g);
+  e[1]:long = e[6]:long@4;
+  fn_430(e + 20, b, c, h, 0, f, e + 8);
+  d = e[5]:int + 8;
+  c = fn_218(d);
+  if (c >= 2147483640) goto B_c;
+  if (c >= 11) {
+    f = c | 7;
+    b = allocate_or_abort_207(f + 1);
+    a[2]:int = f - 2147483647;
+    a[0]:int = b;
+    a[1]:int = c;
+    a = b;
+    goto B_h;
+  }
+  a[11]:byte = c;
+  if (eqz(c)) goto B_g;
+  label B_h:
+  if (eqz(c)) goto B_g;
+  memory_copy(a, d, c);
+  label B_g:
+  (a + c)[0]:byte = 0;
+  fn_209(e + 20);
+  goto B_a;
+  label B_d:
+  unreachable;
+  label B_c:
+  fn_225();
+  unreachable;
+  label B_b:
+  a[8]:byte = 0;
+  a[0]:long@4 = 2967916359958946152L;
+  a[11]:byte = 8;
+  label B_a:
+  g_a = e + 32;
+}
+
+// Function 6572
+// Public source: GrSkSLFP::Impl::emitCode(GrFragmentProcessor::ProgramImpl::EmitArgs&)::FPCallbacks::declareUniform(SkSL::VarDeclaration const*) | src/gpu/ganesh/effects/GrSkSLFP.cpp | match: close
+// Initial table slot: 7057
+function fn_6572(a:int, b:int_ptr, c:int) { // func6572
+  var d:int;
+  var g:int;
+  var n:long;
+  var h:int;
+  var e:int = g_a - 48;
+  g_a = e;
+  d = c[3]:int;
+  c = d[5]:int;
+  g = c[28]:ubyte;
+  if (g > 15) goto B_f;
+  if (eqz(1 << g & 58562)) goto B_f;
+  n = d[3]:long@4;
+  if (n >= 9223372002495037440L) goto B_e;
+  var o:long = n >> 32L;
+  c = i32_wrap_i64(o);
+  if (n >= 47244640256L) {
+    d = c | 7;
+    b = allocate_or_abort_207(d + 1);
+    a[2]:int = d - 2147483647;
+    a[0]:int = b;
+    a[1]:int = c;
+    a = b;
+    goto B_h;
+  }
+  a[11]:byte = o;
+  if (n < 4294967296L) goto B_g;
+  label B_h:
+  if (eqz(c)) goto B_g;
+  memory_copy(a, i32_wrap_i64(n), c);
+  label B_g:
+  (a + c)[0]:byte = 0;
+  goto B_a;
+  label B_f:
+  var f:int = call_indirect(c, (c[0]:int)[16]:int);
+  b[5] = (g = b[5]) + (f << 2);
+  var i:int = call_indirect(c, (c[0]:int)[28]:int);
+  if (i) { c = call_indirect(c, (c[0]:int)[10]:int) }
+  fn_3878(b[4], c, e + 47);
+  b[6] = (f = b[6]) + 1;
+  if (f[0]:ubyte == 1) {
+    b = e[47]:byte;
+    if (b >= 41) { unreachable }
+    f = ((b << 2) + 1835612)[0]:int;
+    d = fn_218(f);
+    if (d >= 2147483640) goto B_e;
+    if (d >= 11) {
+      h = d | 7;
+      b = allocate_or_abort_207(h + 1);
+      a[2]:int = h - 2147483647;
+      a[0]:int = b;
+      a[1]:int = d;
+      goto B_n;
+    }
+    a[11]:byte = d;
+    b = a;
+    if (eqz(d)) goto B_m;
+    label B_n:
+    if (eqz(d)) goto B_m;
+    memory_copy(b, f, d);
+    label B_m:
+    (b + d)[0]:byte = 0;
+    fn_212(a, 111612, 1);
+    d = e[47]:ubyte;
+    if (d >= 41) goto B_d;
+    b = call_indirect(c, (c[0]:int)[16]:int);
+    if (eqz(b)) goto B_b;
+    c = 0;
+    if (i32_wrap_i64(134209536L >> i64_extend_i32_u(d)) & 1) {
+      loop L_q {
+        d = e + 32;
+        fn_5480(d, g[c]:float);
+        fn_212(a,
+               select_if(e[8]:int, d, f = (d = e[43]:byte) < 0),
+               select_if(e[9]:int, d, f));
+        if (e[43]:byte < 0) {
+          e[10]:int;
+          free(e[8]:int);
+        }
+        fn_212(a, 108465, 1);
+        c = c + 1;
+        if (c != b) continue L_q;
+        goto B_b;
+      }
+      unreachable;
+    }
+    loop L_s {
+      d = e + 32;
+      fn_383(d, g[c]:int);
+      fn_212(a,
+             select_if(e[8]:int, d, f = (d = e[43]:byte) < 0),
+             select_if(e[9]:int, d, f));
+      if (e[43]:byte < 0) {
+        e[10]:int;
+        free(e[8]:int);
+      }
+      fn_212(a, 108465, 1);
+      if (b != (c = c + 1)) continue L_s;
+    }
+    goto B_b;
+  }
+  g = 0;
+  e[8]:int = 0;
+  c = b[2];
+  var k:int = c[3]:int;
+  f = c[1]:int;
+  var l:int = e[47]:byte;
+  e[1]:long = (n = d[3]:long@4);
+  e[2]:long = n;
+  var m:int_ptr = fn_2635(e + 28, e + 8);
+  h = m[0];
+  var j:ubyte_ptr = h + 8;
+  if (i) {
+    c = d[5]:int;
+    g = call_indirect(c, (c[0]:int)[12]:int);
+  }
+  c = 1;
+  if (j[0] != 115) goto B_v;
+  if (h[9]:ubyte != 107) goto B_v;
+  c = h[10]:ubyte != 95;
+  label B_v:
+  f = call_indirect(f, k, 2, l, j, c, g, e + 32, (f[0]:int)[13]:int);
+  fn_209(m);
+  b = b[1];
+  c = b[6];
+  if (c < (h = b[7])) {
+    c[0]:int = f;
+    d = c + 4;
+    goto B_w;
+  }
+  d = c - (c = b[5]);
+  j = d >> 2;
+  g = j + 1;
+  if (g >= 1073741824) goto B_e;
+  h = d +
+      (i = if (g = select_if(1073741823,
+                             select_if(i = (h = h - c) >> 1, g, g < i),
+                             h >= 2147483644)) {
+             if (g >= 1073741824) goto B_c;
+             allocate_or_abort_207(g << 2);
+           } else {
+             0
+           });
+  h[0]:int = f;
+  f = h - (j << 2);
+  if (d) { memory_copy(f, c, d) }
+  b[7] = i + (g << 2);
+  b[6] = (d = h + 4);
+  b[5] = f;
+  if (eqz(c)) goto B_w;
+  free(c);
+  label B_w:
+  b[6] = d;
+  d = e[8]:int;
+  c = fn_218(d);
+  if (c >= 2147483640) goto B_e;
+  if (c >= 11) {
+    g = c | 7;
+    b = allocate_or_abort_207(g + 1);
+    a[2]:int = g - 2147483647;
+    a[0]:int = b;
+    a[1]:int = c;
+    a = b;
+    goto B_ba;
+  }
+  a[11]:byte = c;
+  if (eqz(c)) goto B_aa;
+  label B_ba:
+  if (eqz(c)) goto B_aa;
+  memory_copy(a, d, c);
+  label B_aa:
+  (a + c)[0]:byte = 0;
+  goto B_a;
+  label B_e:
+  fn_225();
+  label B_d:
+  unreachable;
+  label B_c:
+  fn_237();
+  unreachable;
+  label B_b:
+  (select_if(a[0]:int, a, c = (b = a[11]:byte) < 0) +
+   select_if(a[1]:int, b, c) -
+   1)[0]:byte =
+    41;
+  label B_a:
+  g_a = e + 48;
+}
+
+// Function 6573
+// Public source: GrSkSLFP::Impl::emitCode(GrFragmentProcessor::ProgramImpl::EmitArgs&)::FPCallbacks::declareFunction(char const*) | src/gpu/ganesh/effects/GrSkSLFP.cpp | match: exact
+// Initial table slot: 7054
+function fn_6573(a:int_ptr, b:int) { // func6573
+  a = (a[2])[0]:int;
+  fn_3894(a + (a[0] - 12)[0]:int, b);
+}
+
+// Function 6574
+// Public source: GrSkSLFP::Impl::emitCode(GrFragmentProcessor::ProgramImpl::EmitArgs&)::FPCallbacks::defineFunction(char const*, char const*, bool) | src/gpu/ganesh/effects/GrSkSLFP.cpp | match: close
+// Initial table slot: 7053
+function fn_6574(a:int_ptr, b:int, c:int, d:int) { // func6574
+  a = (a[2])[0]:int;
+  a = a + (a[0] - 12)[0]:int;
+  if (d) {
+    b = a[75];
+    if (b < 0) goto B_a;
+    if (b >= a[22]) goto B_a;
+    fn_224(a[21] + (b << 2), c);
+    return ;
+  }
+  fn_3895(a, b, c);
+  return ;
+  label B_a:
+  unreachable;
+}
+
+// Function 6575
+// Public source: GrSkSLFP::Impl::emitCode(GrFragmentProcessor::ProgramImpl::EmitArgs&)::FPCallbacks::getMangledName(char const*) | src/gpu/ganesh/effects/GrSkSLFP.cpp | match: exact
+// Initial table slot: 7052
+function fn_6575(a:int, b:int_ptr, c:int) { // func6575
+  var d:int_ptr = g_a - 16;
+  g_a = d;
+  fn_994(d + 12, (b = (b[2])[0]:int) + (b[0] - 12)[0]:int, c);
+  var e:int = d[3] + 8;
+  c = fn_218(e);
+  if (c < 2147483640) {
+    if (c >= 11) {
+      var f:int = c | 7;
+      b = allocate_or_abort_207(f + 1);
+      a[2]:int = f - 2147483647;
+      a[0]:int = b;
+      a[1]:int = c;
+      a = b;
+      goto B_c;
+    }
+    a[11]:byte = c;
+    if (eqz(c)) goto B_b;
+    label B_c:
+    if (eqz(c)) goto B_b;
+    memory_copy(a, e, c);
+    label B_b:
+    (a + c)[0]:byte = 0;
+    fn_209(d + 12);
+    g_a = d + 16;
+    return ;
+  }
+  fn_225();
+  unreachable;
+}
+
+// Function 6576
+// Public source: SkSL::PipelineStage::Callbacks::getMainName() | src/gpu/ganesh/effects/GrSkSLFP.cpp | match: exact
+// Initial table slot: 7051
+function fn_6576(a:int, b:int) { // func6576
+  a[4]:byte = 0;
+  a[0]:int = 1852399981;
+  a[11]:byte = 4;
+}
+
+// Function 6577
+// Public source: portable::copy_4_immutables_unmasked(SkRasterPipelineStage*, unsigned long, unsigned long, std::byte*, float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4]) | src/core/SkOpts.cpp | match: exact
+// Initial table slot: 551
+function fn_6577(a:int_ptr, b:int, c:int, d:int, e:simd, f:simd, g:simd, h:simd, i:simd, j:simd, k:simd, l:simd) { // func6577
+  var m:int;
+  var n:int = d + (m = a[1])[1]:int;
+  var o:simd = LoadSplat(n);
+  var p:simd = LoadSplat(n);
+  var q:simd = LoadSplat(n);
+  m = d + m[0]:int;
+  m[3]:simd = LoadSplat(n);
+  m[2]:simd = q;
+  m[1]:simd = p;
+  m[0]:simd = o;
+  call_indirect(a + 8, b, c, d, e, f, g, h, i, j, k, l, a[2]);
+}
+
+// Function 6578
+// Public source: GrSkSLFP::Impl::onSetData(GrGLSLProgramDataManager const&, GrFragmentProcessor const&) | src/gpu/ganesh/effects/GrSkSLFP.cpp | match: exact
+// Initial table slot: 7048
+function fn_6578(a:int_ptr, b:int, c:int_ptr) { // func6578
+  var d:int = g_a - 48;
+  g_a = d;
+  var e:int_ptr = c[11];
+  var f:int = e[10];
+  d[10]:int = (e = e[9]);
+  d[11]:int = (e = (f - e) / 24);
+  f = a[6];
+  d[8]:int = (a = a[5]);
+  d[9]:int = f - a >> 2;
+  a = c[13];
+  d[7]:int = e;
+  d[6]:int = a + (c = c + 72);
+  d[2]:long = d[10]:long@4;
+  d[1]:long = d[8]:long@4;
+  d[0]:long = d[6]:long@4;
+  fn_3916(b, d + 16, d + 8, d, c);
+  g_a = d + 48;
+}
+
+// Function 6579
+// Public source: GrSkSLFP::Impl::emitCode(GrFragmentProcessor::ProgramImpl::EmitArgs&) | src/gpu/ganesh/effects/GrSkSLFP.cpp | match: close
+// Initial table slot: 7047
+function fn_6579(a:int, b:int_ptr) { // func6579
+  var f:int_ptr;
+  var h:int_ptr;
+  var d:int_ptr;
+  var e:int_ptr;
+  var j:int;
+  var c:int = g_a - 160;
+  g_a = c;
+  var i:int = b[3];
+  var g:int_ptr = i[11]:int;
+  var l:int_ptr = g[5];
+  d = i[14]:int;
+  if (eqz((if (d >= 0) {
+             g = b[0];
+             let t0 = (g[0] - 12)[0]:int;
+             f = b[4];
+             c[13]:long = 0L;
+             c[29]:long@4 = 0L;
+             fn_430(h = c + 156, a, d, 0, 0, b, c + 104);
+             c[24]:int = f;
+             c[25]:int = c[39]:int + 8;
+             fn_213(t0 + g, 119310, c + 96);
+             fn_209(h);
+             i[11]:int;
+           } else {
+             g
+           })[72]:ubyte &
+          8)) goto B_a;
+  d = i[15]:int;
+  if (d < 0) goto B_a;
+  e = b[0];
+  f = (e[0] - 12)[0]:int;
+  g = b[5];
+  c[11]:long = 0L;
+  c[29]:long@4 = 0L;
+  h = c + 156;
+  fn_430(h, a, d, g, 0, b, c + 88);
+  c[20]:int = g;
+  c[21]:int = c[39]:int + 8;
+  fn_213(e + f, 119310, c + 80);
+  fn_209(h);
+  label B_a:
+  g = c + 156;
+  g[0] = 1853300;
+  if ((i[11]:int)[72]:ubyte & 16) {
+    d = c + 152;
+    fn_994(d, (e = b[0]) + (e[0] - 12)[0]:int, 39275);
+    c[30]:long@4 = 0L;
+    c[116]:byte = 23;
+    e = fn_234(c + 128, d);
+    f = c + 132;
+    f[0] = 1853300;
+    h = c + 136;
+    h[0] = 1853300;
+    fn_209(d);
+    j = c + 116;
+    d = b[0];
+    d = d + (d[0] - 12)[0]:int;
+    var k:int_ptr = d[1];
+    k = call_indirect(k, (k[0])[2]:int);
+    if (d[22] <= 1) goto B_f;
+    k[3];
+    fn_598(j, d[21] + 4);
+    if (d[22] <= 1) goto B_f;
+    fn_224(d[21] + 4, 104767);
+    goto B_e;
+    label B_f:
+    unreachable;
+    label B_e:
+    fn_550(g, e);
+    d = b[0];
+    j = (d[0] - 12)[0]:int;
+    k = g[0];
+    c[17]:int = b[4];
+    c[16]:int = k + 8;
+    fn_213(d + j, 119310, c - -64);
+    fn_209(h);
+    fn_209(f);
+    fn_209(e);
+    goto B_c;
+  }
+  d = b[0];
+  d = d + (d[0] - 12)[0]:int;
+  d[77] = (d = d[77]) + 1;
+  c[13]:int = 39275;
+  c[12]:int = d;
+  d = c + 116;
+  fn_373(d, 37957, c + 48);
+  e = g[0];
+  if (e != (f = d[0])) {
+    g[0] = f;
+    d[0] = e;
+  }
+  fn_209(d);
+  d = b[0];
+  e = (d[0] - 12)[0]:int;
+  f = g[0];
+  c[9]:int = b[4];
+  c[8]:int = f + 8;
+  fn_213(d + e, 119287, c + 32);
+  label B_c:
+  d = c + 148;
+  d[0] = 1853300;
+  if (eqz(i[32]:ubyte & 16)) {
+    e = 110576;
+    goto B_h;
+  }
+  e = b[0];
+  e = e + (e[0] - 12)[0]:int;
+  e[77] = (e = e[77]) + 1;
+  c[5]:int = 36896;
+  c[4]:int = e;
+  e = c + 116;
+  fn_373(e, 37957, c + 16);
+  f = d[0];
+  if (f != (h = e[0])) {
+    d[0] = h;
+    e[0] = f;
+  }
+  fn_209(e);
+  f = b[0];
+  h = (f[0] - 12)[0]:int;
+  e = d[0];
+  c[1]:int = b[6];
+  c[0]:int = (e = e + 8);
+  fn_213(f + h, 119303, c);
+  label B_h:
+  f = i[13]:int;
+  h = g[0];
+  j = l[2];
+  c[36]:int = 0;
+  c[33]:int = j;
+  c[30]:int = a;
+  c[32]:int = h + 8;
+  c[29]:int = 1837260;
+  c[34]:int = (a = i + 72);
+  c[35]:int = a + f;
+  c[31]:int = b;
+  fn_2824(l, e, b[4], b[5], c + 116);
+  fn_209(d);
+  fn_209(g);
+  g_a = c + 160;
+}
+
+// Function 6580
+// Public source: GrSkSLFP::Impl::~Impl() | match: likely
+// Initial table slot: 7046
+function fn_6580(a:int) { // func6580
+  a[0]:int = 1837236;
+  var b:int_ptr = a[5]:int;
+  if (b) {
+    a[6]:int = b;
+    a[7]:int;
+    free(b);
+  }
+  a[0]:int = 1837868;
+  var c:int_ptr = a[3]:int;
+  if (c) {
+    b = a[2]:int;
+    var d:int = b + (c << 2);
+    loop L_c {
+      c = b[0];
+      b[0] = 0;
+      if (c) { call_indirect(c, (c[0])[1]:int) }
+      b = b + 4;
+      if (b < d) continue L_c;
+    }
+  }
+  if (a[16]:ubyte & 1) { free_if_nonzero_208(a[2]:int) }
+  fn_209(a + 4);
+  free(a);
+}
+
+// Function 6581
+// Public source: GrSkSLFP::Impl::~Impl() | src/gpu/ganesh/effects/GrSkSLFP.cpp | match: exact
+// Initial table slot: 7045
+function fn_6581(a:int):int { // func6581
+  a[0]:int = 1837236;
+  var b:int_ptr = a[5]:int;
+  if (b) {
+    a[6]:int = b;
+    a[7]:int;
+    free(b);
+  }
+  a[0]:int = 1837868;
+  var c:int_ptr = a[3]:int;
+  if (c) {
+    b = a[2]:int;
+    var d:int = b + (c << 2);
+    loop L_c {
+      c = b[0];
+      b[0] = 0;
+      if (c) { call_indirect(c, (c[0])[1]:int) }
+      b = b + 4;
+      if (b < d) continue L_c;
+    }
+  }
+  if (a[16]:ubyte & 1) { free_if_nonzero_208(a[2]:int) }
+  fn_209(a + 4);
+  return a;
+}
+
+// Function 6582
+// Public source: GrSkSLFP::~GrSkSLFP() | match: likely
+// Initial table slot: 7032
+function fn_6582(a:int) { // func6582
+  var b:int_ptr;
+  a[0]:int = 1837160;
+  b = a[11]:int;
+  if (eqz(b)) goto B_a;
+  if (AtomicRmw(b, -1) != 1) goto B_a;
+  call_indirect(b, (b[0])[2]:int);
+  label B_a:
+  a[0]:int = 1837784;
+  var c:int_ptr = a[5]:int;
+  if (c) {
+    b = a[4]:int;
+    var d:int = b + (c << 2);
+    loop L_c {
+      c = b[0];
+      b[0] = 0;
+      if (c) { call_indirect(c, (c[0])[1]:int) }
+      b = b + 4;
+      if (b < d) continue L_c;
+    }
+  }
+  if (a[24]:ubyte & 1) { free_if_nonzero_208(a[4]:int) }
+  fn_676(a);
+}
+
+// Function 6583
+// Public source: GrSkSLFP::~GrSkSLFP() | src/gpu/ganesh/effects/GrSkSLFP.cpp | match: close
+// Initial table slot: 7031
+function fn_6583(a:int):int { // func6583
+  var b:int_ptr;
+  a[0]:int = 1837160;
+  b = a[11]:int;
+  if (eqz(b)) goto B_a;
+  if (AtomicRmw(b, -1) != 1) goto B_a;
+  call_indirect(b, (b[0])[2]:int);
+  label B_a:
+  a[0]:int = 1837784;
+  var c:int_ptr = a[5]:int;
+  if (c) {
+    b = a[4]:int;
+    var d:int = b + (c << 2);
+    loop L_c {
+      c = b[0];
+      b[0] = 0;
+      if (c) { call_indirect(c, (c[0])[1]:int) }
+      b = b + 4;
+      if (b < d) continue L_c;
+    }
+  }
+  if (a[24]:ubyte & 1) { free_if_nonzero_208(a[4]:int) }
+  return a;
+}
+
+// Function 6584
+// Public source: GrSkSLFP::constantOutputForConstantInput(SkRGBA4f<(SkAlphaType)2> const&) const | src/gpu/ganesh/effects/GrSkSLFP.cpp | match: exact
+// Initial table slot: 7035
+function fn_6584(a:simd_ptr@4, b:int_ptr, c:int) { // func6584
+  var e:int_ptr;
+  var d:int = g_a - 2176;
+  g_a = d;
+  e = b[14];
+  if (e >= 0) {
+    if (e >= b[5]) goto B_a;
+    e = (b[4])[e]:int;
+    if (e) {
+      call_indirect(d + 2160, e, c, (e[0])[4]:int);
+      goto B_b;
+    }
+    d[270]:simd@8 = c[0]:simd@4;
+    goto B_b;
+  }
+  d[270]:simd@8 = c[0]:simd@4;
+  label B_b:
+  var f:int = fn_2527(b[11], 0);
+  if (f) {
+    var g:int = b[13];
+    c = d + 40;
+    c[0]:int = (e = fn_375(d + 2144, d + 96, 2048, 2048));
+    c[12]:long@4 = 17179869184L;
+    c[1]:simd@4 = V128;
+    c[11]:int = c + 20;
+    fn_1397(c, e, d + 2160);
+    d[8]:int = g >> 2;
+    d[7]:int = b + 72;
+    d[9]:int = 1837200;
+    d[1]:long = d[7]:long@4;
+    if (fn_2534(f, c, e, d + 36, d + 8)) {
+      d[6]:int = 0;
+      d[5]:int = a;
+      via_image_encode_to_bytes_227(c, 152, d + 20);
+      via_image_encode_to_bytes_1054(c, 1, 1);
+      if (c[52]:ubyte & 1) { free_if_nonzero_208(c[11]:int) }
+      fn_280(e);
+      goto B_e;
+    }
+    if (c[52]:ubyte & 1) { free_if_nonzero_208(c[11]:int) }
+    fn_280(e);
+  }
+  a[0] = d[270]:simd@8;
+  label B_e:
+  g_a = d + 2176;
+  return ;
+  label B_a:
+  unreachable;
+}
+
+// Function 6585
+// Public source: GrSkSLFP::clone() const | src/gpu/ganesh/effects/GrSkSLFP.cpp | match: close
+// Initial table slot: 7034
+function fn_6585(a:int):int { // func6585
+  var b:int = a[11]:int;
+  b = fn_432(fn_361(b) + (b[10]:int - b[9]:int) / 24);
+  var d:int = a[1]:int;
+  b[4]:int = b + 8;
+  b[0]:int = 1837784;
+  b[1]:int = d;
+  b[7]:int = 0;
+  b[5]:long@4 = 17179869184L;
+  d = a[8]:int;
+  b[40]:byte = 0;
+  b[9]:int = 0;
+  b[8]:int = d;
+  fn_800(b, a);
+  b[0]:int = 1837160;
+  var c:int_ptr = a[11]:int;
+  if (c) { AtomicRmw(c, 1) }
+  b[11]:int = c;
+  b[12]:int = a[12]:int;
+  d = a[13]:int;
+  b[13]:simd@4 = a[13]:simd@4;
+  b[17]:int = a[17]:int;
+  var e:int = b + 72;
+  a = a + 72;
+  var f:int = c[10];
+  if (f == (c = c[9])) goto B_b;
+  c = (f - c) / 24;
+  if (eqz(c)) goto B_b;
+  memory_copy(d + e, a + d, c);
+  label B_b:
+  c = eqz(d);
+  if (c) goto B_c;
+  if (c) goto B_c;
+  memory_copy(e, a, d);
+  label B_c:
+  return b;
+}
+
+// Function 6586
+// Public source: GrSkSLFP::onIsEqual(GrFragmentProcessor const&) const | src/gpu/ganesh/effects/GrSkSLFP.cpp | match: exact
+// Initial table slot: 7038
+function fn_6586(a:int_ptr, b:int_ptr):int { // func6586
+  var d:int;
+  var c:int_ptr = a[11];
+  var e:int = c[10] - c[9];
+  var f:int = e / 24;
+  if (c[2] != (c = b[11])[2]) goto B_a;
+  if (e != c[10] - c[9]) goto B_a;
+  c = a[13];
+  if (c != b[13]) goto B_a;
+  c = c + f;
+  if (eqz(c)) { return 1 }
+  d = eqz(fn_219(a + 72, b + 72, c));
+  label B_a:
+  return d;
+}
+
+// Function 6587
+// Public source: GrSkSLFP::onAddToKey(GrShaderCaps const&, skgpu::KeyBuilder*) const | src/gpu/ganesh/effects/GrSkSLFP.cpp | match: exact
+// Initial table slot: 7037
+function fn_6587(a:int, b:int, c:int_ptr) { // func6587
+  var h:int;
+  var f:int;
+  var g:int;
+  var d:int = g_a + -64;
+  g_a = d;
+  b = (a[11]:int)[2]:int;
+  d[15]:int = 7;
+  d[14]:int = 46881;
+  var e:int = (c[0])[2]:int;
+  d[6]:long = d[14]:long@4;
+  call_indirect(c, 32, b, d + 48, e);
+  b = a[13]:int;
+  d[15]:int = 7;
+  d[14]:int = 46881;
+  e = (c[0])[2]:int;
+  d[5]:long = d[14]:long@4;
+  call_indirect(c, 32, b, d + 40, e);
+  b = a[11]:int;
+  e = b[10]:int;
+  if (e != (b = b[9]:int)) {
+    var i:int = a + 72;
+    var j:int = i + a[13]:int;
+    var k:int = select_if(1, a = (e - b) / 24, a <= 1);
+    loop L_b {
+      a = (h + j)[0]:ubyte;
+      d[15]:int = 10;
+      d[14]:int = 58098;
+      e = (c[0])[2]:int;
+      d[4]:long = d[14]:long@4;
+      call_indirect(c, 1, a, d + 32, e);
+      if (a != 1) goto B_c;
+      a = b[3]:int;
+      if (a >= 11) { unreachable }
+      e = b[4]:int * ((a << 2) + 361280)[0]:int;
+      if (eqz(e)) goto B_c;
+      var l:long = b[0]:long@4;
+      a = i + b[2]:int;
+      g = if (e & 1) {
+            g = a[0]:ubyte;
+            d[7]:long = l;
+            f = (c[0])[2]:int;
+            d[3]:long = l;
+            call_indirect(c, 8, g, d + 24, f);
+            a = a + 1;
+            e - 1;
+          } else {
+            e
+          }
+      if (e == 1) goto B_c;
+      loop L_f {
+        e = a[0]:ubyte;
+        d[7]:long = l;
+        f = (c[0])[2]:int;
+        d[2]:long = l;
+        call_indirect(c, 8, e, d + 16, f);
+        e = a[1]:ubyte;
+        d[7]:long = l;
+        f = (c[0])[2]:int;
+        d[1]:long = l;
+        call_indirect(c, 8, e, d + 8, f);
+        a = a + 2;
+        g = g - 2;
+        if (g) continue L_f;
+      }
+      label B_c:
+      b = b + 24;
+      h = h + 1;
+      if (h != k) continue L_b;
+    }
+  }
+  g_a = d - -64;
+}
+
+// Function 6588
+// Public source: portable::copy_3_immutables_unmasked(SkRasterPipelineStage*, unsigned long, unsigned long, std::byte*, float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4]) | src/core/SkOpts.cpp | match: exact
+// Initial table slot: 550
+function fn_6588(a:int_ptr, b:int, c:int, d:int, e:simd, f:simd, g:simd, h:simd, i:simd, j:simd, k:simd, l:simd) { // func6588
+  var m:int;
+  var n:int = d + (m = a[1])[1]:int;
+  var o:simd = LoadSplat(n);
+  var p:simd = LoadSplat(n);
+  m = d + m[0]:int;
+  m[2]:simd = LoadSplat(n);
+  m[1]:simd = p;
+  m[0]:simd = o;
+  call_indirect(a + 8, b, c, d, e, f, g, h, i, j, k, l, a[2]);
+}
+
+// Function 6589
+// Public source: GrSkSLFP::onMakeProgramImpl() const | src/gpu/ganesh/effects/GrSkSLFP.cpp | match: exact
+// Initial table slot: 7036
+function fn_6589(a:int):int { // func6589
+  a = allocate_or_abort_207(32);
+  a[0]:simd@8 = V128;
+  a[2]:simd@8 = V128;
+  a[0]:int = 1837868;
+  (a + 4)[0]:int = 1853300;
+  a[4]:int = 1;
+  a[2]:long@4 = 0L;
+  a[7]:int = 0;
+  a[5]:long@4 = 0L;
+  a[0]:int = 1837236;
+  return a;
+}
+
+// Function 6590
+// Public source: std::__2::__function::__func<SkSL::PipelineStage::PipelineStageCodeGenerator::generateCode()::$_0, std::__2::allocator<SkSL::PipelineStage::PipelineStageCodeGenerator::generateCode()::$_0>, bool (SkSL::Variable const&)>::operator()(SkSL::Variable const&) | src/sksl/codegen/SkSLPipelineStageCodeGenerator.cpp | match: likely
+// Initial table slot: 7030
+function fn_6590(a:int, b:int_ptr):int { // func6590
+  return ((b[5])[28]:ubyte - 13 & 255) < 3
+}
+
+// Function 6591
+// Initial table slot: 7027
+function fn_6591(a:int, b:int_ptr) { // func6591
+  b[0] = 1837124
+}
+
+// Function 6592
+// Initial table slot: 7026
+function fn_6592(a:int_ptr):int { // func6592
+  a = allocate_or_abort_207(8);
+  a[0] = 1837124;
+  return a;
+}
+
+// Function 6593
+// Public source: std::__2::__function::__func<SkSL::PipelineStage::PipelineStageCodeGenerator::writeFunctionDeclaration(SkSL::FunctionDeclaration const&)::$_0, std::__2::allocator<SkSL::PipelineStage::PipelineStageCodeGenerator::writeFunctionDeclaration(SkSL::FunctionDeclaration const&)::$_0>, void ()>::operator()() | src/sksl/codegen/SkSLPipelineStageCodeGenerator.cpp | match: exact
+// Initial table slot: 7023
+function fn_6593(a:{ a:int, b:int, c:int }) { // func6593
+  var h:int_ptr;
+  var f:int;
+  var g:int;
+  var c:int;
+  var d:int;
+  var i:long;
+  var b:int = g_a - 32;
+  g_a = b;
+  var e:int = b + 4;
+  fn_3882(e, h = a.b, a.c);
+  g = {
+        c = b[15]:byte;
+        if (c >= 0) {
+          a = 10;
+          if (c != 10) goto B_b;
+          24;
+          goto B_f;
+        }
+        a = b[2]:int;
+        if (a != (c = (f = b[3]:int & 2147483647) - 1)) {
+          d = b[1]:int;
+          goto B_d;
+        }
+        if (f == 2147483640) goto B_c;
+        g = 2147483639;
+        e = b[1]:int;
+        if (c > 1073741810) {
+          a = c;
+          goto B_e;
+        }
+        if (eqz(c)) {
+          a = 0;
+          11;
+          goto B_f;
+        }
+        select_if(11, ((a = c) << 1 | 7) + 1, a < 6);
+        label B_f:
+      }
+  f = a + 1;
+  label B_e:
+  d = allocate_or_abort_207(g);
+  c = eqz(a);
+  if (c) goto B_k;
+  if (c) goto B_k;
+  memory_copy(d, e, a);
+  label B_k:
+  if (f != 11) { free(e) }
+  b[1]:int = d;
+  b[3]:int = g | -2147483648;
+  label B_d:
+  b[2]:int = a + 1;
+  goto B_a;
+  label B_c:
+  fn_225();
+  unreachable;
+  label B_b:
+  b[15]:byte = c + 1 & 127;
+  d = b + 4;
+  a = c;
+  label B_a:
+  (a + d)[0]:short@1 = 59;
+  b[6]:int = b[3]:int;
+  b[2]:long = (i = b[1]:long@4);
+  a = h[4];
+  call_indirect(a,
+                select_if(i32_wrap_i64(i), b + 16, b[27]:byte < 0),
+                a.a[5]:int);
+  if (b[27]:byte < 0) {
+    b[6]:int;
+    free(b[4]:int);
+  }
+  g_a = b + 32;
+}
+
+// Function 6594
+// Public source: portable::copy_2_immutables_unmasked(SkRasterPipelineStage*, unsigned long, unsigned long, std::byte*, float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4]) | src/core/SkOpts.cpp | match: exact
+// Initial table slot: 549
+function fn_6594(a:int_ptr, b:int, c:int, d:int, e:simd, f:simd, g:simd, h:simd, i:simd, j:simd, k:simd, l:simd) { // func6594
+  var m:int;
+  var n:int = d + (m = a[1])[1]:int;
+  var o:simd = LoadSplat(n);
+  m = d + m[0]:int;
+  m[1]:simd = LoadSplat(n);
+  m[0]:simd = o;
+  call_indirect(a + 8, b, c, d, e, f, g, h, i, j, k, l, a[2]);
+}
+
+// Function 6595
+// Initial table slot: 7020
+function fn_6595(a:long_ptr@4, b:int) { // func6595
+  b[0]:int = 1837088;
+  b[1]:long@4 = a[1];
+}
+
+// Function 6596
+// Initial table slot: 7019
+function fn_6596(a:long_ptr@4):int { // func6596
+  var b:int = allocate_or_abort_207(12);
+  b[0]:int = 1837088;
+  b[1]:long@4 = a[1];
+  return b;
+}
+
+// Function 6597
+// Public source: std::__2::__function::__func<SkSL::PipelineStage::PipelineStageCodeGenerator::writeFunction(SkSL::FunctionDefinition const&)::$_0, std::__2::allocator<SkSL::PipelineStage::PipelineStageCodeGenerator::writeFunction(SkSL::FunctionDefinition const&)::$_0>, void ()>::operator()() | src/sksl/codegen/SkSLPipelineStageCodeGenerator.cpp | match: exact
+// Initial table slot: 7017
+function fn_6597(a:int_ptr) { // func6597
+  var g:int;
+  var b:int = g_a + -64;
+  g_a = b;
+  var c:int = a[1];
+  b[12]:simd@4 = V128;
+  b[10]:long@4 = 0L;
+  b[9]:int = 908872;
+  b[8]:int = 1836984;
+  b[6]:int = c;
+  b[7]:int = c[22]:int;
+  c[22]:int = (g = b + 32);
+  var d:int_ptr = (a[2])[4]:int;
+  var e:int = d[7];
+  if (e) {
+    d = d[6];
+    e = d + (e << 2);
+    loop L_b {
+      fn_1276(c, d[0]);
+      var f:int_ptr = c[22]:int;
+      call_indirect(f, 0, 0, (f[0])[3]:int);
+      f = c[22]:int;
+      call_indirect(f, 126299, (f[0])[2]:int);
+      d = d + 4;
+      if (d != e) continue L_b;
+    }
+  }
+  d = c[4]:int;
+  e = b + 12;
+  fn_3882(e, c, a[3]);
+  call_indirect(d,
+                select_if(b[3]:int, e, b[23]:byte < 0),
+                select_if((c = fn_993(g))[0]:int, c, c[11]:byte < 0),
+                (a[3])[54]:ubyte,
+                (d[0])[4]:int);
+  if (b[23]:byte < 0) {
+    b[5]:int;
+    free(b[3]:int);
+  }
+  (b[6]:int)[22]:int = b[7]:int;
+  b[8]:int = 1836984;
+  if (b[63]:byte < 0) {
+    b[15]:int;
+    free(b[13]:int);
+  }
+  fn_341(b + 36);
+  g_a = b - -64;
+}
+
+// Function 6598
+// Initial table slot: 7014
+function fn_6598(a:int, b:int) { // func6598
+  b[0]:int = 1837052;
+  b[1]:long@4 = a[1]:long@4;
+  b[3]:int = a[3]:int;
+}
+
+// Function 6599
+// Initial table slot: 7013
+function fn_6599(a:int):int { // func6599
+  var b:int = allocate_or_abort_207(16);
+  b[0]:int = 1837052;
+  b[1]:long@4 = a[1]:long@4;
+  b[3]:int = a[3]:int;
+  return b;
+}
+

@@ -1,0 +1,543 @@
+// Function 11371
+// Exports: Mh = pencil_path_make_as_winding
+function pencil_path_make_as_winding(a:int):int { // func11371
+  var b:int;
+  var f:int;
+  var ba:simd;
+  var aa:simd;
+  var v:float;
+  var y:float;
+  var u:float;
+  var x:float;
+  var w:float;
+  var l:byte_ptr;
+  var j:int;
+  var n:int_ptr;
+  var r:long;
+  var s:long;
+  var t:long;
+  var p:int;
+  var q:ubyte_ptr = g_a - 16;
+  g_a = q;
+  var i:int = q + 4;
+  var c:int = g_a - 80;
+  g_a = c;
+  var d:int = a;
+  if (eqz(fn_730(d))) {
+    i[8]:byte = 0;
+    i[0]:byte = 0;
+    goto B_a;
+  }
+  a = d[4]:ubyte;
+  if (eqz(a & 253)) {
+    a = d[0]:int;
+    if (a) { AtomicRmw(a, 1) }
+    i[0]:int = a;
+    i[2]:short = d[2]:ushort;
+    i[8]:byte = 1;
+    goto B_a;
+  }
+  var m:int = a & 2;
+  if ((d[0]:int)[14]:int) { if (eqz(fn_1134(d))) goto B_e }
+  b = d[0]:int;
+  if (b) { AtomicRmw(b, 1) }
+  a = c + 8;
+  a[0]:int = b;
+  a[2]:short = d[2]:ushort;
+  a[4]:byte = m;
+  b = a[0]:int;
+  a[0]:int = 0;
+  i[0]:int = b;
+  i[2]:short = a[2]:ushort;
+  i[8]:byte = 1;
+  fn_217(a);
+  goto B_a;
+  label B_e:
+  c[19]:int = 0;
+  c[17]:long@4 = 0L;
+  c[16]:int = d;
+  var h:{ a:int, b:int, c:int, d:float, e:float, f:float, g:float } = 
+    c + 68;
+  a = g_a - 80;
+  g_a = a;
+  a[3]:simd = V128;
+  a[11]:int = 0;
+  a[10]:int = 0;
+  a[4]:long@4 = ((b = (c - -64)[0]:int)[0]:int)[13]:long@4;
+  a[18]:long@4 = (b[0]:int)[9]:long@4;
+  var k:int_ptr = a[18]:int;
+  (a - -64)[0]:long@4 = (b[0]:int)[11]:long@4;
+  var g:int = a[5]:int;
+  var e:int = a[4]:int;
+  if (eqz(fn_730(b))) goto B_h;
+  if (eqz(g)) goto B_h;
+  j = e + g;
+  loop L_j {
+    b = e[0]:ubyte;
+    if (b - 1 >= 5) {
+      if (b) goto B_k;
+      if (eqz(a[12]:float < a[14]:float)) goto B_n;
+      if (eqz(a[13]:float < a[15]:float)) goto B_n;
+      b = h.b;
+      if (b < h.c) {
+        g = a[11]:int;
+        b[2]:int = 0;
+        b[0]:long@4 = 0L;
+        aa = a[3]:simd;
+        b[24]:short = 0;
+        b[11]:int = 0;
+        b[10]:int = f;
+        b[9]:int = g;
+        b[7]:long@4 = 9187343237679939583L;
+        b[3]:simd@4 = aa;
+        g = b + 52;
+        goto B_o;
+      }
+      g = via_path_make_as_winding_4219(h, a + 48, a + 44, a + 40);
+      f = a[10]:int;
+      label B_o:
+      h.b = g;
+      a[11]:int = f;
+      label B_n:
+      a[5]:int = 1;
+      a[4]:int = k;
+      a[0]:long = a[4]:long@4;
+      fn_1954(a + 48, a);
+      goto B_l;
+    }
+    if (b > 4) goto B_l;
+    a[1]:simd = V128;
+    a[19]:int = (b + 846972)[0]:ubyte;
+    a[18]:int = k + (((b << 2) + 846948)[0]:int << 3) - 8;
+    a[1]:long = a[18]:long@4;
+    fn_1954(a + 16, a + 8);
+    a[3]:simd =
+      v128_bitselect(aa = a[1]:simd,
+                     ba = a[3]:simd,
+                     SimdShuffleOp(aa, ba) f32x4_lt SimdShuffleOp(ba, aa));
+    label B_l:
+    a[10]:int = (f = (b = a[10]:int) + 1);
+    g = 1;
+    k = {
+          br_table[B_s, B_s, B_r, B_r, B_t, B_u, ..B_k](e[0]:ubyte)
+          label B_u:
+          g = 0;
+          goto B_s;
+          label B_t:
+          g = 3;
+          label B_s:
+          k + (g << 3);
+          goto B_q;
+          label B_r:
+          k + 16;
+          label B_q:
+        }
+    if (j != (e = e + 1)) continue L_j;
+    goto B_i;
+    label B_k:
+  }
+  unreachable;
+  label B_i:
+  if (eqz(a[12]:float < a[14]:float)) goto B_h;
+  if (eqz(a[13]:float < a[15]:float)) goto B_h;
+  a[10]:int = (e = b + 2);
+  h.b =
+    {
+      if ((b = h.b) < h.c) {
+        f = a[11]:int;
+        b[2]:int = 0;
+        b[0]:long@4 = 0L;
+        aa = a[3]:simd;
+        b[24]:short = 0;
+        b[11]:int = 0;
+        b[10]:int = e;
+        b[9]:int = f;
+        b[7]:long@4 = 9187343237679939583L;
+        b[3]:simd@4 = aa;
+        b + 52;
+        goto B_v;
+      }
+      via_path_make_as_winding_4219(h, a + 48, a + 44, a + 40);
+      label B_v:
+    }
+  label B_h:
+  g_a = a + 80;
+  var o:int = c[18]:int;
+  if ((o - (b = c[17]:int)) / 52 <= 1) {
+    b = d[0]:int;
+    if (b) { AtomicRmw(b, 1) }
+    a = c + 8;
+    a[0]:int = b;
+    a[2]:short = d[2]:ushort;
+    a[4]:byte = m;
+    b = a[0]:int;
+    a[0]:int = 0;
+    i[0]:int = b;
+    i[2]:short = a[2]:ushort;
+    i[8]:byte = 1;
+    fn_217(a);
+    goto B_x;
+  }
+  c[8]:int = 0;
+  c[3]:long = 0L;
+  c[25]:long@2 = 0L;
+  c[1]:simd@8 = V128;
+  c[11]:long@4 = 0L;
+  c[9]:long@4 = 9187343237679939583L;
+  if (b == o) goto B_ca;
+  loop L_da {
+    h = b;
+    a = c + 8;
+    f = a[0]:int;
+    if (f != (g = a[1]:int)) {
+      k = a + 4;
+      u = b[3]:float;
+      if (eqz(u < (v = b[5]:float))) goto B_ea;
+      x = b[4]:float;
+      if (eqz(x < (y = b[6]:float))) goto B_ea;
+      loop L_ga {
+        b = a;
+        e = f;
+        loop L_ia {
+          a = e[0]:int;
+          w = a[5]:float;
+          if (eqz(w >= v)) goto B_ja;
+          var z:float = a[3]:float;
+          if (eqz(z <= u)) goto B_ja;
+          if (eqz(w > z)) goto B_ja;
+          w = a[4]:float;
+          if (eqz(w < (z = a[6]:float))) goto B_ja;
+          if (eqz(w <= x)) goto B_ja;
+          if (y <= z) goto B_ha;
+          label B_ja:
+          e = e + 4;
+          if (e != g) continue L_ia;
+        }
+        k = b + 4;
+        a = b;
+        goto B_ea;
+        label B_ha:
+        f = a[0]:int;
+        if (f != (g = a[1]:int)) continue L_ga;
+      }
+    }
+    k = a + 4;
+    label B_ea:
+    if (f != g) {
+      loop L_oa {
+        e = f[0]:int;
+        u = e[3]:float;
+        if (eqz(u < (v = e[5]:float))) goto B_ra;
+        x = e[4]:float;
+        if (eqz(x < (y = e[6]:float))) goto B_ra;
+        if (eqz(v <= (w = h.f))) goto B_ra;
+        if (eqz(u >= (v = h.d))) goto B_ra;
+        if (eqz(v < w)) goto B_ra;
+        u = h.e;
+        if (eqz(u < (v = h.g))) goto B_ra;
+        if (eqz(u <= x)) goto B_ra;
+        if (v >= y) goto B_qa;
+        label B_ra:
+        f = f + 4;
+        goto B_pa;
+        label B_qa:
+        b = h.b;
+        if (b < (l = h.c)) {
+          b[0]:int = e;
+          e = b + 4;
+          goto B_sa;
+        }
+        j = b - (b = h.a);
+        p = j >> 2;
+        g = p + 1;
+        if (g >= 1073741824) goto B_ma;
+        l = select_if(1073741823,
+                      select_if(n = (l = l - b) >> 1, g, g < n),
+                      l >= 2147483644);
+        if (eqz(l)) {
+          g = 0;
+          goto B_ua;
+        }
+        if (l >= 1073741824) goto B_la;
+        g = allocate_or_abort_207(l << 2);
+        e = f[0]:int;
+        label B_ua:
+        n = g + j;
+        n[0] = e;
+        p = n - (p << 2);
+        if (j) { memory_copy(p, b, j) }
+        h.c = g + (l << 2);
+        h.b = (e = n + 4);
+        h.a = p;
+        if (eqz(b)) goto B_sa;
+        free(b);
+        label B_sa:
+        h.b = e;
+        g = k[0];
+        b = g - (e = f + 4);
+        if (e == g) goto B_xa;
+        if (eqz(b)) goto B_xa;
+        memory_copy(f, e, b);
+        label B_xa:
+        k[0] = (g = b + f);
+        label B_pa:
+        if (f != g) continue L_oa;
+      }
+    }
+    j = a[2]:int;
+    if (j > g) {
+      g[0]:int = h;
+      k[0] = g + 4;
+      goto B_ka;
+    }
+    e = g - (b = a[0]:int);
+    l = e >> 2;
+    f = l + 1;
+    if (f >= 1073741824) goto B_ma;
+    g = e +
+        (n = if (f = select_if(1073741823,
+                               select_if(j = (g = j - b) >> 1, f, f < j),
+                               g >= 2147483644)) {
+               if (f >= 1073741824) goto B_la;
+               allocate_or_abort_207(f << 2);
+             } else {
+               0
+             });
+    g[0]:int = h;
+    j = g - (l << 2);
+    if (e) { memory_copy(j, b, e) }
+    a[0]:int = j;
+    k[0] = (e = g + 4);
+    a[2]:int = n + (f << 2);
+    if (b) { free(b) }
+    k[0] = e;
+    goto B_ka;
+    label B_ma:
+    fn_225();
+    unreachable;
+    label B_la:
+    fn_237();
+    unreachable;
+    label B_ka:
+    b = h + 52;
+    if (b != o) continue L_da;
+  }
+  a = c[2]:int;
+  if (a == (e = c[3]:int)) goto B_ca;
+  b = a;
+  loop L_cb {
+    f = b[0]:int;
+    if (f[0]:int == f[1]:int) {
+      if (e != (b = b + 4)) continue L_cb;
+      goto B_ca;
+    }
+  }
+  goto B_ba;
+  label B_ca:
+  a = d[0]:int;
+  if (a) { AtomicRmw(a, 1) }
+  c[0]:int = a;
+  c[2]:short = d[2]:ushort;
+  c[4]:byte = m;
+  a = c[0]:int;
+  c[0]:int = 0;
+  i[0]:int = a;
+  i[2]:short = c[2]:ushort;
+  i[8]:byte = 1;
+  fn_217(c);
+  goto B_aa;
+  label B_ba:
+  loop L_gb {
+    f = c - -64;
+    via_path_make_as_winding_2935(f, b = a[0]:int, 0);
+    b[11]:int = via_path_make_as_winding_4222(f, b);
+    if (eqz(via_path_make_as_winding_4221(f, 0, b))) goto B_hb;
+    if (e != (a = a + 4)) continue L_gb;
+    goto B_fb;
+    label B_hb:
+  }
+  i[8]:byte = 0;
+  i[0]:byte = 0;
+  goto B_aa;
+  label B_fb:
+  b = c[2]:int;
+  if (b != (e = c[3]:int)) {
+    a = 0;
+    loop L_kb {
+      a = via_path_make_as_winding_4220(c - -64, 0, b[0]:int) | a;
+      b = b + 4;
+      if (b != e) continue L_kb;
+    }
+    if (a & 1) goto B_ib;
+  }
+  a = d[0]:int;
+  if (a) { AtomicRmw(a, 1) }
+  c[0]:int = a;
+  c[2]:short = d[2]:ushort;
+  c[4]:byte = m;
+  a = c[0]:int;
+  c[0]:int = 0;
+  i[0]:int = a;
+  i[2]:short = c[2]:ushort;
+  i[8]:byte = 1;
+  fn_217(c);
+  goto B_aa;
+  label B_ib:
+  d = g_a - 976;
+  g_a = d;
+  e = d + 560;
+  e[0]:long@4 = ((a = (c - -64)[0]:int)[0]:int)[13]:long@4;
+  d[38]:long@4 = (a[0]:int)[9]:long@4;
+  f = d[38]:int;
+  d[242]:long@4 = (a[0]:int)[11]:long@4;
+  g = d[242]:int;
+  h = d[141]:int;
+  b = d[140]:int;
+  a = fn_730(a);
+  l = fn_399(e);
+  l[388] = m;
+  j = c[17]:int;
+  if (j != (n = c[18]:int)) {
+    b = select_if(b, e = b + h, a);
+    a = 0;
+    loop L_nb {
+      o = fn_399(d + 152);
+      h = j[49]:ubyte;
+      if (b != e) {
+        m = select_if(o, l, h);
+        h = a + e - b;
+        loop L_sb {
+          if (a >= j[10]:int) goto B_rb;
+          f = 
+            {
+              br_table[B_ec, B_dc, B_cc, B_bc, B_ac, B_zb, ..B_xb](b[0]:ubyte)
+              label B_ec:
+              d[1]:long = (r = f[0]:long@4);
+              d[18]:long = r;
+              fn_463(m, d + 8);
+              goto B_yb;
+              label B_dc:
+              d[2]:long = (r = f[0]:long@4);
+              d[17]:long = r;
+              fn_325(m, d + 16);
+              goto B_yb;
+              label B_cc:
+              d[16]:long = (r = f[0]:long@4);
+              d[15]:long = (s = f[2]:long@4);
+              d[4]:long = r;
+              d[3]:long = s;
+              fn_694(m, d + 32, d + 24);
+              goto B_yb;
+              label B_bc:
+              d[14]:long = (r = f[0]:long@4);
+              d[13]:long = (s = f[2]:long@4);
+              u = g[0]:float;
+              d[6]:long = r;
+              d[5]:long = s;
+              fn_607(m, d + 48, d + 40, u);
+              goto B_yb;
+              label B_ac:
+              d[12]:long = (r = f[0]:long@4);
+              d[11]:long = (s = f[2]:long@4);
+              d[10]:long = (t = f[4]:long@4);
+              d[9]:long = r;
+              d[8]:long = s;
+              d[7]:long = t;
+              fn_870(m, d + 72, d - -64, d + 56);
+              goto B_yb;
+              label B_zb:
+              fn_725(m);
+              label B_yb:
+              k = 1;
+              p = b[0]:ubyte;
+              br_table[B_vb, B_vb, B_ub, B_ub, B_wb, B_fc, ..B_xb](p);
+              label B_fc:
+              k = 0;
+              goto B_vb;
+              label B_xb:
+              unreachable;
+              label B_wb:
+              k = 3;
+              label B_vb:
+              f + (k << 3);
+              goto B_tb;
+              label B_ub:
+              g = g + select_if(4, 0, p == 3);
+              f + 16;
+              label B_tb:
+            }
+          a = a + 1;
+          b = b + 1;
+          if (b != e) continue L_sb;
+        }
+        b = e;
+        a = h;
+        label B_rb:
+        if (j[49]:ubyte & 1) goto B_pb;
+        goto B_ob;
+      }
+      b = e;
+      if (eqz(h)) goto B_ob;
+      label B_pb:
+      h = d + 968;
+      fn_391(h, o, 0);
+      fn_3468(l, h);
+      fn_217(h);
+      label B_ob:
+      fn_345(o);
+      j = j + 52;
+      if (j != n) continue L_nb;
+    }
+  }
+  fn_391(c, l, 0);
+  fn_345(l);
+  g_a = d + 976;
+  a = c[0]:int;
+  c[0]:int = 0;
+  i[0]:int = a;
+  i[2]:short = c[2]:ushort;
+  i[8]:byte = 1;
+  fn_217(c);
+  label B_aa:
+  a = c[2]:int;
+  if (eqz(a)) goto B_x;
+  c[3]:int = a;
+  c[4]:int;
+  free(a);
+  label B_x:
+  a = c[17]:int;
+  if (eqz(a)) goto B_a;
+  e = a;
+  if (e != (b = c[18]:int)) {
+    loop L_hc {
+      e = b - 52;
+      f = e[0]:int;
+      if (f) {
+        (b - 48)[0]:int = f;
+        (b - 44)[0]:int;
+        free(f);
+      }
+      b = e;
+      if (b != a) continue L_hc;
+    }
+    e = c[17]:int;
+  }
+  c[18]:int = a;
+  c[19]:int;
+  free(e);
+  label B_a:
+  g_a = c + 80;
+  a = 0;
+  if (q[12] != 1) goto B_jc;
+  a = allocate_or_abort_207(8);
+  b = i[0]:int;
+  i[0]:int = 0;
+  a[0]:int = b;
+  a[2]:short = i[2]:ushort;
+  if (q[12] != 1) goto B_jc;
+  fn_217(i);
+  label B_jc:
+  g_a = q + 16;
+  return a;
+}
+

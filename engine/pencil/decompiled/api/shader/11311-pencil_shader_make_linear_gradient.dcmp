@@ -1,0 +1,59 @@
+// Function 11311
+// Exports: Hi = pencil_shader_make_linear_gradient
+function pencil_shader_make_linear_gradient(a:float, b:float, c:float, d:float, e:int_ptr, f:int, g:int, h:int, i:int, j:int):int { // func11311
+  var l:long;
+  var m:simd;
+  var k:int = g_a - 112;
+  g_a = k;
+  k[27]:float = d;
+  k[26]:float = c;
+  k[25]:float = b;
+  k[24]:float = a;
+  if (f >= 0) {
+    if (eqz(e)) {
+      if (eqz(f)) goto B_c;
+      fn_631();
+      unreachable;
+    }
+    if (f >= 268435455) goto B_a;
+    label B_c:
+    k[89]:short@1 = 0;
+    k[21]:int = h;
+    k[20]:int = 0;
+    k[88]:byte = j & 1;
+    k[8]:long = (l = i64_extend_i32_u(f) << 32L) | i64_extend_i32_u(e);
+    k[9]:long = select_if(l | i64_extend_i32_u(g), 0L, g);
+    k[6]:long = 69784829952L;
+    k[2]:simd = V128;
+    k[1]:simd = V128;
+    via_shader_make_linear_gradient_3449(k + 12,
+            k + 96,
+            k - -64,
+            if (i) {
+              a = i[8]:float;
+              k[1]:simd = i[0]:simd@4;
+              m = i[4]:simd@4;
+              k[13]:int = 128;
+              k[12]:float = a;
+              k[2]:simd = m;
+              k + 16;
+            } else {
+              0
+            });
+    let t0 = k[3]:int;
+    if (eqz(e = k[20]:int)) goto B_f;
+    e[0] = (g = e[0]) - 1;
+    if (g != 1) goto B_f;
+    e[0] = 1;
+    free(e);
+    label B_f:
+    g_a = k + 112;
+    return t0;
+  }
+  fn_1062();
+  unreachable;
+  label B_a:
+  fn_613();
+  return unreachable;
+}
+

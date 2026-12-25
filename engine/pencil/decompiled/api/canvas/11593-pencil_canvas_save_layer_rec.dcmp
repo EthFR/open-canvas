@@ -1,0 +1,24 @@
+// Function 11593
+// Exports: Bd = pencil_canvas_save_layer_rec
+function pencil_canvas_save_layer_rec(canvas:int, bounds:simd_ptr@4, paint:int, backdrop:int, flags:int, tileMode:int):int { // func11593
+  var h:int;
+  var g:int = g_a + -64;
+  g_a = g;
+  g[3]:simd = V128;
+  if (bounds) {
+    g[3]:simd = bounds[0];
+    h = g + 48;
+  }
+  g[11]:int = 1065353216;
+  g[10]:int = flags;
+  g[9]:int = 0;
+  g[8]:int = tileMode;
+  g[7]:int = backdrop;
+  g[5]:long@4 = 0L;
+  g[4]:int = paint;
+  g[3]:int = h;
+  let t0 = fn_2477(canvas, g + 12);
+  g_a = g - -64;
+  return t0;
+}
+

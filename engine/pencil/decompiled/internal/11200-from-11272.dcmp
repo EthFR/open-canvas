@@ -1,0 +1,44 @@
+// Function 11272
+// Public source: portable::lowp::mirror_x_1(SkRasterPipelineStage*, unsigned long, unsigned long, unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8]) | src/core/SkOpts.cpp | match: exact
+// Initial table slot: 821
+function fn_11272(a:int_ptr, b:int, c:int, d:simd, e:simd, f:simd, g:simd, h:simd, i:simd, j:simd, k:simd) { // func11272
+  var l:simd;
+  call_indirect(
+    a + 8,
+    b,
+    c,
+    V128 f32x4_pmin
+    v128_bitselect(
+      f32x4_abs(
+        d = 
+          ((d = d f32x4_add V128) f32x4_sub
+           ((d = 
+               (l = 
+                  f32x4_convert_i32x4_s(i32x4_trunc_sat_f32x4_s(d = d f32x4_mul V128))) f32x4_sub
+               v128_bitselect(V128, V128, d f32x4_lt l)) f32x4_add
+            d)) f32x4_add
+          V128),
+      V128,
+      d f32x4_gt V128 v128_or d f32x4_lt V128),
+    V128 f32x4_pmin
+    v128_bitselect(
+      f32x4_abs(
+        d = 
+          ((d = e f32x4_add V128) f32x4_sub
+           ((d = 
+               (e = 
+                  f32x4_convert_i32x4_s(i32x4_trunc_sat_f32x4_s(d = d f32x4_mul V128))) f32x4_sub
+               v128_bitselect(V128, V128, d f32x4_lt e)) f32x4_add
+            d)) f32x4_add
+          V128),
+      V128,
+      d f32x4_gt V128 v128_or d f32x4_lt V128),
+    f,
+    g,
+    h,
+    i,
+    j,
+    k,
+    a[2]);
+}
+

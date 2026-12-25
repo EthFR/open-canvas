@@ -1,0 +1,62 @@
+// Function 11510
+// Exports: qf = pencil_images_deferred_from_encoded_data
+function pencil_images_deferred_from_encoded_data(a:int, b:int_ptr, c:int):int { // func11510
+  var g:long;
+  var e:int;
+  var d:int = g_a - 48;
+  g_a = d;
+  if (b <= 0) {
+    free(a);
+    goto B_a;
+  }
+  fn_3338(d + 44, a, b);
+  d[9]:int = 6;
+  d[8]:int = 893024;
+  d[10]:int = d[11]:int;
+  d[11]:int = 0;
+  d[1]:long = d[8]:long@4;
+  a = g_a - 32;
+  g_a = a;
+  b = d[10]:int;
+  if (eqz(b)) { goto B_c }
+  d[10]:int = 0;
+  a[7]:int = b;
+  let t0 = via_images_deferred_from_encoded_data_1223(a + 28);
+  a[1]:long = (g = d[2]:long@4);
+  a[2]:long = g;
+  e = via_images_deferred_from_encoded_data_4384(t0, a + 8, 0);
+  b = a[7]:int;
+  if (eqz(b)) goto B_c;
+  if (AtomicRmw(b, -1) != 1) goto B_c;
+  var f:int = b[1];
+  if (f) { call_indirect(b[3], b[2], f) }
+  free(b);
+  label B_c:
+  g_a = a + 32;
+  b = e;
+  a = d[10]:int;
+  if (eqz(a)) goto B_f;
+  a[0]:int = (e = a[0]:int) - 1;
+  if (e != 1) goto B_f;
+  a[0]:int = 1;
+  e = a[1]:int;
+  if (e) { call_indirect(a[3]:int, a[2]:int, e) }
+  free(a);
+  label B_f:
+  d[2]:long = (g = i64_extend_i32_u(c) | select_if(4294967296L, 0L, c));
+  d[0]:long = g;
+  via_images_deferred_from_encoded_data_3008(d + 28, b, d);
+  e = d[7]:int;
+  a = d[11]:int;
+  if (eqz(a)) goto B_a;
+  a[0]:int = (b = a[0]:int) - 1;
+  if (b != 1) goto B_a;
+  a[0]:int = 1;
+  b = a[1]:int;
+  if (b) { call_indirect(a[3]:int, a[2]:int, b) }
+  free(a);
+  label B_a:
+  g_a = d + 48;
+  return e;
+}
+

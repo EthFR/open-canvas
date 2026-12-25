@@ -1,0 +1,56 @@
+// Function 11256
+// Exports: Mj = pencil_text_style_set_font_families
+function pencil_text_style_set_font_families(textStyle:int_ptr, utf8:int, byteLength:int, lengths:int, count:int) { // func11256
+  var h:int;
+  var g:int;
+  var l:int;
+  var f:int = g_a - 16;
+  g_a = f;
+  f[3]:int = 0;
+  f[1]:long@4 = 0L;
+  fn_6027(f + 4, count);
+  if (count <= 0) goto B_a;
+  loop L_b {
+    var k:int_ptr = lengths + (h << 2);
+    var i:int = k[0];
+    if (i + g > byteLength) goto B_a;
+    var j:int = utf8 + g;
+    f[2]:int =
+      {
+        if ((l = f[2]:int) < f[3]:int) {
+          fn_592(l, j, i) + 4;
+          goto B_c;
+        }
+        fn_6026(f + 4, j, i);
+        label B_c:
+      }
+    g = k[0] + g;
+    h = h + 1;
+    if (h != count) continue L_b;
+  }
+  label B_a:
+  lengths = f[3]:int;
+  f[3]:int = 0;
+  count = f[2]:int;
+  h = f[1]:int;
+  f[1]:long@4 = 0L;
+  utf8 = textStyle[6];
+  if (utf8) {
+    byteLength = utf8;
+    g = textStyle[7];
+    if (g != utf8) {
+      loop L_g {
+        if (utf8 != (g = fn_209(g - 4))) continue L_g
+      }
+      byteLength = textStyle[6];
+    }
+    textStyle[7] = utf8;
+    textStyle[8];
+    free(byteLength);
+  }
+  textStyle[8] = lengths;
+  textStyle[7] = count;
+  textStyle[6] = h;
+  g_a = f + 16;
+}
+

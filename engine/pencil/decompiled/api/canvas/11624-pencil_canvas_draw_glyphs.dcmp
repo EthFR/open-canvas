@@ -1,0 +1,88 @@
+// Function 11624
+// Exports: Md = pencil_canvas_draw_glyphs
+function pencil_canvas_draw_glyphs(canvas:int_ptr, glyphs:int, count:int_ptr, positions:int, originX:float, originY:float, font:int, paint:int) { // func11624
+  var j:long;
+  var k:long;
+  var i:int = g_a - 48;
+  g_a = i;
+  i[11]:int = count;
+  i[10]:int = glyphs;
+  if (eqz(glyphs)) {
+    if (eqz(count)) goto B_c;
+    fn_631();
+    unreachable;
+  }
+  if (count >= 2147483647) goto B_a;
+  i[9]:int = count;
+  i[8]:int = positions;
+  if (eqz(positions)) {
+    if (eqz(count)) goto B_b;
+    fn_631();
+    unreachable;
+  }
+  if (count < 536870911) goto B_b;
+  fn_613();
+  unreachable;
+  label B_c:
+  i[9]:int = 0;
+  i[8]:int = positions;
+  label B_b:
+  i[7]:float = originY;
+  i[6]:float = originX;
+  i[2]:long = i[10]:long@4;
+  i[1]:long = i[8]:long@4;
+  i[0]:long = i[6]:long@4;
+  glyphs = g_a - 192;
+  g_a = glyphs;
+  if (i[5]:int) {
+    count = canvas[672];
+    if (count >= (positions = canvas[670])) {
+      count = allocate_or_abort_207(84);
+      memory_fill(count, 0, 84);
+      glyphs[34]:int = count;
+      fn_311(canvas + 2676, glyphs + 136);
+      count = glyphs[34]:int;
+      glyphs[34]:int = 0;
+      if (count) { fn_2022(count) }
+      positions = canvas[670];
+      count = canvas[672];
+    }
+    if (count < 0) goto B_g;
+    if (count >= positions) goto B_g;
+    positions = (canvas[669])[count]:int;
+    canvas[672] = count + 1;
+    glyphs[16]:long = (j = i[2]:long@4);
+    glyphs[15]:long = (k = i[4]:long@4);
+    glyphs[28]:long@4 = 0L;
+    glyphs[26]:long@4 = 0L;
+    glyphs[24]:long@4 = 0L;
+    glyphs[5]:long = j;
+    glyphs[4]:long = k;
+    glyphs[3]:long = 0L;
+    glyphs[2]:long = 0L;
+    glyphs[1]:long = 0L;
+    count = via_canvas_draw_glyphs_5490(glyphs + 136, font, glyphs + 40, glyphs + 32, glyphs + 24, glyphs + 16, glyphs + 8);
+    glyphs[0]:long = (j = i[0]:long@4);
+    glyphs[6]:long = j;
+    font = glyphs + 56;
+    via_canvas_draw_glyphs_3435(font, positions, count, paint, glyphs);
+    call_indirect(canvas, font, paint, (canvas[0])[32]:int);
+    count = count[9];
+    if (eqz(count)) goto B_k;
+    if (AtomicRmw(count, -1) != 1) goto B_k;
+    call_indirect(count, (count[0])[2]:int);
+    label B_k:
+    canvas[672] = canvas[672] - 1;
+  }
+  g_a = glyphs + 192;
+  goto B_f;
+  label B_g:
+  unreachable;
+  label B_f:
+  g_a = i + 48;
+  return ;
+  label B_a:
+  fn_613();
+  unreachable;
+}
+

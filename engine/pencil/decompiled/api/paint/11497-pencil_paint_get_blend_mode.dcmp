@@ -1,0 +1,20 @@
+// Function 11497
+// Exports: Pf = pencil_paint_get_blend_mode
+function pencil_paint_get_blend_mode(paint:int_ptr):int { // func11497
+  var c:int = g_a - 16;
+  g_a = c;
+  var b:{ a:int, b:byte } = c + 8;
+  paint = paint[5];
+  if (paint) {
+    call_indirect(b, paint, (paint[0])[7]:int);
+    goto B_a;
+  }
+  b.b = 1;
+  b.a = 3;
+  label B_a:
+  paint = c[12]:ubyte;
+  let t0 = c[2]:int;
+  g_a = c + 16;
+  return select_if(t0, -1, paint);
+}
+

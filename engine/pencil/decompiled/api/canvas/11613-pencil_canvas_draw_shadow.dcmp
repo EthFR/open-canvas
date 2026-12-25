@@ -1,0 +1,85 @@
+// Function 11613
+// Exports: Qd = pencil_canvas_draw_shadow
+function pencil_canvas_draw_shadow(canvas:int_ptr, path:int, planeX:float, planeY:float, planeZ:float, lightX:float, lightY:float, lightZ:float, lightRadius:float, ambientR:float, ambientG:float, ambientB:float, ambientA:float, spotR:float, spotG:float, spotB:float, spotA:float, flags:int) { // func11613
+  var z:long;
+  var t:int = g_a + -64;
+  g_a = t;
+  t[15]:float = planeZ;
+  t[14]:float = planeY;
+  t[13]:float = planeX;
+  t[12]:float = lightZ;
+  t[11]:float = lightY;
+  t[10]:float = lightX;
+  t[9]:float = ambientA;
+  t[8]:float = ambientB;
+  t[7]:float = ambientG;
+  t[6]:float = ambientR;
+  var x:int = fn_853(t + 24);
+  t[5]:float = spotA;
+  t[4]:float = spotB;
+  t[3]:float = spotG;
+  t[2]:float = spotR;
+  var y:int = fn_853(t + 8);
+  var v:int = g_a - 80;
+  g_a = v;
+  fn_2478(v, canvas);
+  var u:int = v + 40;
+  var s:int = g_a - 112;
+  g_a = s;
+  planeX = t[11]:float;
+  planeZ = t[10]:float;
+  let t0 = 
+    {
+      if (flags & 4) {
+        planeY = planeX;
+        goto B_b;
+      }
+      fn_303(s - -64, v);
+      if (s[104]:ubyte == 1) {
+        s[7]:long = s[24]:long@4;
+        s[5]:simd@8 = s[20]:simd@4;
+        s[3]:simd@8 = s[16]:simd@4;
+        var w:int = s[15]:int;
+        if ((w & 192) == 128) {
+          s[15]:int =
+            (w = select_if(15,
+                           select_if(15,
+                                     select_if(15, 192, s[14]:float != 1.0f),
+                                     s[13]:float != 0.0f),
+                           s[12]:float != 0.0f))
+        }
+        if (eqz(w & 8)) goto B_d;
+        s[1]:long =
+          (z = i64_extend_i32_u(i32_reinterpret_f32(planeZ)) |
+               i64_extend_i32_u(i32_reinterpret_f32(planeX)) << 32L);
+        s[8]:long = z;
+        fn_377(s + 16, s + 24, s + 8);
+        planeY = s[5]:float;
+        planeZ = s[4]:float;
+        goto B_b;
+      }
+      0;
+      goto B_a;
+      label B_d:
+      planeY = s[11]:float + planeZ * s[9]:float + planeX * s[10]:float;
+      planeZ = s[8]:float + planeZ * s[6]:float + planeX * s[7]:float;
+      label B_b:
+      u[0]:long@4 = t[13]:long@4;
+      u[2]:int = t[15]:int;
+      planeX = t[12]:float;
+      u[3]:float = planeZ;
+      u[4]:float = planeY;
+      u[6]:float = lightRadius;
+      u[7]:int = x;
+      u[8]:int = y;
+      u[9]:int = flags;
+      u[5]:float = planeX;
+      1;
+      label B_a:
+    }
+  g_a = s + 112;
+  if (t0) { call_indirect(canvas, path, u, (canvas[0])[43]:int) }
+  g_a = v + 80;
+  g_a = t - -64;
+}
+

@@ -1,0 +1,213 @@
+// Function 11353
+// Exports: Dh = pencil_path_to_svg
+function pencil_path_to_svg(path:{ a:int, b:int, c:byte }, lengthOut:int_ptr):int { // func11353
+  var d:{ a:int, b:int, c:byte }
+  var l:float;
+  var m:float;
+  var g:int;
+  var e:{ a:int, b:int }
+  var f:{ a:int, b:int, c:byte }
+  var k:int_ptr = g_a - 16;
+  g_a = k;
+  var h:int_ptr = k + 12;
+  var c:int = g_a - 288;
+  g_a = c;
+  c[69]:int = 0;
+  c[67]:long@4 = 0L;
+  c[66]:int = 908872;
+  c[32]:long = 0L;
+  c[255]:byte = 0;
+  c[62]:int = c + 256;
+  c[61]:int = c + 264;
+  c[60]:int = c + 255;
+  fn_392(c + 152, d = fn_651(c + 172, path, 0));
+  if (c[168]:ubyte == 1) {
+    f = c + 12;
+    loop L_d {
+      path = c[40]:int;
+      g = c[39]:int;
+      br_table[B_j, B_i, B_h, B_k, B_g, B_f, ..B_e](c[152]:ubyte)
+      label B_k:
+      e = 0;
+      c[37]:int = 0;
+      c[2]:int = f;
+      l = c[41]:float;
+      c[71]:int = 3;
+      c[70]:int = g;
+      c[0]:long = c[70]:long@4;
+      path = fn_931(c + 8, c, l, 0.000977f);
+      if (c[37]:int > 0) {
+        path = path + 8;
+        loop L_m {
+          via_path_to_svg_2987(c + 240, 81, path + (e << 4), 2);
+          e = e + 1;
+          if (e < c[37]:int) continue L_m;
+        }
+      }
+      path = c[2]:int;
+      if (path == f) goto B_e;
+      free_if_nonzero_208(path);
+      goto B_e;
+      label B_j:
+      if (eqz(path)) goto B_b;
+      c[8]:byte = c[255]:ubyte << 5 | 77;
+      path = c + 264;
+      fn_396(path, c + 8, 1);
+      m = g[1]:float;
+      l = c[65]:float;
+      via_path_to_svg_1362(path, g[0]:float - c[64]:float);
+      fn_396(path, 115968, 1);
+      via_path_to_svg_1362(path, m - l);
+      m = g[0]:float;
+      c[65]:float = g[1]:float * (l = f32_convert_i32_u(c[255]:ubyte));
+      c[64]:float = m * l;
+      goto B_e;
+      label B_i:
+      if (path <= 1) goto B_b;
+      c[8]:byte = c[255]:ubyte << 5 | 76;
+      path = c + 264;
+      fn_396(path, c + 8, 1);
+      m = g[3]:float;
+      l = c[65]:float;
+      via_path_to_svg_1362(path, g[2]:float - c[64]:float);
+      fn_396(path, 115968, 1);
+      via_path_to_svg_1362(path, m - l);
+      m = g[2]:float;
+      c[65]:float = g[3]:float * (l = f32_convert_i32_u(c[255]:ubyte));
+      c[64]:float = m * l;
+      goto B_e;
+      label B_h:
+      if (path <= 1) goto B_b;
+      via_path_to_svg_2987(c + 240, 81, g + 8, 2);
+      goto B_e;
+      label B_g:
+      if (path <= 1) goto B_b;
+      via_path_to_svg_2987(c + 240, 67, g + 8, 3);
+      goto B_e;
+      label B_f:
+      fn_396(c + 264, 70465, 1);
+      label B_e:
+      fn_392(c + 152, d);
+      if (c[168]:ubyte) continue L_d;
+    }
+  }
+  h[0] = 1853300;
+  d = h[0];
+  g = c + 264;
+  path = g[2]:int;
+  var i:int = if (path) { path.b + g[3]:int - path - 12 } else { 0 }
+  if (eqz(i)) {
+    h[0] = 1853300;
+    if (eqz(d)) goto B_n;
+    if (d == 1853300) goto B_n;
+    if (AtomicRmw(d, -1) != 1) goto B_n;
+    free(d);
+    goto B_n;
+  }
+  if (AtomicLoad(d) != 1) goto B_r;
+  if (i >> 2 > (path = (d = h[0]).a) >> 2) goto B_r;
+  if (eqz(path)) goto B_s;
+  if (AtomicLoad(d) == 1) goto B_s;
+  e = d.a;
+  if (eqz(e)) {
+    f = 1853300;
+    goto B_t;
+  }
+  if (e > -10) goto B_q;
+  path = e + 12;
+  if (path < e + 9) goto B_q;
+  f = allocate_or_abort_207(path & -4);
+  f.c = 0;
+  f.b = 1;
+  f.a = e;
+  path = f + 8;
+  if (e) { memory_copy(path, d + 8, e) }
+  (path + e)[0]:byte = 0;
+  d = h[0];
+  label B_t:
+  h[0] = f;
+  if (eqz(d)) goto B_s;
+  if (d == 1853300) goto B_s;
+  if (AtomicRmw(d, -1) != 1) goto B_s;
+  free(d);
+  label B_s:
+  (h[0] + i)[8]:byte = 0;
+  (h[0])[0]:int = i;
+  goto B_n;
+  label B_r:
+  if (i > -10) goto B_q;
+  path = i + 12;
+  if (path < i + 9) goto B_q;
+  path = allocate_or_abort_207(path & -4);
+  path.c = 0;
+  path.b = 1;
+  path.a = i;
+  f = path + 8;
+  (f + i)[0]:byte = 0;
+  if (AtomicLoad(path) == 1) {
+    d = path;
+    goto B_w;
+  }
+  var j:int = path.a;
+  if (eqz(j)) {
+    d = 1853300;
+    goto B_y;
+  }
+  if (j > -10) goto B_q;
+  d = j + 12;
+  if (d < j + 9) goto B_q;
+  d = allocate_or_abort_207(d & -4);
+  d.c = 0;
+  d.b = 1;
+  d.a = j;
+  e = d + 8;
+  if (j) { memory_copy(e, f, j) }
+  (e + j)[0]:byte = 0;
+  label B_y:
+  if (AtomicRmw(path, -1) != 1) goto B_w;
+  free(path);
+  label B_w:
+  e = d + 8;
+  f = h[0];
+  path = f.a;
+  path = select_if(path, i, path < i);
+  if (path) { memory_copy(e, f + 8, path) }
+  (path + e)[0]:byte = 0;
+  path = h[0];
+  h[0] = d;
+  if (eqz(path)) goto B_n;
+  if (path == 1853300) goto B_n;
+  if (AtomicRmw(path, -1) != 1) goto B_n;
+  free(path);
+  goto B_n;
+  label B_q:
+  fn_1138();
+  unreachable;
+  label B_n:
+  f = fn_364(h);
+  e = g[1]:int;
+  if (e) {
+    loop L_da {
+      d = e.b - (path = e + 12);
+      if (d) { memory_copy(f, path, d) }
+      f = d + f;
+      e = e.a;
+      if (e) continue L_da;
+    }
+  }
+  fn_341(g);
+  g_a = c + 288;
+  goto B_a;
+  label B_b:
+  unreachable;
+  label B_a:
+  f = (k[3])[0]:int;
+  d = malloc(f);
+  path = fn_364(h);
+  if (f) { memory_copy(d, path, f) }
+  lengthOut[0] = f;
+  fn_209(k + 12);
+  g_a = k + 16;
+  return d;
+}
+

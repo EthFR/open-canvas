@@ -1,0 +1,41 @@
+// Function 1192
+// Indirect dispatch signature inferred from the function type
+// Exports: Qa = indirect_call_jiji
+function indirect_call_jiji(tableIndex:int, arg1:int, arg2:long, arg3:int):long { // func1192
+  var e:int;
+  if (g_b == 2) {
+    g_c[0]:int = g_c[0]:int - 20;
+    arg3 = g_c[0]:int;
+    tableIndex = arg3[0]:int;
+    arg1 = arg3[1]:int;
+    arg2 = arg3[2]:long@4;
+    arg3 = arg3[4]:int;
+  }
+  e = {
+        if (eqz(g_b) |
+            eqz(if (g_b == 2) {
+                  g_c[0]:int = g_c[0]:int - 4;
+                  (g_c[0]:int)[0]:int;
+                } else {
+                  e
+                })) {
+          call_indirect(arg1, arg2, arg3, tableIndex);
+          let t0 = 0;
+          if (g_b == 1) goto B_b;
+          arg2 = t0;
+        }
+        if (eqz(g_b)) { return arg2 }
+        unreachable;
+        label B_b:
+      }
+  (g_c[0]:int)[0]:int = e;
+  g_c[0]:int = g_c[0]:int + 4;
+  e = g_c[0]:int;
+  e[0]:int = tableIndex;
+  e[1]:int = arg1;
+  e[2]:long@4 = arg2;
+  e[4]:int = arg3;
+  g_c[0]:int = g_c[0]:int + 20;
+  return 0L;
+}
+

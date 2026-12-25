@@ -1,0 +1,21 @@
+// Function 11251
+// Public source: portable::lowp::clamp_x_and_y(SkRasterPipelineStage*, unsigned long, unsigned long, unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8]) | src/core/SkOpts.cpp | match: exact
+// Initial table slot: 823
+function fn_11251(a:int_ptr, b:int, c:int, d:simd, e:simd, f:simd, g:simd, h:simd, i:simd, j:simd, k:simd) { // func11251
+  var l:simd;
+  call_indirect(
+    a + 8,
+    b,
+    c,
+    ((l = LoadSplat(b = a[1])) f32x4_pmax d) f32x4_pmin
+    (d = LoadSplat(b)),
+    (l f32x4_pmax e) f32x4_pmin d,
+    ((d = LoadSplat(b)) f32x4_pmax f) f32x4_pmin (e = LoadSplat(b)),
+    (d f32x4_pmax g) f32x4_pmin e,
+    h,
+    i,
+    j,
+    k,
+    a[2]);
+}
+

@@ -1,0 +1,53 @@
+// Function 11505
+// Initial table slot: 9050
+function fn_11505(a:int_ptr) { // func11505
+  var b:int = a[3];
+  if (b) {
+    host_p(a[1], a[2], b);
+    a[3] = 0;
+  }
+}
+
+// Function 11506
+// Initial table slot: 9049
+function fn_11506(a:int_ptr, b:int, c:int):int { // func11506
+  if (c) {
+    var e:int = a[3];
+    loop L_b {
+      if (e == 1048576) {
+        call_indirect(a, (a[0])[3]:int);
+        e = a[3];
+      }
+      var d:int = 1048576 - e;
+      d = select_if(d, c, c > d);
+      if (d) { memory_copy(a[2] + e, b, d) }
+      a[3] = (e = a[3] + d);
+      a[4] = a[4] + d;
+      b = b + d;
+      c = c - d;
+      if (c) continue L_b;
+    }
+  }
+  return 1;
+}
+
+// Function 11507
+// Initial table slot: 9048
+function fn_11507(a:int_ptr) { // func11507
+  a[0] = 893264;
+  var b:int = a[2];
+  a[2] = 0;
+  if (b) { free(b) }
+  free(a);
+}
+
+// Function 11508
+// Initial table slot: 9047
+function fn_11508(a:int_ptr):int { // func11508
+  a[0] = 893264;
+  var b:int = a[2];
+  a[2] = 0;
+  if (b) { free(b) }
+  return a;
+}
+

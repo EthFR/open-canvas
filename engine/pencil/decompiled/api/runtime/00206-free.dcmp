@@ -1,0 +1,269 @@
+// Function 206
+// Public source: emscripten_builtin_free | match: close
+// Initial table slot: 9039
+// Exports: Wc = free
+// Direct callers in the API: pencil_canvas_draw_vertices, pencil_canvas_read_pixels, pencil_canvas_write_pixels, pencil_color_filter_make_blend, pencil_color_filter_make_lerp, pencil_color_filter_make_luma, pencil_contour_measure_iter_dispose, pencil_font_collection_clear_caches ...
+function free(pointer:int_ptr) { // func206
+  var c:int_ptr;
+  var e:int_ptr;
+  var g:int_ptr;
+  var b:int_ptr;
+  var h:int_ptr;
+  var i:int_ptr;
+  if (eqz(pointer)) goto B_a;
+  var d:int = pointer - 8;
+  var f:{ a:int, b:int, c:int, d:int, e:int, f:int, g:int, h:int } = 
+    d + (pointer = (c = (pointer - 4)[0]:int) & -8);
+  if (c & 1) goto B_b;
+  if (eqz(c & 2)) goto B_a;
+  d = d - (e = d[0]:int);
+  if (d < 1870740[0]:int) goto B_a;
+  pointer = pointer + e;
+  if (1870744[0]:int != d) {
+    b = d[3]:int;
+    if (e <= 255) {
+      if (b != (c = d[2]:int)) goto B_e;
+      1870724[0]:int = 1870724[0]:int & -2 << (e >> 3);
+      goto B_b;
+    }
+    h = d[6]:int;
+    if (b != d) {
+      c = d[2]:int;
+      c[3] = b;
+      b[2] = c;
+      goto B_c;
+    }
+    c = d[5]:int;
+    e = if (c) {
+          d + 20
+        } else {
+          c = d[4]:int;
+          if (eqz(c)) goto B_d;
+          d + 16;
+        }
+    loop L_j {
+      g = e;
+      b = c;
+      e = b + 20;
+      c = b[5];
+      if (c) continue L_j;
+      e = b + 16;
+      c = b[4];
+      if (c) continue L_j;
+    }
+    g[0] = 0;
+    goto B_c;
+  }
+  c = f.b;
+  if ((c & 3) != 3) goto B_b;
+  1870732[0]:int = pointer;
+  f.b = c & -2;
+  d[1]:int = pointer | 1;
+  f.a = pointer;
+  return ;
+  label B_e:
+  c[3] = b;
+  b[2] = c;
+  goto B_b;
+  label B_d:
+  b = 0;
+  label B_c:
+  if (eqz(h)) goto B_b;
+  e = d[7]:int;
+  c = e << 2;
+  if (c[467757] == d) {
+    (c + 1871028)[0]:int = b;
+    if (b) goto B_k;
+    1870728[0]:int = 1870728[0]:int & -2 << e;
+    goto B_b;
+  }
+  if (d == h[4]) {
+    h[4] = b;
+    goto B_m;
+  }
+  h[5] = b;
+  label B_m:
+  if (eqz(b)) goto B_b;
+  label B_k:
+  b[6] = h;
+  c = d[4]:int;
+  if (c) {
+    b[4] = c;
+    c[6] = b;
+  }
+  c = d[5]:int;
+  if (eqz(c)) goto B_b;
+  b[5] = c;
+  c[6] = b;
+  label B_b:
+  if (d >= f) goto B_a;
+  e = f.b;
+  if (eqz(e & 1)) goto B_a;
+  if (eqz(e & 2)) {
+    if (1870748[0]:int == f) {
+      1870748[0]:int = d;
+      1870736[0]:int = (pointer = 1870736[0]:int + pointer);
+      d[1]:int = pointer | 1;
+      if (d != 1870744[0]:int) goto B_a;
+      1870732[0]:int = 0;
+      1870744[0]:int = 0;
+      return ;
+    }
+    h = 1870744[0]:int;
+    if (h == f) {
+      1870744[0]:int = d;
+      1870732[0]:int = (pointer = 1870732[0]:int + pointer);
+      d[1]:int = pointer | 1;
+      (pointer + d)[0]:int = pointer;
+      return ;
+    }
+    pointer = (e & -8) + pointer;
+    b = f.d;
+    if (e <= 255) {
+      c = f.c;
+      if (c == b) {
+        1870724[0]:int = 1870724[0]:int & -2 << (e >> 3);
+        goto B_q;
+      }
+      c[3] = b;
+      b[2] = c;
+      goto B_q;
+    }
+    i = f.g;
+    if (b != f) {
+      c = f.c;
+      c[3] = b;
+      b[2] = c;
+      goto B_r;
+    }
+    c = f.f;
+    e = if (c) {
+          f + 20
+        } else {
+          c = f.e;
+          if (eqz(c)) goto B_s;
+          f + 16;
+        }
+    loop L_aa {
+      g = e;
+      b = c;
+      e = b + 20;
+      c = b[5];
+      if (c) continue L_aa;
+      e = b + 16;
+      c = b[4];
+      if (c) continue L_aa;
+    }
+    g[0] = 0;
+    goto B_r;
+  }
+  f.b = e & -2;
+  d[1]:int = pointer | 1;
+  (pointer + d)[0]:int = pointer;
+  goto B_p;
+  label B_s:
+  b = 0;
+  label B_r:
+  if (eqz(i)) goto B_q;
+  e = f.h;
+  c = e << 2;
+  if (c[467757] == f) {
+    (c + 1871028)[0]:int = b;
+    if (b) goto B_ba;
+    1870728[0]:int = 1870728[0]:int & -2 << e;
+    goto B_q;
+  }
+  if (f == i[4]) {
+    i[4] = b;
+    goto B_da;
+  }
+  i[5] = b;
+  label B_da:
+  if (eqz(b)) goto B_q;
+  label B_ba:
+  b[6] = i;
+  c = f.e;
+  if (c) {
+    b[4] = c;
+    c[6] = b;
+  }
+  c = f.f;
+  if (eqz(c)) goto B_q;
+  b[5] = c;
+  c[6] = b;
+  label B_q:
+  d[1]:int = pointer | 1;
+  (pointer + d)[0]:int = pointer;
+  if (d != h) goto B_p;
+  1870732[0]:int = pointer;
+  return ;
+  label B_p:
+  if (pointer <= 255) {
+    c = (pointer & 248) + 1870764;
+    pointer = {
+          e = 1870724[0]:int;
+          if (eqz(e & (pointer = 1 << (pointer >> 3)))) {
+            1870724[0]:int = pointer | e;
+            c;
+            goto B_ha;
+          }
+          c[2];
+          label B_ha:
+        }
+    c[2] = d;
+    pointer[3] = d;
+    d[3]:int = c;
+    d[2]:int = pointer;
+    return ;
+  }
+  b = 31;
+  if (pointer <= 16777215) { b = ((pointer >> 38 - (c = clz(pointer >> 8)) & 1) | c << 1) ^ 62 }
+  d[7]:int = b;
+  d[4]:long@4 = 0L;
+  e = (b << 2) + 1871028;
+  g = {
+        pointer = {
+              g = 1870728[0]:int;
+              if (eqz(g & (c = 1 << b))) {
+                1870728[0]:int = c | g;
+                e[0] = d;
+                b = 24;
+                8;
+                goto B_ma;
+              }
+              b = pointer << select_if(25 - (b >> 1), 0, b != 31);
+              e = e[0];
+              loop L_oa {
+                c = e;
+                if ((c[1] & -8) == pointer) goto B_la;
+                e = b >> 29;
+                b = b << 1;
+                g = c + (e & 4);
+                e = g[4];
+                if (e) continue L_oa;
+              }
+              g[4] = d;
+              b = 24;
+              e = c;
+              8;
+              label B_ma:
+            }
+        c = d;
+        c;
+        goto B_ka;
+        label B_la:
+        e = c[2];
+        e[3] = d;
+        c[2] = d;
+        pointer = 24;
+        b = 8;
+        0;
+        label B_ka:
+      }
+  (b + d)[0]:int = e;
+  d[3]:int = c;
+  (pointer + d)[0]:int = g;
+  1870756[0]:int = select_if(pointer = 1870756[0]:int - 1, -1, pointer);
+  label B_a:
+}
+

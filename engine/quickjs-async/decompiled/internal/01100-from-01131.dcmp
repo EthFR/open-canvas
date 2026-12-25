@@ -1,0 +1,80 @@
+// Function 1131
+// Initial table slot: 44
+function fn_1131(a:int_ptr, b:int, c:{ a:int, b:int, c:int }) { // func1131
+  var d:{ a:int, b:int, c:int }
+  if (g_b == 2) {
+    g_c[0]:int = g_c[0]:int - 12;
+    c = g_c[0]:int;
+    a = c.a;
+    b = c.b;
+    c = c.c;
+  }
+  d = {
+        if (g_b == 2) {
+          g_c[0]:int = g_c[0]:int - 4;
+          d = (g_c[0]:int)[0]:int;
+        }
+        if (eqz(g_b)) {
+          b = a + 16;
+          a = a[1];
+        }
+        if (eqz(g_b) | eqz(d)) {
+          call_indirect(b, c, a);
+          0;
+          if (g_b == 1) goto B_b;
+        }
+        return ;
+        label B_b:
+      }
+  (g_c[0]:int)[0]:int = d;
+  g_c[0]:int = g_c[0]:int + 4;
+  d = g_c[0]:int;
+  d.a = a;
+  d.b = b;
+  d.c = c;
+  g_c[0]:int = g_c[0]:int + 12;
+}
+
+// Function 1132
+// Initial table slot: 52
+function fn_1132(a:int_ptr, b:int, c:int):int { // func1132
+  var d:{ a:int, b:int, c:int, d:int }
+  var e:{ a:int, b:int, c:int, d:int }
+  if (g_b == 2) {
+    g_c[0]:int = g_c[0]:int - 16;
+    e = g_c[0]:int;
+    a = e.a;
+    b = e.b;
+    c = e.c;
+    e = e.d;
+  }
+  d = {
+        if (g_b == 2) {
+          g_c[0]:int = g_c[0]:int - 4;
+          d = (g_c[0]:int)[0]:int;
+        }
+        if (eqz(g_b)) {
+          e = a + 16;
+          a = a[2];
+        }
+        if (eqz(g_b) | eqz(d)) {
+          call_indirect(e, b, c, a);
+          let t0 = 0;
+          if (g_b == 1) goto B_b;
+          a = t0;
+        }
+        if (eqz(g_b)) { return a }
+        unreachable;
+        label B_b:
+      }
+  (g_c[0]:int)[0]:int = d;
+  g_c[0]:int = g_c[0]:int + 4;
+  d = g_c[0]:int;
+  d.a = a;
+  d.b = b;
+  d.c = c;
+  d.d = e;
+  g_c[0]:int = g_c[0]:int + 16;
+  return 0;
+}
+

@@ -1,0 +1,68 @@
+// Function 11511
+// Exports: sf = pencil_image_reinterpret_color_space
+function pencil_image_reinterpret_color_space(a:int_ptr, b:int_ptr):int { // func11511
+  var e:int;
+  var c:int_ptr = g_a - 16;
+  g_a = c;
+  br_table[B_g, B_f, B_e, B_d, B_c, ..B_b](b)
+  label B_g:
+  fn_414(c + 8);
+  goto B_a;
+  label B_f:
+  fn_909(c + 8);
+  goto B_a;
+  label B_e:
+  fn_509(c + 8, 893120, 893148);
+  goto B_a;
+  label B_d:
+  fn_509(c + 8, 893120, 893184);
+  goto B_a;
+  label B_c:
+  c[2] = 0;
+  goto B_a;
+  label B_b:
+  fn_414(c + 8);
+  label B_a:
+  var d:int_ptr = c + 12;
+  b = g_a - 16;
+  g_a = b;
+  if (eqz(c[2])) {
+    d[0] = 0;
+    goto B_j;
+  }
+  e = a[2];
+  if (eqz(via_image_reinterpret_color_space_1028(if (e) { e } else { fn_508() }, c[2]))) {
+    e = a[3];
+    if (e > 29) goto B_i;
+    if (1 << e & 1064304637) goto B_l;
+  }
+  AtomicRmw(a, 1);
+  d[0] = a;
+  goto B_j;
+  label B_l:
+  e = c[2];
+  c[2] = 0;
+  b[3] = e;
+  call_indirect(d, a, b + 12, (a[0])[29]:int);
+  a = b[3];
+  if (eqz(a)) goto B_j;
+  if (AtomicRmw(a, -1) != 1) goto B_j;
+  free(a);
+  label B_j:
+  g_a = b + 16;
+  goto B_h;
+  label B_i:
+  unreachable;
+  label B_h:
+  let t0 = c[3];
+  c[3] = 0;
+  if (eqz(a = c[2])) goto B_o;
+  a[0] = (d = a[0]) - 1;
+  if (d != 1) goto B_o;
+  a[0] = 1;
+  free(a);
+  label B_o:
+  g_a = c + 16;
+  return t0;
+}
+

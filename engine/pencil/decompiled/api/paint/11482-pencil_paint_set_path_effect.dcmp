@@ -1,0 +1,30 @@
+// Function 11482
+// Exports: Ef = pencil_paint_set_path_effect
+function pencil_paint_set_path_effect(paint:{ a:int, b:int }, path_effect:int_ptr) { // func11482
+  var c:int_ptr = g_a - 16;
+  g_a = c;
+  if (path_effect) {
+    var d:int = path_effect[1];
+    if (d <= 0) goto B_b;
+    path_effect[1] = d + 1;
+  }
+  c[3] = path_effect;
+  fn_626(paint, c + 12);
+  paint = c[3];
+  if (eqz(paint)) goto B_d;
+  path_effect = paint.b;
+  if (path_effect <= 0) goto B_a;
+  paint.b = path_effect - 1;
+  if (path_effect != 1) goto B_d;
+  call_indirect(paint, paint.a[2]:int);
+  label B_d:
+  g_a = c + 16;
+  return ;
+  label B_b:
+  fn_479();
+  unreachable;
+  label B_a:
+  fn_407();
+  unreachable;
+}
+

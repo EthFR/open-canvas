@@ -1,0 +1,78 @@
+// Function 1194
+// Initial table slot: 92
+function fn_1194(a:int, b:int, c:int) { // func1194
+  c = a[0]:ushort;
+  a[0]:short = b[0]:ushort;
+  b[0]:short = c;
+}
+
+// Function 1195
+// Initial table slot: 91
+function fn_1195(a:int_ptr, b:int_ptr, c:int) { // func1195
+  c = c >> 2;
+  loop L_a {
+    if (c) {
+      var d:int = a[0];
+      a[0] = b[0];
+      b[0] = d;
+      b = b + 4;
+      a = a + 4;
+      c = c - 1;
+      continue L_a;
+    }
+  }
+}
+
+// Function 1196
+// Initial table slot: 90
+function fn_1196(a:int_ptr, b:int_ptr, c:int) { // func1196
+  c = a[0];
+  a[0] = b[0];
+  b[0] = c;
+}
+
+// Function 1197
+// Initial table slot: 89
+function fn_1197(a:long_ptr, b:long_ptr, c:int) { // func1197
+  c = c >> 3;
+  loop L_a {
+    if (c) {
+      var d:long = a[0];
+      a[0] = b[0];
+      b[0] = d;
+      b = b + 8;
+      a = a + 8;
+      c = c - 1;
+      continue L_a;
+    }
+  }
+}
+
+// Function 1198
+// Initial table slot: 88
+function fn_1198(a:long_ptr, b:long_ptr, c:int) { // func1198
+  var d:long = a[0];
+  a[0] = b[0];
+  b[0] = d;
+}
+
+// Function 1199
+// Initial table slot: 87
+function fn_1199(a:{ a:long, b:long }, b:{ a:long, b:long }, c:int) { // func1199
+  c = c >> 4;
+  loop L_a {
+    if (c) {
+      var d:long = a.a;
+      a.a = b.a;
+      var e:long = a.b;
+      a.b = b.b;
+      b.b = e;
+      b.a = d;
+      b = b + 16;
+      a = a + 16;
+      c = c - 1;
+      continue L_a;
+    }
+  }
+}
+

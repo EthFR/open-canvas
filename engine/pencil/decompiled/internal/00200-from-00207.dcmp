@@ -1,0 +1,146 @@
+// Function 207
+// Public source: operator new(unsigned long) | match: likely
+// Inferred from instructions and callers
+// Initial table slot: 4873
+// Direct callers in the API: pencil_canvas_draw_glyphs, pencil_canvas_draw_simple_text, pencil_color_filter_make_matrix, pencil_contour_measure_get_segment, pencil_contour_measure_iter_make, pencil_font_collection_make, pencil_font_copy, pencil_font_make ...
+function allocate_or_abort_207(size:int):int { // func207
+  size = allocate_at_least_one_byte_5904(size);
+  if (eqz(size)) {
+    fn_237();
+    unreachable;
+  }
+  return size;
+}
+
+// Function 208
+// Public source: sk_free(void*) | src/ports/SkMemory_malloc.cpp | match: exact
+// Inferred from instructions and callers
+// Initial table slot: 4806
+// Direct callers in the API: pencil_canvas_draw_simple_text, pencil_gr_context_free_gpu_resources, pencil_make_webgl_gr_context, pencil_path_to_svg, pencil_runtime_effect_make_shader, pencil_text_blob_dispose, pencil_text_style_set_font_variations
+function free_if_nonzero_208(pointer:int) { // func208
+  if (pointer) { free(pointer) }
+}
+
+// Function 209
+// Public source: SkString::~SkString() | src/core/SkString.cpp | match: likely
+// Initial table slot: 4879
+// Direct callers in the API: pencil_font_collection_make, pencil_font_mgr_get_family_name, pencil_font_mgr_match_family_style, pencil_make_webgl_gr_context, pencil_paragraph_style_dispose, pencil_paragraph_style_set_ellipsis, pencil_paragraph_style_set_strut_style, pencil_path_make_from_svg ...
+function fn_209(a:int_ptr):int { // func209
+  var b:int = a[0];
+  if (eqz(b)) goto B_a;
+  if (b == 1853300) goto B_a;
+  if (AtomicRmw(b, -1) != 1) goto B_a;
+  free(b);
+  label B_a:
+  return a;
+}
+
+// Function 210
+// Public source: hb_blob_destroy | third_party/externals/harfbuzz/src/hb-blob.cc | match: likely
+// Direct call path from pencil_font_collection_clear_caches
+// Initial table slot: 4476
+function via_font_collection_clear_caches_210(a:int) { // func210
+  if (eqz(a)) goto B_a;
+  if (eqz(AtomicLoad(a))) goto B_a;
+  if (AtomicRmw(a, -1) != 1) goto B_a;
+  AtomicStore(a, -57005);
+  var b:int = AtomicLoad(a);
+  if (b) {
+    via_font_collection_clear_caches_258(b + 24, b);
+    free(b);
+    AtomicStore(a, 0);
+  }
+  b = a[7]:int;
+  if (b) {
+    call_indirect(a[6]:int, b);
+    a[6]:long@4 = 0L;
+  }
+  free(a);
+  label B_a:
+}
+
+// Function 211
+// Public source: SkColorInfo::~SkColorInfo() | src/core/SkImageInfo.cpp | match: likely
+// Initial table slot: 4902
+// Direct callers in the API: pencil_canvas_read_pixels, pencil_canvas_write_pixels, pencil_image_encode_to_bytes, pencil_image_get_image_info, pencil_image_read_pixels, pencil_surface_image_info, pencil_surface_make_compatible_surface, pencil_surface_make_raster ...
+function fn_211(a:int_ptr):int { // func211
+  var b:int = a[0];
+  if (eqz(b)) goto B_a;
+  if (AtomicRmw(b, -1) != 1) goto B_a;
+  free(b);
+  label B_a:
+  return a;
+}
+
+// Function 212
+function fn_212(a:int, b:int, c:int):int { // func212
+  var e:int;
+  var d:int;
+  var f:int;
+  if (c <=
+      (f = 
+         select_if((a[2]:int & 2147483647) - 1, 10, d = (e = a[11]:byte) < 0)) -
+      (d = select_if(a[1]:int, e, d))) {
+    if (eqz(c)) goto B_a;
+    e = select_if(a[0]:int, a, e < 0);
+    if (c) { memory_copy(d + e, b, c) }
+    b = c + d;
+    if (a[11]:byte < 0) {
+      a[1]:int = b;
+      goto B_d;
+    }
+    a[11]:byte = b & 127;
+    label B_d:
+    (b + e)[0]:byte = 0;
+    return a;
+  }
+  fn_2133(a, f, c + d - f, d, d, 0, c, b);
+  label B_a:
+  return a;
+}
+
+// Function 213
+// Public source: GrGLSLShaderBuilder::codeAppendf(char const*, ...) | src/gpu/ganesh/GrColorSpaceXform.cpp (shared by several files) | match: exact
+function fn_213(a:int_ptr, b:int, c:int) { // func213
+  var d:int_ptr = g_a - 16;
+  g_a = d;
+  d[3] = c;
+  c = a[75];
+  if (c >= 0) { if (c < a[22]) goto B_a }
+  unreachable;
+  label B_a:
+  fn_5338(a[21] + (c << 2), b, d[3]);
+  g_a = d + 16;
+}
+
+// Function 214
+// Public source: uprv_free | third_party/externals/icu/source/common/cmemory.cpp | match: exact
+function fn_214(a:int) { // func214
+  if (a != 363968) {
+    var b:int = 1856416[0]:int;
+    if (b) {
+      call_indirect(1856412[0]:int, a, b);
+      return ;
+    }
+    free(a);
+  }
+}
+
+// Function 215
+// Public source: __cxa_guard_acquire | match: exact
+function fn_215(a:int):int { // func215
+  return if (a[0]:ubyte) {
+           0
+         } else {
+           var b:int = a[1]:ubyte;
+           if (b != 1) {
+             if (b & 2) goto B_a;
+             a[1]:byte = 2;
+           }
+           b != 1;
+         }
+  label B_a:
+  fn_237();
+  return unreachable;
+}
+

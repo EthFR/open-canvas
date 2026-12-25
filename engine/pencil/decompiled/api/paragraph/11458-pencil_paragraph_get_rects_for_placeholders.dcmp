@@ -1,0 +1,46 @@
+// Function 11458
+// Exports: ig = pencil_paragraph_get_rects_for_placeholders
+function pencil_paragraph_get_rects_for_placeholders(a:int, b:int_ptr):int { // func11458
+  var c:int;
+  var d:int;
+  var g:int;
+  var e:int;
+  var h:int;
+  var f:int_ptr = g_a - 16;
+  g_a = f;
+  call_indirect(f + 4, a, (a[0]:int)[6]:int);
+  b[0] = (g = (d = (a = f[2]) - (c = f[1])) / 20);
+  if (a == c) {
+    b = 0;
+    goto B_c;
+  }
+  b = malloc(d);
+  if (d <= 0) goto B_c;
+  a = 0;
+  if (d != 20) {
+    let t0 = g & 1;
+    g = g & 134217726;
+    loop L_f {
+      (h = b + (e = a * 20))[0]:simd@4 = (e = c + e)[0]:simd@4;
+      h[4]:float = f32_convert_i32_s(e[4]:int);
+      (h = b + (e = (a | 1) * 20))[0]:simd@4 = (e = c + e)[0]:simd@4;
+      h[4]:float = f32_convert_i32_s(e[4]:int);
+      if ((a = a + 2) != g) continue L_f;
+    }
+    if (eqz(t0)) goto B_b;
+  }
+  d = b + (a = a * 20);
+  d[0]:simd@4 = (a = a + c)[0]:simd@4;
+  d[4]:float = f32_convert_i32_s(a[4]:int);
+  goto B_b;
+  label B_c:
+  if (eqz(c)) goto B_a;
+  label B_b:
+  f[2] = c;
+  f[3];
+  free(c);
+  label B_a:
+  g_a = f + 16;
+  return b;
+}
+

@@ -1,0 +1,43 @@
+// Function 11585
+// Exports: Ud = pencil_color_filter_make_compose
+function pencil_color_filter_make_compose(a:{ a:int, b:int }, b:{ a:int, b:int }):int { // func11585
+  var d:int;
+  var c:int_ptr = g_a - 16;
+  g_a = c;
+  if (a) {
+    d = a.b;
+    if (d <= 0) goto B_b;
+    a.b = d + 1;
+  }
+  if (b) {
+    d = b.b;
+    if (d <= 0) goto B_b;
+    b.b = d + 1;
+  }
+  if (a) {
+    c[3] = b;
+    fn_1386(c + 8, a, c + 12);
+    b = c[3];
+    if (eqz(b)) goto B_f;
+    d = b.b;
+    if (d <= 0) goto B_a;
+    b.b = d - 1;
+    if (d != 1) goto B_f;
+    call_indirect(b, b.a[2]:int);
+    label B_f:
+    b = a.b;
+    if (b <= 0) goto B_a;
+    a.b = b - 1;
+    if (b == 1) { call_indirect(a, a.a[2]:int) }
+    b = c[2];
+  }
+  g_a = c + 16;
+  return b;
+  label B_b:
+  fn_479();
+  unreachable;
+  label B_a:
+  fn_407();
+  return unreachable;
+}
+

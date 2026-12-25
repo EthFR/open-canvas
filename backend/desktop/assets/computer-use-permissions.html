@@ -1,0 +1,150 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --text: #18181b;
+        --muted: #71717a;
+        --border: #e4e4e7;
+        --surface: #f4f4f5;
+        --background: #ffffff;
+        --ok: #16a34a;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --text: #fafafa;
+          --muted: #a1a1aa;
+          --border: #3f3f46;
+          --surface: #27272a;
+          --background: #18181b;
+          --ok: #4ade80;
+        }
+      }
+      body {
+        margin: 0;
+        padding: 20px;
+        font: 13px/1.4 -apple-system, BlinkMacSystemFont, sans-serif;
+        color: var(--text);
+        background: var(--background);
+        user-select: none;
+        cursor: default;
+      }
+      h1 {
+        margin: 0 0 6px;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      p {
+        margin: 0;
+        color: var(--muted);
+      }
+      .rows {
+        margin: 16px 0;
+        border-top: 1px solid var(--border);
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 44px;
+        border-bottom: 1px solid var(--border);
+      }
+      button {
+        font: inherit;
+        color: var(--text);
+        background: var(--background);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 4px 10px;
+      }
+      button:hover {
+        background: var(--surface);
+      }
+      .allowed {
+        color: var(--ok);
+        font-weight: 500;
+      }
+      .tile {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 8px;
+        padding: 10px 12px;
+        border: 1px dashed var(--border);
+        border-radius: 10px;
+        background: var(--surface);
+        font-weight: 500;
+        cursor: grab;
+      }
+      .tile img {
+        width: 32px;
+        height: 32px;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 id="title"></h1>
+    <p id="description"></p>
+    <div class="rows">
+      <div class="row" data-permission="accessibility">
+        <span class="name"></span>
+        <span class="status"></span>
+      </div>
+      <div class="row" data-permission="screenRecording">
+        <span class="name"></span>
+        <span class="status"></span>
+      </div>
+    </div>
+    <div class="tile" id="tile" draggable="true">
+      <img id="icon" alt="" />
+      <span id="helperName"></span>
+    </div>
+    <p id="dragHint"></p>
+    <script>
+      const setText = (id, text) => {
+        document.getElementById(id).textContent = text;
+      };
+
+      document.getElementById("tile").addEventListener("dragstart", (event) => {
+        event.preventDefault();
+        window.computerUse.startDrag();
+      });
+
+      window.computerUse.onState((state) => {
+        document.title = state.text.title;
+        setText("title", state.text.title);
+        setText("description", state.text.description);
+        setText("helperName", state.helperName);
+        setText("dragHint", state.text.dragHint);
+        document.getElementById("icon").src = state.icon;
+
+        for (const row of document.querySelectorAll(".row")) {
+          const permission = row.dataset.permission;
+          row.querySelector(".name").textContent = state.text[permission];
+          const status = row.querySelector(".status");
+          status.replaceChildren();
+          if (state.permissions[permission]) {
+            status.className = "status allowed";
+            status.textContent = state.text.allowed;
+          } else {
+            status.className = "status";
+            const button = document.createElement("button");
+            button.textContent = state.text.openSettings;
+            button.addEventListener("click", () => {
+              window.computerUse.openSettings(permission);
+            });
+            status.append(button);
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

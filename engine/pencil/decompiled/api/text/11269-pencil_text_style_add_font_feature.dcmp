@@ -1,0 +1,85 @@
+// Function 11269
+// Exports: Wj = pencil_text_style_add_font_feature
+function pencil_text_style_add_font_feature(textStyle:int_ptr, nameUtf8:int_ptr, byteLength:int_ptr, value:int) { // func11269
+  var e:int_ptr;
+  var f:int;
+  var i:int;
+  var k:int;
+  var j:int;
+  var g:int = g_a - 16;
+  g_a = g;
+  var h:int_ptr = fn_592(g + 4, nameUtf8, byteLength);
+  nameUtf8 = textStyle[58];
+  if (nameUtf8 < (byteLength = textStyle[59])) {
+    let t0 = nameUtf8;
+    nameUtf8 = g + 8;
+    if (eqz(byteLength = h[0])) goto B_e;
+    if (byteLength == 1853300) goto B_e;
+    AtomicRmw(byteLength, 1);
+    label B_e:
+    nameUtf8[0] = byteLength;
+    byteLength = fn_234(t0, nameUtf8);
+    byteLength[1] = value;
+    fn_209(nameUtf8);
+    f = byteLength + 8;
+    goto B_c;
+  }
+  f = nameUtf8 - (e = textStyle[57]);
+  nameUtf8 = (f >> 3) + 1;
+  if (nameUtf8 >= 536870912) goto B_b;
+  let t1 = 
+    f +
+    (k = if (i = select_if(536870911,
+                           select_if(e = (byteLength = byteLength - e) >> 2, nameUtf8, nameUtf8 < e),
+                           byteLength >= 2147483640)) {
+           if (i >= 536870912) goto B_a;
+           allocate_or_abort_207(i << 3);
+         } else {
+           0
+         });
+  nameUtf8 = g + 12;
+  if (eqz(byteLength = h[0])) goto B_g;
+  if (byteLength == 1853300) goto B_g;
+  AtomicRmw(byteLength, 1);
+  label B_g:
+  nameUtf8[0] = byteLength;
+  byteLength = fn_234(t1, nameUtf8);
+  byteLength[1] = value;
+  fn_209(nameUtf8);
+  value = byteLength + (nameUtf8 = textStyle[57]) - (j = textStyle[58]);
+  f = byteLength + 8;
+  if (nameUtf8 != j) {
+    byteLength = nameUtf8;
+    e = value;
+    loop L_i {
+      e = fn_234(e, byteLength);
+      e[1] = byteLength[1];
+      e = e + 8;
+      byteLength = byteLength + 8;
+      if (byteLength != j) continue L_i;
+    }
+    loop L_j {
+      nameUtf8 = fn_209(nameUtf8) + 8;
+      if (nameUtf8 != j) continue L_j;
+    }
+    nameUtf8 = textStyle[57];
+  }
+  textStyle[58] = f;
+  textStyle[57] = value;
+  textStyle[59];
+  textStyle[59] = k + (i << 3);
+  if (eqz(nameUtf8)) goto B_c;
+  free(nameUtf8);
+  label B_c:
+  textStyle[58] = f;
+  fn_209(h);
+  g_a = g + 16;
+  return ;
+  label B_b:
+  fn_1823();
+  unreachable;
+  label B_a:
+  fn_1822();
+  unreachable;
+}
+

@@ -1,0 +1,30 @@
+// Function 11554
+// Exports: ce = pencil_font_set_typeface
+function pencil_font_set_typeface(font:{ a:int, b:int }, typeface:int_ptr) { // func11554
+  var c:int_ptr = g_a - 16;
+  g_a = c;
+  if (typeface) {
+    var d:int = typeface[1];
+    if (d <= 0) goto B_b;
+    typeface[1] = d + 1;
+  }
+  c[3] = typeface;
+  via_font_set_typeface_1537(font, c + 12);
+  font = c[3];
+  if (eqz(font)) goto B_d;
+  typeface = font.b;
+  if (typeface <= 0) goto B_a;
+  font.b = typeface - 1;
+  if (typeface != 1) goto B_d;
+  call_indirect(font, font.a[2]:int);
+  label B_d:
+  g_a = c + 16;
+  return ;
+  label B_b:
+  fn_479();
+  unreachable;
+  label B_a:
+  fn_407();
+  unreachable;
+}
+

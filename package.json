@@ -1,0 +1,27 @@
+{
+  "name": "opencanvas",
+  "version": "2.0.6",
+  "private": true,
+  "scripts": {
+    "start": "npm run build:local && node backend/server.mjs",
+    "build:local": "node frontend/build.mjs --local",
+    "build": "node frontend/build.mjs",
+    "build:preview": "node frontend/build.mjs --build-preview",
+    "preview": "node frontend/build.mjs --preview",
+    "build:engine": "node engine/build.mjs",
+    "test:engine": "node engine/verify.mjs",
+    "start:engine": "npm run build:engine && node frontend/build.mjs --local --engine && node backend/server.mjs",
+    "build:preview:engine": "npm run build:engine && node frontend/build.mjs --build-preview --engine"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  },
+  "dependencies": {
+    "rbush": "^4.0.1",
+    "sirv": "3.0.2"
+  },
+  "description": "OpenCanvas desktop and local editor"
+}

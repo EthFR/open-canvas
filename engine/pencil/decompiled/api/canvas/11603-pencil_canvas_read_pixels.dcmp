@@ -1,0 +1,73 @@
+// Function 11603
+// Exports: Ad = pencil_canvas_read_pixels
+function pencil_canvas_read_pixels(canvas:int_ptr, x:int, y:int, width:int, height:int, colorType:int, alphaType:int, colorSpace:int, sizeOut:int_ptr):int { // func11603
+  var k:int;
+  var j:int = g_a - 32;
+  g_a = j;
+  if (colorType >= 30) { unreachable }
+  k = ((colorType << 2) + 129996)[0]:int;
+  if (eqz(k)) {
+    k = 0;
+    goto B_b;
+  }
+  var l:int = width * k;
+  var m:int = l * height;
+  k = malloc(m);
+  br_table[B_j, B_i, B_h, B_g, B_f, ..B_e](colorSpace)
+  label B_j:
+  fn_414(j + 8);
+  goto B_d;
+  label B_i:
+  fn_909(j + 8);
+  goto B_d;
+  label B_h:
+  fn_509(j + 8, 892920, 892948);
+  goto B_d;
+  label B_g:
+  fn_509(j + 8, 892920, 892984);
+  goto B_d;
+  label B_f:
+  j[2]:int = 0;
+  goto B_d;
+  label B_e:
+  fn_414(j + 8);
+  label B_d:
+  fn_752(j + 12, width, height, colorType, alphaType, j + 8);
+  width = j[2]:int;
+  if (eqz(width)) goto B_k;
+  width[0]:int = (height = width[0]:int) - 1;
+  if (height != 1) goto B_k;
+  width[0]:int = 1;
+  free(width);
+  label B_k:
+  width = g_a - 32;
+  g_a = width;
+  width[2]:int = l;
+  width[1]:int = k;
+  height = j[3]:int;
+  if (height) { AtomicRmw(height, 1) }
+  colorType = width + 12;
+  colorType[0]:int = height;
+  colorType[1]:long@4 = j[4]:long@4;
+  width[6]:long@4 = j[6]:long@4;
+  canvas = if (width[1]:int) {
+        canvas = canvas[650];
+        call_indirect(canvas, width + 4, x, y, (canvas[0])[60]:int);
+      } else {
+        0
+      }
+  fn_211(colorType);
+  g_a = width + 32;
+  if (eqz(canvas)) {
+    free(k);
+    k = 0;
+    goto B_n;
+  }
+  sizeOut[0] = m;
+  label B_n:
+  fn_211(j + 12);
+  label B_b:
+  g_a = j + 32;
+  return k;
+}
+

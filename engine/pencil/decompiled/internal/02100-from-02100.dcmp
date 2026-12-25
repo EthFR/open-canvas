@@ -1,0 +1,1890 @@
+// Function 2100
+// Initial table slot: 1431
+function fn_2100(a:int_ptr) { // func2100
+  if (AtomicRmw(a, 1) <= 0) { fn_253(a + 236) }
+  a[69] = 0;
+}
+
+// Function 2101
+// Public source: skia_private::TArray<SkPoint, true>::resize_back(int) | modules/skparagraph/src/Run.cpp (shared by several files) | match: exact
+function fn_2101(a:int, b:int) { // func2101
+  var d:int = g_a - 32;
+  g_a = d;
+  var c:int = a[1]:int;
+  if (c < b) {
+    if (c) goto B_d;
+    c = 0;
+    if (a[2]:int >> 1 >= b) goto B_d;
+    if (b >= 536870912) {
+      fn_230();
+      c = a[1]:int;
+    }
+    d[3]:long = 536870911L;
+    d[4]:int = 8;
+    fn_220(d + 8, d + 16, b + c, 1.0);
+    var f:int = d[3]:int;
+    c = d[2]:int;
+    var e:int = a[1]:int << 3;
+    if (eqz(e)) goto B_f;
+    if (eqz(e)) goto B_f;
+    memory_copy(c, a[0]:int, e);
+    label B_f:
+    if (a[8]:ubyte & 1) { free_if_nonzero_208(a[0]:int) }
+    a[0]:int = c;
+    a[2]:int = f >> 2 | 1;
+    c = a[1]:int;
+    label B_d:
+    fn_470(a, b - c);
+    goto B_b;
+  }
+  if (b >= c) goto B_b;
+  if (c + (b ^ -1) >= (c & (c >> 31 ^ -1))) goto B_a;
+  a[1]:int = b;
+  label B_b:
+  g_a = d + 32;
+  return ;
+  label B_a:
+  unreachable;
+}
+
+// Function 2102
+// Public source: skia_private::TArray<float, true>::resize_back(int) | modules/skparagraph/src/Decorations.cpp (shared by several files) | match: exact
+// Direct call path from pencil_make_webgl_gr_context
+// Direct callers in the API: pencil_make_webgl_gr_context
+function via_make_webgl_gr_context_2102(a:int, b:int) { // func2102
+  var d:int = g_a - 32;
+  g_a = d;
+  var c:int = a[1]:int;
+  if (c < b) {
+    if (c) goto B_d;
+    c = 0;
+    if (a[2]:int >> 1 >= b) goto B_d;
+    if (b >= 1073741824) {
+      fn_230();
+      c = a[1]:int;
+    }
+    d[3]:long = 1073741823L;
+    d[4]:int = 4;
+    fn_220(d + 8, d + 16, b + c, 1.0);
+    var f:int = d[3]:int;
+    c = d[2]:int;
+    var e:int = a[1]:int << 2;
+    if (eqz(e)) goto B_f;
+    if (eqz(e)) goto B_f;
+    memory_copy(c, a[0]:int, e);
+    label B_f:
+    if (a[8]:ubyte & 1) { free_if_nonzero_208(a[0]:int) }
+    a[0]:int = c;
+    a[2]:int = f >> 1 | 1;
+    c = a[1]:int;
+    label B_d:
+    fn_408(a, b - c);
+    goto B_b;
+  }
+  if (b >= c) goto B_b;
+  if (c + (b ^ -1) >= (c & (c >> 31 ^ -1))) goto B_a;
+  a[1]:int = b;
+  label B_b:
+  g_a = d + 32;
+  return ;
+  label B_a:
+  unreachable;
+}
+
+// Function 2103
+// Public source: SkStrikeSpec::MakeCanonicalized(SkFont const&, SkPaint const*) | src/core/SkStrikeSpec.cpp | match: close
+function fn_2103(a:int, b:int, c:int) { // func2103
+  var d:int = g_a - 240;
+  g_a = d;
+  var e:int = d + 188;
+  e[0]:simd@4 = V128;
+  e[12]:int = 0;
+  e[10]:long@4 = 4647714815446351872L;
+  e[4]:simd@4 = V128;
+  e[8]:long@4 = 4575657221408423936L;
+  var f:int = e;
+  if (c) { fn_1212(e, c) }
+  d[184]:byte = 0;
+  d[164]:byte = 0;
+  var g:float = 1.0f;
+  let t0, t1, t2, t3 = a,
+                       d + 28,
+                       if (fn_5758(f, b, 908636)) {
+                         if (a = b[0]:int) { AtomicRmw(a, 1) }
+                         d[41]:int = a;
+                         d[175]:long@1 = b[11]:long@1;
+                         d[42]:long@4 = b[1]:long@4;
+                         d[184]:byte = 1;
+                         g = fn_5492(a = d + 164, 0);
+                         fn_5188(f);
+                         a;
+                       } else {
+                         b
+                       },
+                       f;
+  (a = d + 12)[2]:long@4 = 1056964608L;
+  a[0]:long@4 = 0L;
+  b = fn_3578(t0, a = fn_2104(t1, t2, t3, a, 3, 908636));
+  c = a[31]:int;
+  a[31]:int = 0;
+  b[31]:int = c;
+  c = a[32]:int;
+  a[32]:int = 0;
+  b[32]:int = c;
+  c = a[33]:int;
+  a[33]:int = 0;
+  b[34]:float = g;
+  b[33]:int = c;
+  fn_1559(a);
+  if (d[184]:ubyte != 1) goto B_d;
+  a = d[41]:int;
+  if (eqz(a)) goto B_d;
+  if (AtomicRmw(a, -1) != 1) goto B_d;
+  call_indirect(a, (a[0]:int)[2]:int);
+  label B_d:
+  fn_249(f);
+  g_a = d + 240;
+}
+
+// Function 2104
+// Public source: SkStrikeSpec::SkStrikeSpec(SkFont const&, SkPaint const&, SkSurfaceProps const&, SkScalerContextFlags, SkMatrix const&) | src/core/SkStrikeSpec.cpp | match: likely
+function fn_2104(a:int, b:int_ptr, c:int_ptr, d:int, e:int, f:int):int { // func2104
+  var g:int = g_a - 16;
+  g_a = g;
+  a[0]:int = 0;
+  a[33]:int = 0;
+  a[31]:long@4 = 0L;
+  g[2]:long@4 = 0L;
+  var h:int = g_a + -64;
+  g_a = h;
+  fn_5739(b, c, d, e, f, c = h + 8, d = g + 8);
+  fn_5738(c, d, a);
+  g_a = h - -64;
+  d = g[3]:int;
+  if (d) { AtomicRmw(d, 1) }
+  c = a[31]:int;
+  a[31]:int = d;
+  if (eqz(c)) goto B_b;
+  if (AtomicRmw(c, -1) != 1) goto B_b;
+  call_indirect(c, (c[0])[2]:int);
+  label B_b:
+  d = g[2]:int;
+  if (d) { AtomicRmw(d, 1) }
+  c = a[32]:int;
+  a[32]:int = d;
+  if (eqz(c)) goto B_d;
+  if (AtomicRmw(c, -1) != 1) goto B_d;
+  call_indirect(c, (c[0])[2]:int);
+  label B_d:
+  c = b[0];
+  if (c) { AtomicRmw(c, 1) }
+  b = a[33]:int;
+  a[33]:int = c;
+  if (eqz(b)) goto B_f;
+  if (AtomicRmw(b, -1) != 1) goto B_f;
+  call_indirect(b, (b[0])[2]:int);
+  label B_f:
+  g_a = g + 16;
+  return a;
+}
+
+// Function 2105
+function fn_2105(a:int, b:int, c:int, d:int, e:int, f:int) { // func2105
+  fn_2104(a, b, c, d, e, f)
+}
+
+// Function 2106
+// Public source: skpathutils::FillPathWithPaint(SkPath const&, SkPaint const&, SkPathBuilder*, SkRect const*, SkMatrix const&) | src/core/SkPathUtils.cpp | match: likely
+// Direct call path from pencil_path_make_stroked
+// Direct callers in the API: pencil_path_make_stroked
+function via_path_make_stroked_2106(a:{ a:float, b:float }, b:int_ptr, c:int_ptr, d:int, e:float_ptr):int { // func2106
+  var g:float;
+  var f:float;
+  var i:int = g_a - 32;
+  g_a = i;
+  let t1 = 
+    {
+      if (eqz(fn_730(a))) {
+        fn_1048(c);
+        0;
+        goto B_a;
+      }
+      f = fn_330(e[0], e[3]);
+      var h:float = (f - f) * (g = fn_330(e[1], e[4]));
+      if (h == h) {
+        f = select_if(g, f, f < g);
+        if (f > 0.0f) goto B_c;
+      }
+      f = 1.0f;
+      label B_c:
+      var j:int = via_path_make_stroked_791(i + 16, b, f);
+      var k:int = fn_524(i + 8, 0);
+      b = b[0];
+      if (eqz(b)) goto B_e;
+      if (eqz(call_indirect(b, c, a, j, d, e, (b[0])[7]:int))) goto B_e;
+      fn_391(i, c, 0);
+      fn_533(k, i);
+      fn_217(i);
+      a = k;
+      label B_e:
+      if (eqz(fn_2642(j, c, a))) { fn_3499(c, a) }
+      b = c[65];
+      if (eqz(if (b) {
+                a = c[64];
+                b = a + (b << 3);
+                loop L_h {
+                  f = a.a;
+                  f = (f - f) * a.b;
+                  d = f == f;
+                  if (f != f) goto B_i;
+                  a = a + 8;
+                  if (a != b) continue L_h;
+                  label B_i:
+                }
+                d;
+              } else {
+                1
+              })) {
+        fn_1048(c)
+      }
+      let t0 = fn_263(j);
+      fn_217(k);
+      t0 != 0;
+      label B_a:
+    }
+  g_a = i + 32;
+  return t1;
+}
+
+// Function 2107
+function fn_2107(a:int, b:int_ptr):int { // func2107
+  var c:int_ptr = g_a - 16;
+  g_a = c;
+  a[0]:int = 942264;
+  fn_1799(a + 2564, 80, a + 4, 2560, 1);
+  a[650]:int = 0;
+  var d:long_ptr@4 = a + 2604;
+  d[2] = 1056964608L;
+  d[0] = 0L;
+  a[656]:int = 0;
+  a[658]:simd@4 = V128;
+  a[662]:int = -1;
+  a[663]:simd@4 = V128;
+  a[672]:int = 0;
+  a[670]:long@4 = 17179869184L;
+  a[669]:int = a + 2668;
+  c[3] = fn_5223(allocate_or_abort_207(1264), b, d);
+  fn_2023(a, c + 12);
+  b = c[3];
+  if (eqz(b)) goto B_a;
+  if (AtomicRmw(b, -1) != 1) goto B_a;
+  call_indirect(b, (b[0])[2]:int);
+  label B_a:
+  g_a = c + 16;
+  return a;
+}
+
+// Function 2108
+// Public source: void extend_pts<(SkPaint::Cap)1>(std::__2::optional<SkPathVerb>, std::__2::optional<SkPathVerb>, SkSpan<SkPoint, 4294967295ul>) | src/core/SkScan_Hairline.cpp | match: exact
+function fn_2108(a:int, b:{ a:ubyte, b:ubyte }, c:{ a:int, b:int }) { // func2108
+  var m:float;
+  var l:float;
+  var i:int;
+  var f:int;
+  var g:{ a:float, b:float }
+  var n:float;
+  var o:float;
+  var d:int;
+  var e:float_ptr = g_a - 16;
+  g_a = e;
+  a = a[0]:ushort@1;
+  if (eqz(a & 256)) goto B_a;
+  if (a & 255) goto B_a;
+  g = c.a;
+  n = g.b;
+  o = g.a;
+  a = g;
+  var h:int = c.b;
+  f = h - 1;
+  d = f;
+  m = {
+        loop L_d {
+          m = n - a[3]:float;
+          l = o - a[2]:float;
+          if (l != 0.0f) goto B_c;
+          if (m != 0.0f) goto B_c;
+          a = a + 8;
+          d = d - 1;
+          if (d) continue L_d;
+        }
+        e[3] = m;
+        e[2] = l;
+        l = 0.0f;
+        d = f;
+        0.392699f;
+        goto B_b;
+        label B_c:
+        e[3] = m;
+        e[2] = l;
+        fn_412(e + 8);
+        l = e[3] * 0.392699f;
+        e[2] * 0.392699f;
+        label B_b:
+      }
+  var k:int = select_if(h, a = d + 1, a < h) - d;
+  if (k < 4) {
+    a = g;
+    goto B_e;
+  }
+  var p:simd = SimdShuffleOp(f32x4_splat(m), f32x4_splat(l));
+  d = d + (f = k & -4);
+  a = g + (f << 3);
+  loop L_g {
+    var j:simd_ptr@4 = g + (i << 3);
+    j[0] = j[0] f32x4_add p;
+    j[4] = j[4] f32x4_add p;
+    i = i + 4;
+    if (i != f) continue L_g;
+  }
+  if (f == k) goto B_a;
+  label B_e:
+  loop L_h {
+    a[0]:float = a[0]:float + m;
+    a[1]:float = a[1]:float + l;
+    a = a + 8;
+    d = d + 1;
+    if (d < h) continue L_h;
+  }
+  label B_a:
+  if (b.b != 1) goto B_k;
+  br_table[B_k, B_j, B_j, B_j, B_j, B_k, ..B_j](b.a);
+  label B_k:
+  f = c.b;
+  if (eqz(f)) goto B_i;
+  a = c.a + (f << 3);
+  m = (a - 4)[0]:float;
+  a = a - 8;
+  l = a[0]:float;
+  b = a;
+  c = f - 1;
+  d = c;
+  m = {
+        loop L_n {
+          g = b - 8;
+          n = g.a;
+          e[3] = (o = m - (b - 4)[0]:float);
+          e[2] = (n = l - n);
+          if (n != 0.0f) goto B_m;
+          if (o != 0.0f) goto B_m;
+          b = g;
+          d = d - 1;
+          if (d) continue L_n;
+        }
+        l = 0.0f;
+        d = c;
+        -0.392699f;
+        goto B_l;
+        label B_m:
+        fn_412(e + 8);
+        l = e[3] * 0.392699f;
+        e[2] * 0.392699f;
+        label B_l:
+      }
+  loop L_o {
+    a[0]:float = a[0]:float + m;
+    a[1]:float = a[1]:float + l;
+    a = a - 8;
+    d = d + 1;
+    if (d < f) continue L_o;
+  }
+  label B_j:
+  g_a = e + 16;
+  return ;
+  label B_i:
+  unreachable;
+}
+
+// Function 2109
+// Public source: void extend_pts<(SkPaint::Cap)2>(std::__2::optional<SkPathVerb>, std::__2::optional<SkPathVerb>, SkSpan<SkPoint, 4294967295ul>) | src/core/SkScan_Hairline.cpp | match: exact
+function fn_2109(a:int, b:{ a:ubyte, b:ubyte }, c:{ a:int, b:int }) { // func2109
+  var m:float;
+  var l:float;
+  var i:int;
+  var f:int;
+  var g:{ a:float, b:float }
+  var n:float;
+  var o:float;
+  var d:int;
+  var e:float_ptr = g_a - 16;
+  g_a = e;
+  a = a[0]:ushort@1;
+  if (eqz(a & 256)) goto B_a;
+  if (a & 255) goto B_a;
+  g = c.a;
+  n = g.b;
+  o = g.a;
+  a = g;
+  var h:int = c.b;
+  f = h - 1;
+  d = f;
+  m = {
+        loop L_d {
+          m = n - a[3]:float;
+          l = o - a[2]:float;
+          if (l != 0.0f) goto B_c;
+          if (m != 0.0f) goto B_c;
+          a = a + 8;
+          d = d - 1;
+          if (d) continue L_d;
+        }
+        e[3] = m;
+        e[2] = l;
+        l = 0.0f;
+        d = f;
+        0.5f;
+        goto B_b;
+        label B_c:
+        e[3] = m;
+        e[2] = l;
+        fn_412(e + 8);
+        l = e[3] * 0.5f;
+        e[2] * 0.5f;
+        label B_b:
+      }
+  var k:int = select_if(h, a = d + 1, a < h) - d;
+  if (k < 4) {
+    a = g;
+    goto B_e;
+  }
+  var p:simd = SimdShuffleOp(f32x4_splat(m), f32x4_splat(l));
+  d = d + (f = k & -4);
+  a = g + (f << 3);
+  loop L_g {
+    var j:simd_ptr@4 = g + (i << 3);
+    j[0] = j[0] f32x4_add p;
+    j[4] = j[4] f32x4_add p;
+    i = i + 4;
+    if (i != f) continue L_g;
+  }
+  if (f == k) goto B_a;
+  label B_e:
+  loop L_h {
+    a[0]:float = a[0]:float + m;
+    a[1]:float = a[1]:float + l;
+    a = a + 8;
+    d = d + 1;
+    if (d < h) continue L_h;
+  }
+  label B_a:
+  if (b.b != 1) goto B_k;
+  br_table[B_k, B_j, B_j, B_j, B_j, B_k, ..B_j](b.a);
+  label B_k:
+  f = c.b;
+  if (eqz(f)) goto B_i;
+  a = c.a + (f << 3);
+  m = (a - 4)[0]:float;
+  a = a - 8;
+  l = a[0]:float;
+  b = a;
+  c = f - 1;
+  d = c;
+  m = {
+        loop L_n {
+          g = b - 8;
+          n = g.a;
+          e[3] = (o = m - (b - 4)[0]:float);
+          e[2] = (n = l - n);
+          if (n != 0.0f) goto B_m;
+          if (o != 0.0f) goto B_m;
+          b = g;
+          d = d - 1;
+          if (d) continue L_n;
+        }
+        l = 0.0f;
+        d = c;
+        -0.5f;
+        goto B_l;
+        label B_m:
+        fn_412(e + 8);
+        l = e[3] * 0.5f;
+        e[2] * 0.5f;
+        label B_l:
+      }
+  loop L_o {
+    a[0]:float = a[0]:float + m;
+    a[1]:float = a[1]:float + l;
+    a = a - 8;
+    d = d + 1;
+    if (d < f) continue L_o;
+  }
+  label B_j:
+  g_a = e + 16;
+  return ;
+  label B_i:
+  unreachable;
+}
+
+// Function 2110
+// Public source: SkAutoPixmapStorage::tryAlloc(SkImageInfo const&) | src/core/SkAutoPixmapStorage.cpp | match: exact
+function fn_2110(a:int_ptr, b:int_ptr):int { // func2110
+  var f:long;
+  var d:int;
+  var e:int;
+  var c:int = a[7];
+  a[7] = 0;
+  if (c) { free_if_nonzero_208(c) }
+  fn_762(a);
+  c = b[1];
+  if (c >= 30) { unreachable }
+  c = 
+    fn_857(
+      b,
+      d = select_if(i32_wrap_i64(f = b[3] * ((c << 2) + 129996)[0]:int),
+                    0,
+                    f < 2147483648L));
+  if (c == -1) goto B_c;
+  c = fn_313(c, 0);
+  if (eqz(c)) goto B_c;
+  fn_628(a, b, c, d);
+  b = a[7];
+  a[7] = c;
+  e = 1;
+  if (eqz(b)) goto B_c;
+  free_if_nonzero_208(b);
+  label B_c:
+  return e;
+}
+
+// Function 2111
+// Public source: hb_font_get_glyph_v_origin_nil(hb_font_t*, void*, unsigned int, int*, int*, void*) | third_party/externals/harfbuzz/src/hb-font.cc | match: exact
+// Initial table slot: 1349, 3129, 4597, 4605, 7388
+function fn_2111(a:int, b:int, c:int, d:int, e:int, f:int):int { // func2111
+  return 0
+}
+
+// Function 2112
+// Public source: SkEdgeClipper::next(SkPoint*) | src/core/SkEdgeClipper.cpp | match: close
+function fn_2112(a:int, b:{ a:int, b:int, c:int }, c:int) { // func2112
+  var f:int;
+  var e:int;
+  var d:int = b.b;
+  if (d >= b.c) goto B_e;
+  e = 1;
+  b.b = d + 1;
+  b.a =
+    {
+      br_table[B_i, B_h, B_e, B_g, ..B_e]((f = d[0]:ubyte) - 1)
+      label B_i:
+      if ((d = b.a) - b >= 440) goto B_d;
+      c[0]:simd@4 = d[0]:simd@4;
+      16;
+      goto B_f;
+      label B_h:
+      if ((d = b.a) - b + 8 >= 440) goto B_c;
+      c[0]:simd@4 = d[0]:simd@4;
+      c[4]:long@4 = d[4]:long@4;
+      24;
+      goto B_f;
+      label B_g:
+      if ((d = b.a) - b + 16 >= 440) goto B_b;
+      c[0]:simd@4 = d[0]:simd@4;
+      c[4]:simd@4 = d[4]:simd@4;
+      32;
+      label B_f:
+    } +
+    b.a;
+  label B_e:
+  a[1]:byte = e;
+  a[0]:byte = f;
+  return ;
+  label B_d:
+  a = g_a - 16;
+  g_a = a;
+  a[1]:int = 518;
+  a[2]:int = 32549;
+  goto B_a;
+  label B_c:
+  a = g_a - 16;
+  g_a = a;
+  a[1]:int = 523;
+  a[2]:int = 32510;
+  goto B_a;
+  label B_b:
+  a = g_a - 16;
+  g_a = a;
+  a[1]:int = 528;
+  a[2]:int = 32471;
+  label B_a:
+  a[0]:int = 43671;
+  fn_231(125774, a);
+  unreachable;
+}
+
+// Function 2113
+function fn_2113(a:int, b:int_ptr, c:int, d:int, e:int) { // func2113
+  if (a[3]:int) goto B_a;
+  var f:int = fn_261(b, 21, 4);
+  var g:int = b[1];
+  b[1] = f + 16;
+  fn_262(b, 1331, f - g);
+  f[0]:simd@4 = V128;
+  let t0 = fn_524(f + 4, 0);
+  f[14]:byte = 0;
+  f[6]:short = 0;
+  a[3]:int = f;
+  if (eqz(c)) goto B_a;
+  fn_731(t0, c);
+  a = a[3]:int;
+  a[14]:byte = e;
+  a[13]:byte = d;
+  a[12]:byte = 1;
+  label B_a:
+}
+
+// Function 2114
+function fn_2114(a:int_ptr, b:int) { // func2114
+  var e:int;
+  var c:int = g_a - 80;
+  g_a = c;
+  if (b[97]:ubyte == 1) {
+    a[0] = 0;
+    goto B_a;
+  }
+  c[12]:int = -1;
+  c[13]:simd@4 = V128;
+  if (eqz(fn_751(b, c + 40, 8, 1))) goto B_d;
+  c[12]:int = fn_269(b);
+  fn_518(b, c + 52);
+  if (c[10]:long@4 != 8386662862485547891L) goto B_d;
+  if (c[12]:int - 82 < 29) goto B_c;
+  label B_d:
+  a[0] = 0;
+  goto B_a;
+  label B_c:
+  c[8]:int = (c - -64)[0]:int;
+  c[3]:long = c[14]:long@4;
+  c[1]:simd@8 = c[10]:simd@4;
+  var d:int_ptr = fn_269(b);
+  if (d < 0) {
+    e = b[11]:int;
+    if (eqz(e)) {
+      a[0] = 0;
+      goto B_a;
+    }
+    call_indirect(a, fn_906(b, a = 0 - d), a, b[12]:int, e);
+    goto B_a;
+  }
+  if (d != 1) {
+    a[0] = 0;
+    goto B_a;
+  }
+  d = fn_5809(b, c + 8);
+  if (d) {
+    if (d[6]) goto B_i;
+    a[0] = 0;
+    goto B_h;
+  }
+  a[0] = 0;
+  goto B_a;
+  label B_i:
+  c[19]:int = 0;
+  c[18]:int = d;
+  fn_5798(c + 72, via_picture_recorder_begin_recording_2043(e = via_picture_recorder_make_1746(c + 40), c + 20), b);
+  via_picture_recorder_finish_2522(a, e);
+  via_picture_recorder_dispose_1117(e);
+  label B_h:
+  free(via_picture_serialize_1804(d));
+  label B_a:
+  g_a = c + 80;
+}
+
+// Function 2115
+// Public source: SkRecords::FillBounds::bounds(SkRecords::DrawArc const&) const | src/core/SkRecordDraw.cpp | match: exact
+// Direct call path from pencil_picture_recorder_finish
+function via_picture_recorder_finish_2115(a:simd_ptr@4, b:simd_ptr@4, c:simd_ptr@4) { // func2115
+  var f:float;
+  var d:int = g_a - 16;
+  g_a = d;
+  d[0]:simd@8 = c[13];
+  var e:float = d[0]:float;
+  if (e > (f = d[2]:float)) {
+    d[2]:float = e;
+    d[0]:float = f;
+  }
+  e = d[1]:float;
+  if (e > (f = d[3]:float)) {
+    d[3]:float = e;
+    d[1]:float = f;
+  }
+  if (via_picture_recorder_finish_581(c)) {
+    d[0]:simd@8 = via_picture_recorder_finish_580(c, d, d)[0]:simd@4;
+    if (eqz(via_picture_recorder_finish_698(b, d))) {
+      a[0] = b[0];
+      goto B_c;
+    }
+    fn_259(b + 28, d, d);
+    if (eqz(fn_329(d, b))) {
+      a[0] = V128;
+      goto B_c;
+    }
+    a[0] = d[0]:simd@8;
+    goto B_c;
+  }
+  a[0] = b[0];
+  label B_c:
+  g_a = d + 16;
+}
+
+// Function 2116
+// Public source: SkLineClipper::IntersectLine(SkPoint const*, SkRect const&, SkPoint*) | src/core/SkLineClipper.cpp | match: exact
+function fn_2116(a:int, b:{ a:float, b:float, c:float, d:float }, c:simd_ptr@4):int { // func2116
+  var g:float;
+  var e:int;
+  var m:float;
+  var d:int = g_a - 16;
+  g_a = d;
+  var h:float = a[3]:float;
+  var l:float = select_if(h, g = a[1]:float, e = g < h);
+  var n:float = select_if(h, g, g > h);
+  var j:float = a[2]:float;
+  var k:float = select_if(j, m = a[0]:float, j > m);
+  var f:float = b.d;
+  h = b.c;
+  var i:float = b.b;
+  g = b.a;
+  if (eqz(g <= (j = select_if(j, m, j < m)))) goto B_b;
+  if (eqz(i <= n)) goto B_b;
+  if (eqz(h >= k)) goto B_b;
+  if (eqz(f >= l)) goto B_b;
+  b = 1;
+  if (a == c) goto B_a;
+  c[0] = a[0]:simd@4;
+  goto B_a;
+  label B_b:
+  m = k - j;
+  if (g >= k) {
+    b = 0;
+    if (g > k) goto B_a;
+    if (m > 0.0f) goto B_a;
+  }
+  if (h <= j) {
+    b = 0;
+    if (m > 0.0f) goto B_a;
+    if (h < j) goto B_a;
+  }
+  k = l - n;
+  if (i >= l) {
+    b = 0;
+    if (k > 0.0f) goto B_a;
+    if (i > l) goto B_a;
+  }
+  if (f <= n) {
+    b = 0;
+    if (k > 0.0f) goto B_a;
+    if (f < n) goto B_a;
+  }
+  d[0]:simd = a[0]:simd@4;
+  if (i > (b = d | select_if(4, 12, e)).a) {
+    (d | select_if(0, 8, e))[0]:float = fn_5797(a, i);
+    b.a = i;
+  }
+  if (f < (b = d | select_if(12, 4, e)).a) {
+    (d | select_if(8, 0, e))[0]:float = fn_5797(a, f);
+    b.a = f;
+  }
+  b = 0;
+  i = d[2]:float;
+  l = select_if(i, f = d[0]:float, a = f < i);
+  if (l <= g | select_if(f, i, a) >= h) {
+    if (f > h) goto B_a;
+    if (f < g) goto B_a;
+    if (f != i) goto B_a;
+  }
+  if (g > (b = d | select_if(0, 8, a)).a) {
+    f = fn_5792(d, g);
+    b.a = g;
+    (d | select_if(4, 12, a))[0]:float = f;
+  }
+  if (h < l) {
+    g = fn_5792(d, h);
+    (d | select_if(8, 0, a))[0]:float = h;
+    (d | select_if(12, 4, a))[0]:float = g;
+  }
+  c[0] = d[0]:simd;
+  b = 1;
+  label B_a:
+  g_a = d + 16;
+  return b;
+}
+
+// Function 2117
+// Public source: SkBinaryWriteBuffer::~SkBinaryWriteBuffer() | src/core/SkWriteBuffer.cpp | match: close
+// Initial table slot: 1222
+function fn_2117(a:int_ptr):int { // func2117
+  var c:int;
+  var l:int;
+  var f:int;
+  var n:int_ptr;
+  var o:int_ptr;
+  var g:int_ptr;
+  var b:int_ptr;
+  var e:int = a[16];
+  a[16] = 0;
+  a[0] = 915120;
+  if (e) {
+    g = e - 4;
+    b = g[0];
+    if (eqz(b)) goto B_b;
+    b = e + (c = b * 12);
+    c = c - 12;
+    var d:int_ptr = c / 12;
+    if (c >= 36) {
+      var h:int = b - 48;
+      var i:int = b - 36;
+      var j:int = b - 24;
+      var k:int = b - 12;
+      b = b + (f = (l = d + 1) & 1073741820) * -12;
+      c = 0;
+      loop L_d {
+        var m:int_ptr = h + (d = c * -12);
+        var p:simd = 
+          SimdLoadLane(
+            m,
+            SimdLoadLane(n = d + i, SimdLoadLane(o = d + j, LoadZero(d = d + k)))) i32x4_ne
+          V128;
+        if (SimdLaneOp(p) & 1) { d[0] = 0 }
+        if (SimdLaneOp(p) & 1) { o[0] = 0 }
+        if (SimdLaneOp(p) & 1) { n[0] = 0 }
+        if (SimdLaneOp(p) & 1) { m[0] = 0 }
+        c = c + 4;
+        if (c != f) continue L_d;
+      }
+      if (f == l) goto B_b;
+    }
+    loop L_i {
+      b = b - 12;
+      if (b[0]) { b[0] = 0 }
+      if (b != e) continue L_i;
+    }
+    label B_b:
+    free(g);
+  }
+  b = a[9];
+  a[9] = 0;
+  if (b) { free_if_nonzero_208(b) }
+  b = a[8];
+  if (eqz(b)) goto B_l;
+  if (AtomicRmw(b, -1) != 1) goto B_l;
+  call_indirect(b, (b[0])[2]:int);
+  label B_l:
+  b = a[7];
+  if (eqz(b)) goto B_m;
+  if (AtomicRmw(b, -1) != 1) goto B_m;
+  call_indirect(b, (b[0])[2]:int);
+  label B_m:
+  return a;
+}
+
+// Function 2118
+// Direct callers in the API: pencil_path_make_oval
+function fn_2118(a:int, b:int, c:int, d:int) { // func2118
+  var g:long;
+  var h:long;
+  var i:long;
+  var e:int = g_a - 240;
+  g_a = e;
+  var f:float = b[0]:float;
+  f = (f - f) * b[1]:float * b[2]:float * b[3]:float;
+  if (f != f) {
+    a[0]:int = 0;
+    goto B_b;
+  }
+  e[13]:long = (g = (b = fn_2701(e + 112, b, c, d))[0]:long);
+  e[12]:long = (h = b[1]:long);
+  e[11]:long = (i = b[2]:long);
+  var j:simd = b[6]:simd@4;
+  e[80]:byte = 1;
+  e[8]:simd@8 = j;
+  b = b[48]:ubyte;
+  e[6]:int = e[20]:int;
+  e[60]:byte = 1;
+  e[14]:int = b;
+  e[6]:long = g;
+  e[5]:long = h;
+  e[4]:long = i;
+  e[1]:simd@8 = e[8]:simd@8;
+  e[0]:long = e[14]:long@4;
+  fn_2122(a, e + 48, e + 40, e + 32, e + 8, e);
+  if (c >= 2) goto B_a;
+  a = a[0]:int;
+  AtomicStore(a, c);
+  a[92]:byte = c;
+  a[90]:byte = 1;
+  a[91]:byte = d;
+  label B_b:
+  g_a = e + 240;
+  return ;
+  label B_a:
+  unreachable;
+}
+
+// Function 2119
+// Public source: SkWriter32::writeSampling(SkSamplingOptions const&) | src/core/SkWriter32.cpp | match: close
+function fn_2119(a:{ a:int, b:int, c:int, d:int, e:int }, b:{ a:int, b:ubyte, c:float, d:float, e:int, f:int }) { // func2119
+  var e:int;
+  var i:int;
+  var c:int;
+  var f:int;
+  var h:int;
+  var g:int;
+  var j:int;
+  var k:int;
+  var d:int = b.a;
+  h = a.d;
+  f = h + 4;
+  if (f <= (e = a.c)) goto B_a;
+  let t0 = a.b;
+  a.b = 0;
+  a.c = (e = select_if(f, e = (e >> 1) + e, e < f) + 4096);
+  g = t0 == (i = a.e);
+  if (e) {
+    let t1 = a.a;
+    a.a = 0;
+    c = fn_588(t1, e);
+  }
+  e = a.a;
+  a.a = c;
+  if (e) {
+    free_if_nonzero_208(e);
+    c = a.a;
+  }
+  a.b = c;
+  if (eqz(i != 0 & g)) goto B_a;
+  e = a.d;
+  if (eqz(e)) goto B_a;
+  memory_copy(c, a.e, e);
+  label B_a:
+  a.d = f;
+  c = a.b;
+  (c + h)[0]:int = d;
+  if (eqz(b.a)) {
+    i = b.b;
+    g = h + 8;
+    if (g <= (d = a.c)) goto B_e;
+    e = 0;
+    a.b = 0;
+    a.c = (d = select_if(g, d = (d >> 1) + d, d < g) + 4096);
+    k = c == (j = a.e);
+    c = a.a;
+    if (d) {
+      a.a = 0;
+      e = fn_588(c, d);
+      c = a.a;
+    }
+    a.a = e;
+    if (c) {
+      free_if_nonzero_208(c);
+      e = a.a;
+    }
+    a.b = e;
+    if (eqz(j != 0 & k)) {
+      c = e;
+      goto B_e;
+    }
+    c = a.d;
+    if (c) { memory_copy(e, a.e, c) }
+    c = a.b;
+    label B_e:
+    a.d = g;
+    (c + f)[0]:int = i;
+    f = h + 12;
+    d = a.c;
+    if (b.b == 1) {
+      var l:float = b.c;
+      if (d >= f) goto B_k;
+      e = 0;
+      a.b = 0;
+      a.c = (d = select_if(f, d = (d >> 1) + d, d < f) + 4096);
+      j = c == (i = a.e);
+      c = a.a;
+      if (d) {
+        a.a = 0;
+        e = fn_588(c, d);
+        c = a.a;
+      }
+      a.a = e;
+      if (c) {
+        free_if_nonzero_208(c);
+        e = a.a;
+      }
+      a.b = e;
+      if (eqz(i != 0 & j)) {
+        c = e;
+        goto B_k;
+      }
+      c = a.d;
+      if (c) { memory_copy(e, a.e, c) }
+      c = a.b;
+      label B_k:
+      a.d = f;
+      (c + g)[0]:float = l;
+      l = b.d;
+      e = h + 16;
+      if (e <= (d = a.c)) goto B_p;
+      b = 0;
+      a.b = 0;
+      a.c = (d = select_if(e, d = (d >> 1) + d, d < e) + 4096);
+      g = c == (h = a.e);
+      c = a.a;
+      if (d) {
+        a.a = 0;
+        b = fn_588(c, d);
+        c = a.a;
+      }
+      a.a = b;
+      if (c) {
+        free_if_nonzero_208(c);
+        b = a.a;
+      }
+      a.b = b;
+      if (eqz(h != 0 & g)) {
+        c = b;
+        goto B_p;
+      }
+      c = a.d;
+      if (c) { memory_copy(b, a.e, c) }
+      c = a.b;
+      label B_p:
+      a.d = e;
+      (c + f)[0]:float = l;
+      return ;
+    }
+    i = b.e;
+    if (d >= f) goto B_u;
+    e = 0;
+    a.b = 0;
+    a.c = (d = select_if(f, d = (d >> 1) + d, d < f) + 4096);
+    k = c == (j = a.e);
+    c = a.a;
+    if (d) {
+      a.a = 0;
+      e = fn_588(c, d);
+      c = a.a;
+    }
+    a.a = e;
+    if (c) {
+      free_if_nonzero_208(c);
+      e = a.a;
+    }
+    a.b = e;
+    if (eqz(j != 0 & k)) {
+      c = e;
+      goto B_u;
+    }
+    c = a.d;
+    if (c) { memory_copy(e, a.e, c) }
+    c = a.b;
+    label B_u:
+    a.d = f;
+    (c + g)[0]:int = i;
+    g = b.f;
+    e = h + 16;
+    if (e <= (d = a.c)) goto B_z;
+    b = 0;
+    a.b = 0;
+    a.c = (d = select_if(e, d = (d >> 1) + d, d < e) + 4096);
+    i = c == (h = a.e);
+    c = a.a;
+    if (d) {
+      a.a = 0;
+      b = fn_588(c, d);
+      c = a.a;
+    }
+    a.a = b;
+    if (c) {
+      free_if_nonzero_208(c);
+      b = a.a;
+    }
+    a.b = b;
+    if (eqz(h != 0 & i)) {
+      c = b;
+      goto B_z;
+    }
+    c = a.d;
+    if (c) { memory_copy(b, a.e, c) }
+    c = a.b;
+    label B_z:
+    a.d = e;
+    (c + f)[0]:int = g;
+  }
+}
+
+// Function 2120
+// Direct callers in the API: pencil_image_make_shader, pencil_image_make_shader_cubic
+function fn_2120(a:int_ptr, b:int, c:int, d:int, e:int, f:int) { // func2120
+  var g:int_ptr = g_a - 16;
+  g_a = g;
+  AtomicRmw(b, 1);
+  g[3] = b;
+  fn_2659(a, g + 12, c, d, e, f);
+  a = g[3];
+  if (eqz(a)) goto B_a;
+  if (AtomicRmw(a, -1) != 1) goto B_a;
+  call_indirect(a, (a[0])[2]:int);
+  label B_a:
+  g_a = g + 16;
+}
+
+// Function 2121
+function fn_2121(a:int_ptr) { // func2121
+  var b:int = fn_2665();
+  if (b) { AtomicRmw(b, 1) }
+  a[0] = b;
+}
+
+// Function 2122
+function fn_2122(a:int_ptr, b:int, c:int, d:int, e:{ a:float, b:float, c:float, d:float, e:ubyte }, f:{ a:int, b:ubyte }) { // func2122
+  var k:int;
+  var l:int;
+  var o:int;
+  var m:int;
+  var q:long;
+  var g:int;
+  var s:long;
+  var t:float;
+  var u:float;
+  var v:float;
+  var w:float;
+  var x:simd;
+  var y:simd;
+  var i:int = g_a + -64;
+  g_a = i;
+  var j:int = d[1]:int;
+  var n:int = j << 2;
+  var h:int = n + (o = (l = (k = b[1]:int) << 3) + 96);
+  var p:int = h + (m = c[1]:int);
+  if (p < h) goto B_c;
+  if (k > 536870911) goto B_c;
+  if (l > -97) goto B_c;
+  if (j > 1073741823) goto B_c;
+  if (h < o) goto B_c;
+  g = allocate_or_abort_207(p);
+  g[0]:int = 1;
+  h = g + 4;
+  h[2]:int = 0;
+  h[4]:byte = 0;
+  h[0]:int = 1;
+  h[6]:long@4 = 17179869184L;
+  h[5]:int = h + 12;
+  g[17]:long@4 = 0L;
+  g[13]:simd@4 = V128;
+  g[9]:simd@4 = V128;
+  q = AtomicRmw(908552, 1L);
+  if (q >= 4611686018427387904L) goto B_b;
+  g[92]:byte = 0;
+  g[45]:short = 0;
+  g[88]:byte = 4;
+  g[10]:long = q;
+  if (eqz(m)) goto B_c;
+  g[14]:int = m;
+  g[12]:int = j;
+  g[10]:int = k;
+  g[9]:int = (h = g + 96);
+  g[11]:int = (h = h + l);
+  g[13]:int = h + n;
+  label B_c:
+  q = b[0]:long@4;
+  var r:long = q >> 32L;
+  b = i32_wrap_i64(r);
+  if (r != (s = g[9]:long@4) >> 32L) { fn_1808() }
+  b = b << 3;
+  if (eqz(b)) goto B_e;
+  if (eqz(b)) goto B_e;
+  memory_copy(i32_wrap_i64(s), i32_wrap_i64(q), b);
+  label B_e:
+  q = d[0]:long@4;
+  r = q >> 32L;
+  b = i32_wrap_i64(r);
+  if (r != (s = g[11]:long@4) >> 32L) { fn_1808() }
+  b = b << 2;
+  if (eqz(b)) goto B_g;
+  if (eqz(b)) goto B_g;
+  memory_copy(i32_wrap_i64(s), i32_wrap_i64(q), b);
+  label B_g:
+  q = c[0]:long@4;
+  r = q >> 32L;
+  if (r != (s = g[13]:long@4) >> 32L) { fn_1808() }
+  if (q < 4294967296L) goto B_i;
+  b = i32_wrap_i64(r);
+  if (eqz(b)) goto B_i;
+  memory_copy(i32_wrap_i64(s), i32_wrap_i64(q), b);
+  label B_i:
+  a[0] =
+    {
+      if (eqz(g[10]:int)) {
+        g[15]:simd@4 = V128;
+        g[89]:byte = 0;
+        goto B_l;
+      }
+      let t0 = e.e;
+      t = e.d;
+      u = e.c;
+      v = e.b;
+      w = e.a;
+      g[89]:byte =
+        {
+          if (f.b & 1) {
+            f.a;
+            goto B_n;
+          }
+          i[12]:long@4 = (q = g[13]:long@4);
+          i[2]:long = q;
+          a = 0;
+          if (eqz(b = i[5]:int)) goto B_p;
+          c = d = i[4]:int;
+          if (b >= 4) {
+            c = d + (e = b & -4);
+            loop L_r {
+              x = 
+                x v128_or
+                i32x4_extend_low_i16x8_u(
+                  i16x8_extend_low_i8x16_u(
+                    SimdLoadLane(
+                      SimdLaneOp(
+                        y = 
+                          i32x4_extend_low_i16x8_u(i16x8_extend_low_i8x16_u(LoadZero(a + d)))) +
+                      126496,
+                      SimdLoadLane(
+                        SimdLaneOp(y) + 126496,
+                        SimdLoadLane(SimdLaneOp(y) + 126496, LoadSplat(SimdLaneOp(y) + 126496))))));
+              if ((a = a + 4) != e) continue L_r;
+            }
+            a = 
+              SimdLaneOp(
+                (x = x v128_or SimdShuffleOp(x, y)) v128_or SimdShuffleOp(x, x));
+            if (b == e) goto B_p;
+          }
+          b = b + d;
+          loop L_s {
+            a = a | (c[0]:ubyte + 126496)[0]:ubyte;
+            if ((c = c + 1) != b) continue L_s;
+          }
+          label B_p:
+          a & 255;
+          label B_n:
+        }
+      if (t0 & 1) {
+        g[18]:float = select_if(t, v, t > v);
+        g[17]:float = select_if(u, w, u > w);
+        g[16]:float = select_if(t, v, t < v);
+        g[15]:float = select_if(u, w, u < w);
+        goto B_l;
+      }
+      e = g[10]:int;
+      a = g[9]:int;
+      if ((b = g[14]:int) < 2) goto B_u;
+      if ((g[13]:int + b - 1)[0]:ubyte) goto B_u;
+      if (eqz(e)) goto B_a;
+      if (
+        (t = ((t = ((b = a + (e << 3)) - 8)[0]:float) - t) * (b - 4)[0]:float) !=
+        t) goto B_k;
+      e = e - 1;
+      label B_u:
+      i[15]:int = e;
+      i[14]:int = a;
+      i[1]:long = i[14]:long@4;
+      fn_458(i + 28, i + 8);
+      if (eqz(i[44]:ubyte & 1)) goto B_k;
+      g[15]:simd@4 = i[7]:simd@4;
+      label B_l:
+      AtomicRmw(g, 1);
+      g;
+      goto B_j;
+      label B_k:
+      0;
+      label B_j:
+    }
+  if (AtomicRmw(g, -1) == 1) {
+    fn_962(g + 4);
+    free(g);
+  }
+  g_a = i - -64;
+  return ;
+  label B_b:
+  fn_3586();
+  label B_a:
+  unreachable;
+}
+
+// Function 2123
+// Public source: SkScan::FillPath(SkPathRaw const&, SkRegion const&, SkBlitter*) | src/core/SkScan_Path.cpp | match: close
+function fn_2123(a:int, b:{ a:int, b:int, c:int, d:int, e:int }, c:int_ptr) { // func2123
+  var h:int_ptr;
+  var f:int;
+  var ea:float;
+  var ga:float;
+  var da:float;
+  var aa:double;
+  var fa:float;
+  var i:{ a:int, b:int, c:int, d:int }
+  var m:int;
+  var g:{ a:int, b:int, c:int, d:int }
+  var ba:long;
+  var ca:long;
+  var j:int;
+  var p:int_ptr;
+  var l:int_ptr;
+  var k:int;
+  var r:int_ptr;
+  var q:int;
+  var o:int_ptr;
+  var s:int_ptr;
+  var v:int;
+  var w:int;
+  var n:int_ptr;
+  var x:int_ptr;
+  var d:int = g_a - 768;
+  g_a = d;
+  if (b.e != -1) {
+    var e:int = d + 96;
+    e[0]:simd@4 = V128;
+    e[4]:int = -1;
+    var t:int = e;
+    d[13]:simd = V128;
+    e = {
+          e = b.c;
+          ba = i64_extend_i32_s(e) - i64_extend_i32_s(h = b.a);
+          if (ba <= 0L) goto B_d;
+          g = b.d;
+          ca = i64_extend_i32_s(g) - i64_extend_i32_s(f = b.b);
+          if (ca <= 0L) goto B_d;
+          if ((ba | ca) > 2147483647L) goto B_d;
+          if (g > 16383) goto B_d;
+          if (e > 16383) goto B_d;
+          if (h < -16383) goto B_d;
+          if (f < -16383) goto B_d;
+          r = b + 12;
+          l = b + 4;
+          p = b + 8;
+          b + 16;
+          goto B_c;
+          label B_d:
+          fn_2059(t, b, d + 208, 1);
+          if (d[28]:int == -1) goto B_b;
+          r = d + 108;
+          l = d + 100;
+          p = d + 104;
+          b = t;
+          d + 112;
+          label B_c:
+        }
+    d[10]:simd@8 = a[6]:simd@4;
+    h = {
+          da = d[20]:float;
+          if (eqz(da < (ea = d[22]:float))) goto B_f;
+          fa = d[21]:float;
+          if (eqz(fa < (ga = d[23]:float))) goto B_f;
+          if (eqz(ea <= 536870912.0f)) goto B_f;
+          if (eqz(da >= -536870912.0f)) goto B_f;
+          if (eqz(fa >= -536870912.0f)) goto B_f;
+          0;
+          if (ga <= 536870912.0f) goto B_e;
+          label B_f:
+          d[13]:simd = V128;
+          if (fn_329(d + 80, d + 208)) {
+            ga = d[23]:float;
+            ea = d[22]:float;
+            fa = d[21]:float;
+            da = d[20]:float;
+            1;
+            goto B_e;
+          }
+          d[10]:simd@8 = V128;
+          ga = 0.0f;
+          ea = 0.0f;
+          fa = 0.0f;
+          da = 0.0f;
+          1;
+          label B_e:
+        }
+    d[16]:int =
+      (g = 
+         i32_trunc_sat_f64_s(
+           select_if(aa = select_if(aa = ceil(f64_promote_f32(da) + -0.523438),
+                                    2147483647.0,
+                                    aa < 2147483647.0),
+                     -2147483647.0,
+                     aa > -2147483647.0)));
+    d[18]:int =
+      (f = 
+         i32_trunc_sat_f64_s(
+           select_if(aa = select_if(aa = floor(f64_promote_f32(ea) + 0.523438),
+                                    2147483647.0,
+                                    aa < 2147483647.0),
+                     -2147483647.0,
+                     aa > -2147483647.0)));
+    d[17]:int =
+      (i = 
+         i32_trunc_sat_f64_s(
+           select_if(aa = select_if(aa = ceil(f64_promote_f32(fa) + -0.523438),
+                                    2147483647.0,
+                                    aa < 2147483647.0),
+                     -2147483647.0,
+                     aa > -2147483647.0)));
+    d[19]:int =
+      (m = 
+         i32_trunc_sat_f64_s(
+           select_if(aa = select_if(aa = floor(f64_promote_f32(ga) + 0.523438),
+                                    2147483647.0,
+                                    aa < 2147483647.0),
+                     -2147483647.0,
+                     aa > -2147483647.0)));
+    ba = i64_extend_i32_s(f) - i64_extend_i32_s(g);
+    if (ba <= 0L) goto B_i;
+    ca = i64_extend_i32_s(m) - i64_extend_i32_s(i);
+    if (ca <= 0L) goto B_i;
+    if ((ba | ca) < 2147483648L) goto B_h;
+    label B_i:
+    if (eqz(a[40]:ubyte & 2)) goto B_b;
+    fn_3609(c, b);
+    goto B_b;
+    label B_h:
+    g = a[40]:ubyte;
+    d[1]:int = 913628;
+    d[2]:long@4 = 0L;
+    d[5]:simd@4 = V128;
+    d[10]:long@4 = 0L;
+    d[15]:int = b;
+    d[14]:int = 0;
+    d[9]:int = 913688;
+    var u:int = d + 36;
+    if (eqz(g & 2)) {
+      d[26]:simd@8 = V128;
+      if (eqz(fn_248(d + 208, b, d - -64))) goto B_k;
+    }
+    if (eqz(e[0]:int)) {
+      e = d[15]:int;
+      if (h) goto B_o;
+      h = e[0]:int;
+      g = d[18]:int;
+      ba = i64_extend_i32_s(g) - i64_extend_i32_s(f = d[16]:int);
+      if (ba <= 0L) goto B_p;
+      i = d[19]:int;
+      ca = i64_extend_i32_s(i) - i64_extend_i32_s(m = d[17]:int);
+      if (ca <= 0L) goto B_p;
+      if ((ba | ca) > 2147483647L) goto B_p;
+      if (i > (i = e[3]:int)) goto B_p;
+      k = e[2]:int;
+      if (k < g) goto B_p;
+      if (m < (j = e[1]:int)) goto B_p;
+      if (f < h) goto B_p;
+      ba = i64_extend_i32_s(k) - i64_extend_i32_s(h);
+      if (ba <= 0L) goto B_p;
+      ca = i64_extend_i32_s(i) - i64_extend_i32_s(j);
+      if (ca <= 0L) goto B_p;
+      if ((ba | ca) > 2147483647L) goto B_p;
+      d[15]:int = 0;
+      d[14]:int = c;
+      goto B_j;
+      label B_p:
+      if (f < h) goto B_o;
+      if (e[2]:int >= g) goto B_m;
+      label B_o:
+      d[4]:int = c;
+      d[5]:simd@4 = e[0]:simd@4;
+      d[14]:int = (c = d + 4);
+      goto B_j;
+    }
+    d[13]:int = b;
+    d[12]:int = c;
+    c = u;
+    label B_m:
+    d[14]:int = c;
+    goto B_j;
+    label B_k:
+    c = d[14]:int;
+    label B_j:
+    if (eqz(c)) goto B_q;
+    k = d[17]:int;
+    if (eqz(a[40]:ubyte & 2)) goto B_r;
+    d[52]:int = (e = b.a);
+    d[54]:int = (h = p[0]);
+    d[53]:int = (g = l[0]);
+    d[55]:int = k;
+    ba = i64_extend_i32_s(h) - i64_extend_i32_s(e);
+    if (ba <= 0L) goto B_r;
+    ca = i64_extend_i32_s(k) - i64_extend_i32_s(g);
+    if (ca <= 0L) goto B_r;
+    if ((ba | ca) > 2147483647L) goto B_r;
+    fn_2671(c, d + 208, b);
+    k = d[17]:int;
+    label B_r:
+    h = d[19]:int;
+    m = d[15]:int;
+    d[52]:int = 914416;
+    d[53]:int = 0;
+    e = d + 216;
+    e[3]:int = 0;
+    e[1]:long@4 = 0L;
+    e[0]:int = 4;
+    let t0, t1 = e, fn_375(d + 744, d + 232, 512, 512);
+    d[52]:int = 913964;
+    d[760]:byte = 1;
+    if (eqz(e = fn_5855(d + 208, a, select_if(b, 0, m)))) {
+      if (eqz(a[40]:ubyte & 2)) goto B_s;
+      if (
+        (ba = i64_extend_i32_s(g = p[0]) - i64_extend_i32_s(e = b.a)) <= 0L) goto B_s;
+      if (
+        (ca = i64_extend_i32_s(f = select_if(f = r[0], h, f < h)) -
+              i64_extend_i32_s(h = select_if(h = l[0], k, h > k))) <=
+        0L) goto B_s;
+      if ((ba | ca) > 2147483647L) goto B_s;
+      call_indirect(c, e, h, g - e, f - h, (c[0])[5]:int);
+      goto B_s;
+    }
+    f = d[53]:int;
+    d[44]:int = 913924;
+    d[36]:int = 913924;
+    if (e < 2) goto B_u;
+    g = 1;
+    fn_3592(64 - (clz(e - 2) << 1), f, e, 1138);
+    let t2 = (i = e - 1) & 1;
+    if (e != 2) {
+      q = i & -2;
+      j = 0;
+      loop L_w {
+        ((o = (i = f + (g << 2)) - 4)[0])[1]:int = (s = i.a);
+        s[2] = o[0];
+        i.a[1]:int = (o = i.b);
+        o[2] = i.a;
+        g = g + 2;
+        if ((j = j + 2) != q) continue L_w;
+      }
+    }
+    if (eqz(t2)) goto B_u;
+    (i = (g = f + (g << 2)) - 4).a[1]:int = (g = g.a);
+    g.c = i.a;
+    label B_u:
+    g = (f + (e << 2) - 4)[0]:int;
+    f = f[0]:int;
+    d[49]:int = -2147483647;
+    d[45]:int = f;
+    d[46]:long@4 = -9223372032559808512L;
+    f[2]:int = d + 176;
+    d[41]:int = 2147483647;
+    d[37]:int = 0;
+    d[38]:int = g;
+    g.b = d + 144;
+    g = l[0];
+    f = r[0];
+    d[29]:int = 914456;
+    d[30]:long@4 = 0L;
+    s = select_if(select_if(h, f, f > h), h, m);
+    j = select_if(select_if(k, g, g < k), k, m);
+    n = {
+          if (v = (h = a[40]:ubyte) & 2) {
+            d[32]:int = c;
+            d[33]:int = b.a;
+            d[34]:int = (w = p[0]);
+            k = 1139;
+            d + 116;
+            goto B_z;
+          }
+          if (e >= 2) { if (a[11]:int < 3) goto B_y }
+          w = p[0];
+          k = 0;
+          c;
+          label B_z:
+        }
+    o = select_if(1, -1, h & 1);
+    m = -2147483647;
+    loop L_ca {
+      h = d[45]:int;
+      if (v) { call_indirect(n, j, 1, k) }
+      q = 0;
+      l = 0;
+      if (j >= h[5]) {
+        loop L_fa {
+          l = select_if(l, e = (f = h)[3]:int + 32768 >> 16, o & q);
+          if ((q = q + f[29]:byte) & o) goto B_ga;
+          if ((e = e - l) <= 0) goto B_ga;
+          call_indirect(n, l, j, e, (n[0])[2]:int);
+          label B_ga:
+          h = f[1]:int;
+          if (j == f[6]:int) {
+            e = h;
+            if (f[30]:ubyte) {
+              if (call_indirect(f, (f[0]:int)[2]:int)) goto B_ja;
+              e = f[1]:int;
+            }
+            (g = f[2]:int).b = e;
+            e[2]:int = g;
+            goto B_ha;
+          }
+          f[3]:int = (e = f[4]:int + f[3]:int);
+          goto B_ia;
+          label B_ja:
+          e = f[3]:int;
+          label B_ia:
+          if (e >= m) {
+            m = e;
+            goto B_ha;
+          }
+          g = x = f[2]:int;
+          loop L_na {
+            if (g = (i = g).c) { if (i.d > e) continue L_na }
+          }
+          if (i.b == f) goto B_ha;
+          x[1] = (e = f[1]:int);
+          e[2]:int = x;
+          f[2]:int = i;
+          f[1]:int = (e = i.b);
+          e[2]:int = f;
+          i.b = f;
+          label B_ha:
+          if (h[5] <= j) continue L_fa;
+        }
+      }
+      if (eqz(o & q)) goto B_pa;
+      if ((e = w - l) <= 0) goto B_pa;
+      call_indirect(n, l, j, e, (n[0])[2]:int);
+      label B_pa:
+      if (v) { call_indirect(n, j, 0, k) }
+      if ((j = j + 1) >= s) goto B_x;
+      if (h[5] != j) goto B_ra;
+      if ((f = h[3]) >= (g = h[2]).d) goto B_ra;
+      loop L_sa {
+        if (g = (e = g)[2]:int) { if (e[3]:int > f) continue L_sa }
+      }
+      loop L_ua {
+        h = (g = h).b;
+        loop L_wa {
+          if ((e = (f = e)[1]:int) == g) goto B_va;
+          if (e[3]:int < g.d) continue L_wa;
+        }
+        (e = g.c)[1]:int = h;
+        h[2] = e;
+        g.c = f;
+        g.b = (e = f[1]:int);
+        e[2]:int = g;
+        f[1]:int = g;
+        label B_va:
+        e = g;
+        if (h[5] == j) continue L_ua;
+      }
+      label B_ra:
+      m = d[47]:int;
+      continue L_ca;
+    }
+    unreachable;
+    label B_y:
+    fn_5840(d[45]:int, c, j, s);
+    label B_x:
+    fn_410(d + 116);
+    label B_s:
+    d[52]:int = 914416;
+    fn_280(t1);
+    fn_264(t0);
+    if (eqz(a[40]:ubyte & 2)) goto B_q;
+    d[52]:int = (a = b.a);
+    d[54]:int = (e = p[0]);
+    d[53]:int = (h = d[19]:int);
+    d[55]:int = (g = r[0]);
+    ba = i64_extend_i32_s(e) - i64_extend_i32_s(a);
+    if (ba <= 0L) goto B_q;
+    ca = i64_extend_i32_s(g) - i64_extend_i32_s(h);
+    if (ca <= 0L) goto B_q;
+    if ((ba | ca) > 2147483647L) goto B_q;
+    fn_2671(c, d + 208, b);
+    label B_q:
+    fn_410(u);
+    fn_410(d + 4);
+    label B_b:
+    via_picture_recorder_finish_368(t);
+  }
+  g_a = d + 768;
+}
+
+// Function 2124
+// Public source: SkString::SkString(unsigned long) | src/core/SkString.cpp | match: close
+// Direct call path from pencil_image_encode_to_bytes
+function via_image_encode_to_bytes_2124(a:int_ptr, b:int):int { // func2124
+  a[0] = 0;
+  if (eqz(b)) {
+    a[0] = 1853300;
+    return a;
+  }
+  if (b > -10) goto B_b;
+  var c:{ a:int, b:int, c:byte } = b + 12;
+  if (c < b + 9) goto B_b;
+  c = allocate_or_abort_207(c & -4);
+  c.c = 0;
+  c.b = 1;
+  c.a = b;
+  (c + 8 + b)[0]:byte = 0;
+  b = a[0];
+  a[0] = c;
+  if (eqz(b)) goto B_c;
+  if (b == 1853300) goto B_c;
+  if (AtomicRmw(b, -1) != 1) goto B_c;
+  free(b);
+  label B_c:
+  return a;
+  label B_b:
+  fn_1138();
+  return unreachable;
+}
+
+// Function 2125
+// Public source: SkAAClip::setRegion(SkRegion const&) | src/core/SkAAClip.cpp | match: close
+function fn_2125(a:int, b:int) { // func2125
+  var i:int;
+  var m:int_ptr;
+  var f:int;
+  var d:int;
+  var j:int = g_a + -64;
+  g_a = j;
+  {
+    br_table[B_d, B_c, ..B_b](b[4]:int + 1)
+    label B_d:
+    b = a[4]:int;
+    if (eqz(b)) goto B_e;
+    if (AtomicRmw(b, 1) != 1) goto B_e;
+    free_if_nonzero_208(a[4]:int);
+    label B_e:
+    a[0]:simd@4 = V128;
+    a[4]:int = 0;
+    0;
+    goto B_a;
+    label B_c:
+    fn_3596(a, b);
+    goto B_a;
+    label B_b:
+    var k:int = b[1]:int;
+    var l:int = b[0]:int;
+    var c:int = j + 48;
+    c[3]:int = 0;
+    c[1]:long@4 = 0L;
+    c[0]:int = 8;
+    var h:int_ptr = c;
+    c = j + 32;
+    c[3]:int = 0;
+    c[1]:long@4 = 0L;
+    c[0]:int = 1;
+    var e:int_ptr = c;
+    fn_444(h, select_if(1024, c = b[3]:int - b[1]:int, c >= 1024));
+    fn_444(e, select_if(512, c = b[2]:int - b[0]:int, c >= 512) << 7);
+    var g:int = fn_2055(j + 4, b);
+    if (eqz(g[24]:ubyte)) {
+      c = 0;
+      loop L_g {
+        if (c >= (i = g[5]:int - k)) {
+          i = c;
+          goto B_h;
+        }
+        if (eqz(m)) goto B_j;
+        d = b[2]:int + f - b[0]:int;
+        if (d <= 0) goto B_j;
+        loop L_k {
+          fn_499(e, 2);
+          f = e[1] + e[3];
+          (f - 1)[0]:byte = 0;
+          (f - 2)[0]:byte = (f = select_if(255, d, d >= 255));
+          d = d - f;
+          if (d > 0) continue L_k;
+        }
+        label B_j:
+        if (c >= (d = g[3]:int - k)) goto B_l;
+        fn_238(h);
+        c = h[1] + (h[3] << 3);
+        (c - 8)[0]:int = d - 1;
+        (c - 4)[0]:int = e[3];
+        d = b[2]:int - b[0]:int;
+        if (d <= 0) goto B_l;
+        loop L_m {
+          fn_499(e, 2);
+          c = e[1] + e[3];
+          (c - 1)[0]:byte = 0;
+          (c - 2)[0]:byte = (c = select_if(255, d, d >= 255));
+          d = d - c;
+          if (d > 0) continue L_m;
+        }
+        label B_l:
+        fn_238(h);
+        c = h[1] + (h[3] << 3);
+        m = c - 8;
+        m[0] = i - 1;
+        (c - 4)[0]:int = e[3];
+        d = 0;
+        label B_h:
+        f = g[2]:int;
+        var n:int = f - l;
+        d = n - d;
+        if (d > 0) {
+          loop L_o {
+            fn_499(e, 2);
+            c = e[1] + e[3];
+            (c - 1)[0]:byte = 0;
+            (c - 2)[0]:byte = (c = select_if(255, d, d >= 255));
+            d = d - c;
+            if (d > 0) continue L_o;
+          }
+          f = g[2]:int;
+        }
+        c = g[4]:int - f;
+        d = c;
+        if (c > 0) {
+          loop L_q {
+            fn_499(e, 2);
+            f = e[1] + e[3];
+            (f - 1)[0]:byte = 255;
+            (f - 2)[0]:byte = (f = select_if(255, d, d >= 255));
+            d = d - f;
+            if (d > 0) continue L_q;
+          }
+        }
+        f = 0 - (d = c + n);
+        fn_1763(g);
+        c = i;
+        if (g[24]:ubyte != 1) continue L_g;
+      }
+    }
+    d = b[2]:int + f - b[0]:int;
+    if (d > 0) {
+      loop L_s {
+        fn_499(e, 2);
+        c = e[1] + e[3];
+        (c - 1)[0]:byte = 0;
+        (c - 2)[0]:byte = (c = select_if(255, d, d >= 255));
+        d = d - c;
+        if (d > 0) continue L_s;
+      }
+    }
+    i = h[3];
+    d = i << 3;
+    c = fn_313(d + (g = e[0] * e[3]) + 12, 2);
+    AtomicStore(c, 1);
+    c[2]:int = g;
+    c[1]:int = i;
+    i = c + 12;
+    g = h[3] * h[0];
+    if (g) { memory_copy(i, h[1], g) }
+    g = e[0] * e[3];
+    if (g) { memory_copy(d + i, e[1], g) }
+    i = a[4]:int;
+    if (eqz(i)) goto B_v;
+    if (AtomicRmw(i, 1) != 1) goto B_v;
+    free_if_nonzero_208(a[4]:int);
+    label B_v:
+    a[0]:simd@4 = V128;
+    a[4]:int = 0;
+    a[0]:simd@4 = b[0]:simd@4;
+    a[4]:int = c;
+    fn_264(e);
+    fn_264(h);
+    0;
+    label B_a:
+  }
+  g_a = j - -64;
+}
+

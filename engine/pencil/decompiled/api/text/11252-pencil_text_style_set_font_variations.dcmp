@@ -1,0 +1,147 @@
+// Function 11252
+// Exports: Yj = pencil_text_style_set_font_variations
+function pencil_text_style_set_font_variations(textStyle:int, axisTags:int, values:int, count:int) { // func11252
+  var g:{ a:ubyte, b:byte, c:byte, d:byte }
+  var f:{ a:int, b:float }
+  var i:int;
+  var j:int;
+  var k:long;
+  var e:int = g_a - 160;
+  g_a = e;
+  e[36]:long@4 = 68719476736L;
+  e[35]:int = (g = e + 76);
+  axisTags = {
+        if (count >= 0) {
+          g;
+          if (eqz(count)) goto B_a;
+          var h:int = e + 140;
+          if (count >= 9) {
+            if (count >= 536870912) {
+              fn_230();
+              f = e[36]:int;
+            }
+            e[6]:long = 536870911L;
+            e[10]:int = 8;
+            fn_220(e + 152, e + 40, count + f, 1.0);
+            e[4]:long = e[38]:long@4;
+            via_text_style_set_font_variations_6022(h, e + 32);
+            f = e[36]:int;
+          }
+          loop L_f {
+            g = axisTags + (j = i << 2);
+            g = ((g.b << 16 | g.a << 24) | g.c << 8) | g.d;
+            var l:float = (values + j)[0]:float;
+            if (f < e[37]:int >> 1) {
+              f = e[35]:int + (f << 3);
+              f.b = l;
+              f.a = g;
+              goto B_g;
+            }
+            if (f >= 536870911) {
+              fn_230();
+              f = e[36]:int;
+            }
+            e[6]:long = 536870911L;
+            e[10]:int = 8;
+            fn_220(e + 152, e + 40, f + 1, 1.5);
+            f = e[38]:int + (e[36]:int << 3);
+            f.b = l;
+            f.a = g;
+            e[5]:long = (k = e[19]:long);
+            e[3]:long = k;
+            via_text_style_set_font_variations_6022(h, e + 24);
+            label B_g:
+            e[36]:int = (f = e[36]:int + 1);
+            if (count != (i = i + 1)) continue L_f;
+          }
+          goto B_b;
+        }
+        fn_6025();
+        unreachable;
+        label B_b:
+        e[35]:int;
+        label B_a:
+      }
+  e[12]:int = f;
+  e[11]:int = axisTags;
+  e[10]:int = 0;
+  e[13]:simd@4 = V128;
+  e[68]:byte = 1;
+  if (eqz(e[68]:ubyte)) {
+    if (textStyle[272]:ubyte != 1) goto B_j;
+    axisTags = textStyle[65]:int;
+    if (axisTags) {
+      textStyle[66]:int = axisTags;
+      textStyle[67]:int;
+      free(axisTags);
+    }
+    axisTags = textStyle[61]:int;
+    if (axisTags) {
+      textStyle[62]:int = axisTags;
+      textStyle[63]:int;
+      free(axisTags);
+    }
+    textStyle[272]:byte = 0;
+    goto B_j;
+  }
+  if (textStyle[272]:ubyte == 1) {
+    axisTags = textStyle[65]:int;
+    if (axisTags) {
+      textStyle[66]:int = axisTags;
+      textStyle[67]:int;
+      free(axisTags);
+    }
+    axisTags = textStyle[61]:int;
+    if (axisTags) {
+      textStyle[62]:int = axisTags;
+      textStyle[63]:int;
+      free(axisTags);
+    }
+    textStyle[272]:byte = 0;
+  }
+  textStyle[60]:int = e[10]:int;
+  count = e[11]:int;
+  k = e[11]:long@4;
+  textStyle[63]:int = 0;
+  textStyle[61]:long@4 = 0L;
+  if (k >= 4294967296L) {
+    axisTags = i32_wrap_i64(k >> 32L) << 3;
+    if (axisTags < 0) goto B_r;
+    textStyle[62]:int = (values = allocate_or_abort_207(axisTags));
+    textStyle[61]:int = values;
+    textStyle[63]:int = (f = axisTags + values);
+    if (axisTags) { memory_copy(values, count, axisTags) }
+    textStyle[62]:int = f;
+  }
+  textStyle[64]:int = e[13]:int;
+  count = e[14]:int;
+  axisTags = e[15]:int;
+  textStyle[67]:int = 0;
+  textStyle[65]:long@4 = 0L;
+  if (axisTags) {
+    if (axisTags < 0) goto B_r;
+    textStyle[66]:int = (values = allocate_or_abort_207(axisTags = axisTags << 3));
+    textStyle[65]:int = values;
+    textStyle[67]:int = (f = axisTags + values);
+    if (axisTags) { memory_copy(values, count, axisTags) }
+    textStyle[66]:int = f;
+  }
+  goto B_q;
+  label B_r:
+  fn_225();
+  unreachable;
+  label B_q:
+  textStyle[272]:byte = 1;
+  label B_j:
+  if (eqz(select_if(0, e[36]:int, textStyle = e[35]:int))) {
+    if (e[148]:ubyte & 1) { free_if_nonzero_208(textStyle) }
+    g_a = e + 160;
+    return ;
+  }
+  e[2]:int = 106830;
+  e[1]:int = 407;
+  e[0]:int = 55937;
+  fn_231(125774, e);
+  unreachable;
+}
+

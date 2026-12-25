@@ -1,0 +1,56 @@
+// Function 1129
+// Initial table slot: 377
+function fn_1129(a:double):double { // func1129
+  var g:long;
+  var d:double;
+  var j:int;
+  var c:double;
+  var i:int = {
+                g = i64_reinterpret_f64(a);
+                if (g <= 4503599627370495L) {
+                  if (a == 0.0) { return -inf }
+                  if (g >= 0L) goto B_c;
+                  return (a - a) / 0.0;
+                }
+                if (g > 9218868437227405311L) goto B_a;
+                j = -1023;
+                var h:long = g >> 32L;
+                if (h != 1072693248L) {
+                  i32_wrap_i64(h);
+                  goto B_b;
+                }
+                1072693248;
+                if (i32_wrap_i64(g)) goto B_b;
+                return 0.0;
+                label B_c:
+                j = -1077;
+                g = i64_reinterpret_f64(a * 18014398509481984.0);
+                i32_wrap_i64(g >> 32L);
+                label B_b:
+              }
+  a = 
+    f64_reinterpret_i64(
+      (g & 4294967295L) |
+      i64_extend_i32_u(((i = i + 614242) & 1048575) + 1072079006) << 32L) +
+    -1.0;
+  var e:double = 
+    f64_reinterpret_i64(
+      i64_reinterpret_f64(a - (d = a * a * 0.5)) & -4294967296L);
+  var b:double = e * 1.442695;
+  var f:double = b + (c = f64_convert_i32_s(j + (i >> 20)));
+  a = 
+    f +
+    b + c - f +
+    ((a = 
+        (b = a / (a + 2.0)) *
+        (d +
+         (b = (c = b * b) * c) * (b * (b * 0.153138 + 0.222222) + 0.4) +
+         c * (b * (b * (b * 0.147982 + 0.181836) + 0.285714) + 0.666667)) +
+        a - e - d) +
+     e) *
+    0.0 +
+    a * 1.442695;
+  label B_a:
+  return a;
+}
+

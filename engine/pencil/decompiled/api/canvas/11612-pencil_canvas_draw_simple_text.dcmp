@@ -1,0 +1,230 @@
+// Function 11612
+// Exports: Ld = pencil_canvas_draw_simple_text
+function pencil_canvas_draw_simple_text(canvas:int, text:{ a:int, b:int, c:int, d:int }, byteLength:int_ptr, encoding:float_ptr, originX:float, originY:float, font:int, paint:int) { // func11612
+  var o:int;
+  var k:float_ptr;
+  var l:int;
+  var v:long;
+  var u:long;
+  var t:int;
+  var r:float_ptr;
+  var m:int_ptr = canvas;
+  var n:int = g_a - 32;
+  g_a = n;
+  if (byteLength) {
+    canvas = canvas[672]:int;
+    if (canvas >= (o = m[670])) {
+      canvas = allocate_or_abort_207(84);
+      memory_fill(canvas, 0, 84);
+      n[7]:int = canvas;
+      fn_311(m + 2676, n + 28);
+      canvas = n[7]:int;
+      n[7]:int = 0;
+      if (canvas) { fn_2022(canvas) }
+      o = m[670];
+      canvas = m[672];
+    }
+    if (canvas < 0) goto B_b;
+    if (canvas >= o) goto B_b;
+    var j:int = (m[669])[canvas]:int;
+    m[672] = canvas + 1;
+    n[6]:float = originY;
+    n[5]:float = originX;
+    n[1]:long = n[5]:long@4;
+    o = text;
+    originX = 0.0f;
+    originY = 0.0f;
+    var i:int = g_a - 320;
+    g_a = i;
+    text = {
+          l = {
+                if (encoding != 3) {
+                  i[5]:long = 0L;
+                  i[40]:long@4 = 0L;
+                  canvas = fn_1128(font, text, byteLength, encoding, i + 40);
+                  if (canvas <= 0) goto B_i;
+                  text = j[19]:int;
+                  l = text - (k = j[18]:int) >> 1;
+                  if (l < canvas) {
+                    fn_3434(j + 72, canvas - l);
+                    k = j[18]:int;
+                    text = j[19]:int;
+                    goto B_l;
+                  }
+                  if (canvas >= l) goto B_l;
+                  j[19]:int = (text = k + (canvas << 1));
+                  label B_l:
+                  i[16]:int = k;
+                  i[17]:int = text - k >> 1;
+                  i[4]:long = i[16]:long@4;
+                  fn_1128(font, o, byteLength, encoding, i + 32);
+                  j[19]:int - (o = j[18]:int) >> 1;
+                  goto B_j;
+                }
+                byteLength >> 1;
+                label B_j:
+              }
+          i[6]:simd@8 = V128;
+          if (l <= j[0]:int) goto B_f;
+          j[0]:int = l;
+          if (eqz(l)) goto B_h;
+          fn_277(l, 8);
+          goto B_g;
+          label B_i:
+          i[6]:simd@8 = V128;
+          o = 0;
+          if (j[0]:int >= 0) goto B_f;
+          j[0]:int = 0;
+          label B_h:
+          l = 0;
+          0;
+          label B_g:
+        }
+    canvas = j[1]:int;
+    j[1]:int = text;
+    if (eqz(canvas)) goto B_f;
+    free_if_nonzero_208(canvas);
+    label B_f:
+    if (j[2]:int >= 0) goto B_n;
+    canvas = j[3]:int;
+    j[2]:long@4 = 0L;
+    if (eqz(canvas)) goto B_n;
+    free_if_nonzero_208(canvas);
+    label B_n:
+    text = j[4]:int;
+    if (text != (canvas = j[5]:int)) {
+      loop L_p {
+        byteLength = (canvas - 20)[0]:int;
+        if (eqz(byteLength)) goto B_q;
+        if (AtomicRmw(byteLength, -1) != 1) goto B_q;
+        call_indirect(byteLength, (byteLength[0])[2]:int);
+        label B_q:
+        if (text != (canvas = canvas - 56)) continue L_p;
+      }
+    }
+    j[5]:int = text;
+    if (l) {
+      byteLength = j[1]:int;
+      k = 0;
+      canvas = i + 160;
+      via_canvas_draw_simple_text_1796(canvas, font, 0, 3);
+      var q:int = fn_980(i - -64, canvas);
+      i[38]:long =
+        (u = (v = i64_extend_i32_u(l) << 32L) | i64_extend_i32_u(o));
+      i[3]:long = u;
+      fn_1384(i + 312, q, i + 24);
+      var p:int = i[79]:int;
+      if (eqz(p)) goto B_s;
+      encoding = i[78]:int;
+      let t0 = p - 1 & 1073741823;
+      if (eqz(t = p & 3)) {
+        canvas = byteLength;
+        text = encoding;
+        goto B_t;
+      }
+      canvas = byteLength;
+      text = encoding;
+      loop L_v {
+        r = text.a;
+        canvas[1]:float = originY;
+        canvas[0]:float = originX;
+        text = text + 4;
+        canvas = canvas + 8;
+        originY = originY + r[6];
+        originX = originX + r[5];
+        if ((k = k + 1) != t) continue L_v;
+      }
+      label B_t:
+      if (t0 < 3) goto B_s;
+      p = encoding + (p << 2);
+      loop L_w {
+        encoding = text.a;
+        canvas[1]:float = originY;
+        canvas[0]:float = originX;
+        k = text.b;
+        var w:float = encoding[5];
+        canvas[3]:float = (originY = originY + encoding[6]);
+        canvas[2]:float = (originX = originX + w);
+        encoding = text.c;
+        w = k[5];
+        canvas[5]:float = (originY = originY + k[6]);
+        canvas[4]:float = (originX = originX + w);
+        k = text.d;
+        w = encoding[5];
+        canvas[7]:float = (originY = originY + encoding[6]);
+        canvas[6]:float = (originX = originX + w);
+        canvas = canvas + 32;
+        originY = originY + k[6];
+        originX = originX + k[5];
+        text = text + 16;
+        if (text != p) continue L_w;
+      }
+      label B_s:
+      fn_871(q);
+      fn_422(i + 160);
+      i[37]:long = u;
+      i[38]:long = v | i64_extend_i32_u(byteLength);
+      i[39]:long = 0L;
+      i[8]:long = 0L;
+      i[20]:long = 0L;
+      j[5]:int =
+        {
+          if ((canvas = j[5]:int) < j[6]:int) {
+            u = i[39]:long;
+            v = i[8]:long;
+            canvas[7]:long@4 = i[20]:long;
+            canvas[5]:long@4 = v;
+            canvas[3]:long@4 = u;
+            canvas[2]:int = l;
+            canvas[1]:int = byteLength;
+            canvas[0]:int = o;
+            if (text = font[0]:int) { AtomicRmw(text, 1) }
+            canvas[9]:int = text;
+            canvas[10]:long@4 = font[1]:long@4;
+            canvas[47]:long@1 = font[11]:long@1;
+            canvas + 56;
+            goto B_x;
+          }
+          via_canvas_draw_simple_text_5487(j + 16, font, i + 304, i + 296, i + 312, i - -64, i + 160);
+          label B_x:
+        }
+      i[48]:int = (canvas = j[4]:int)[8]:int;
+      i[22]:simd@8 = canvas[4]:simd@4;
+      i[20]:simd@8 = canvas[0]:simd@4;
+      text = canvas[9]:int;
+      if (text) { AtomicRmw(text, 1) }
+      i[49]:int = text;
+      i[207]:long@1 = canvas[47]:long@1;
+      u = canvas[10]:long@4;
+      i[4]:int = i[42]:int;
+      i[25]:long = u;
+      i[1]:long = i[20]:long;
+      fn_5488(i + 48, i + 196, paint, i + 8, i[47]:int, i[48]:int);
+      canvas = i[49]:int;
+      if (eqz(canvas)) goto B_ba;
+      if (AtomicRmw(canvas, -1) != 1) goto B_ba;
+      call_indirect(canvas, (canvas[0]:int)[2]:int);
+      label B_ba:
+      text = j[5]:int;
+    }
+    u = n[2]:long@4;
+    j[9]:int = 0;
+    j[7]:int = (canvas = j[4]:int);
+    j[8]:int = (text - canvas) / 56;
+    var x:simd = i[6]:simd@8;
+    j[14]:long@4 = u;
+    j[68]:byte = 1;
+    j[10]:simd@4 = x;
+    j[16]:int = j;
+    g_a = i + 320;
+    canvas = j + 28;
+    if (canvas[1]:int) { call_indirect(m, canvas, paint, (m[0])[32]:int) }
+    m[672] = m[672] - 1;
+  }
+  g_a = n + 32;
+  goto B_a;
+  label B_b:
+  unreachable;
+  label B_a:
+}
+

@@ -1,0 +1,79 @@
+// Function 11271
+// Exports: yj = pencil_text_blob_make_from_rsxform
+function pencil_text_blob_make_from_rsxform(a:int, b:int, c:int, d:int, e:int, f:int):int { // func11271
+  var g:int = g_a - 32;
+  g_a = g;
+  if (eqz(c)) {
+    if (eqz(d)) goto B_a;
+    fn_631();
+    unreachable;
+  }
+  if (d < 268435455) goto B_a;
+  fn_613();
+  unreachable;
+  label B_a:
+  g[6]:int = d;
+  g[5]:int = c;
+  g[1]:long = g[5]:long@4;
+  d = 0;
+  c = g_a - 112;
+  g_a = c;
+  c[3]:long = 0L;
+  c[10]:long@4 = 0L;
+  var h:int = fn_1128(e, a, b, f, c + 24);
+  if (h - 1 >= g[3]:int) {
+    g[7]:int = 0;
+    goto B_c;
+  }
+  c[7]:simd@8 = V128;
+  c[72]:byte = 0;
+  c[19]:int = 0;
+  c[5]:simd@8 = V128;
+  c[2]:long = 0L;
+  c[24]:long@4 = 0L;
+  fn_1226(c + 40, e, 3, h, 0, c + 16, 0);
+  c[9]:int = h;
+  c[8]:int = c[20]:int;
+  c[1]:long = c[8]:long@4;
+  var i:int = c[21]:int;
+  fn_1128(e, a, b, f, c + 8);
+  a = h << 4;
+  if (a) { memory_copy(i, g[2]:int, a) }
+  if (c[17]:int) {
+    if (c[72]:ubyte == 1) {
+      a = c[10]:int + c[19]:int;
+      if (eqz(a[32]:ubyte & 3)) {
+        fn_1371(c + 96, a);
+        goto B_h;
+      }
+      fn_1535(c + 96, a);
+      label B_h:
+      fn_338(c + 52, c + 96);
+      c[72]:byte = 0;
+    }
+    d = c[10]:int;
+    a = d + c[19]:int;
+    a[8]:int = a[8]:int | 4;
+    c[10]:int = 0;
+    d[0]:int = 1;
+    d[1]:simd@4 = c[13]:simd@4;
+    loop L_j {
+      a = AtomicRmw(928840, 1);
+      if (eqz(a)) continue L_j;
+    }
+    d[6]:long@4 = 0L;
+    d[5]:int = a;
+    c[13]:simd@4 = V128;
+    c[17]:int = 0;
+    c[11]:long@4 = 0L;
+    c[19]:int = 0;
+  }
+  g[7]:int = d;
+  fn_1536(c + 40);
+  label B_c:
+  g_a = c + 112;
+  let t0 = g[7]:int;
+  g_a = g + 32;
+  return t0;
+}
+

@@ -1,0 +1,51 @@
+{
+  "name": "opencanvas",
+  "productName": "OpenCanvas",
+  "version": "2.0.6",
+  "private": true,
+  "description": "OpenCanvas desktop app",
+  "author": "OpenCanvas",
+  "scripts": {
+    "stage": "node build.mjs --stage",
+    "dist": "node build.mjs",
+    "stage:source": "node build-source.mjs --stage",
+    "dist:source": "node build-source.mjs"
+  },
+  "devDependencies": {
+    "@electron/asar": "^4.0.0",
+    "electron": "44.9.3",
+    "electron-builder": "^26.0.12",
+    "rcedit": "^4.0.1"
+  },
+  "build": {
+    "appId": "app.opencanvas.desktop",
+    "productName": "OpenCanvas",
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "icon": "../backend/desktop/assets/icon.ico",
+      "target": [
+        "nsis",
+        "zip"
+      ]
+    },
+    "artifactName": "OpenCanvas-${version}-win-x64.${ext}",
+    "publish": null,
+    "fileAssociations": [
+      {
+        "ext": "pen",
+        "name": "OpenCanvas document",
+        "description": "OpenCanvas document",
+        "icon": "../backend/desktop/assets/icon.ico"
+      }
+    ],
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "../backend/desktop/assets/icon.ico",
+      "uninstallerIcon": "../backend/desktop/assets/icon.ico"
+    }
+  }
+}

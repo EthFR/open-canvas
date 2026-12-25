@@ -1,0 +1,350 @@
+// Function 3290
+// Public source: SkResourceCache::checkMessages() | src/core/SkResourceCache.cpp | match: likely
+function fn_3290(a:int_ptr) { // func3290
+  var b:int = g_a - 16;
+  g_a = b;
+  b[1]:long@4 = 0L;
+  var c:int = a + 48;
+  b[3]:int = 1;
+  if (AtomicRmw(a, 1) <= 0) { fn_253(c) }
+  fn_5125(a + 36, b + 4);
+  if (AtomicRmw(c, 1) < 0) { fn_255(c, 1) }
+  c = 0;
+  if (b[2]:int > 0) {
+    loop L_d {
+      call_indirect(a, (b[1]:int)[c]:long, (a[0])[11]:int);
+      c = c + 1;
+      if (c < b[2]:int) continue L_d;
+    }
+  }
+  if (b[12]:ubyte & 1) { free_if_nonzero_208(b[1]:int) }
+  g_a = b + 16;
+}
+
+// Function 3291
+// Public source: SkResourceCache::~SkResourceCache() | src/core/SkResourceCache.cpp | match: exact
+// Initial table slot: 3660
+function fn_3291(a:int_ptr):int { // func3291
+  var m:int;
+  var f:int;
+  var g:int;
+  var o:int_ptr;
+  var p:int_ptr;
+  var h:int_ptr;
+  a[0] = 942848;
+  var b:{ a:int, b:int } = a[1];
+  if (b) {
+    loop L_b {
+      let t0 = b.b;
+      call_indirect(b, b.a[1]:int);
+      b = t0;
+      if (b) continue L_b;
+    }
+  }
+  var e:int_ptr = a[3];
+  if (e) {
+    var d:int = e[2];
+    e[2] = 0;
+    if (d) {
+      h = d - 4;
+      var c:int_ptr = h[0];
+      if (eqz(c)) goto B_e;
+      b = d + (c << 3);
+      c = c - 1 & 536870911;
+      if (c >= 3) {
+        var i:int = b - 32;
+        var j:int = b - 24;
+        var k:int = b - 16;
+        var l:int = b - 8;
+        b = b - ((f = (m = c + 1) & 1073741820) << 3);
+        loop L_g {
+          var n:int_ptr = i - (c = g << 3);
+          var q:simd = 
+            SimdLoadLane(
+              n,
+              SimdLoadLane(o = j - c, SimdLoadLane(p = k - c, LoadZero(c = l - c)))) i32x4_ne
+            V128;
+          if (SimdLaneOp(q) & 1) { c[0] = 0 }
+          if (SimdLaneOp(q) & 1) { p[0] = 0 }
+          if (SimdLaneOp(q) & 1) { o[0] = 0 }
+          if (SimdLaneOp(q) & 1) { n[0] = 0 }
+          g = g + 4;
+          if (g != f) continue L_g;
+        }
+        if (f == m) goto B_e;
+      }
+      loop L_l {
+        b = b - 8;
+        if (b.a) { b.a = 0 }
+        if (b != d) continue L_l;
+      }
+      label B_e:
+      free(h);
+    }
+    free(e);
+  }
+  fn_5127(a + 36);
+  return a;
+}
+
+// Function 3292
+// Public source: SkCanvas::drawArc(SkRect const&, float, float, bool, SkPaint const&) | src/core/SkCanvas.cpp | match: exact
+// Inferred from instructions and callers
+// Direct callers in the API: pencil_canvas_draw_arc
+function canvas_dispatch_nonempty_arc_3292(canvas:int_ptr, bounds:{ a:float, b:float, c:float, d:float }, startAngle:float, sweepAngle:float, useCenter:int, paint:int) { // func3292
+  if (sweepAngle == 0.0f) goto B_a;
+  if (eqz(bounds.a < bounds.c)) goto B_a;
+  if (eqz(bounds.b < bounds.d)) goto B_a;
+  call_indirect(canvas, bounds, startAngle, sweepAngle, useCenter, paint, (canvas[0])[28]:int);
+  label B_a:
+}
+
+// Function 3293
+// Public source: SkCachedData::~SkCachedData() | src/core/SkCachedData.cpp | match: exact
+// Initial table slot: 75
+function fn_3293(a:int):int { // func3293
+  var b:long_ptr = g_a - 16;
+  g_a = b;
+  a[0]:int = 909544;
+  var c:int = a[20]:ubyte;
+  if (c != 255) {
+    b[1] = d_KLMNO[2]:long;
+    call_indirect(b + 7, a + 16, (b + 8)[c]:int);
+  }
+  a[20]:byte = 255;
+  fn_339(a + 4);
+  g_a = b + 16;
+  return a;
+}
+
+// Function 3294
+// Public source: SkCanvas::experimental_DrawEdgeAAImageSet(SkCanvas::ImageSetEntry const*, int, SkPoint const*, SkMatrix const*, SkSamplingOptions const&, SkPaint const*, SkCanvas::SrcRectConstraint) | src/core/SkCanvas.cpp | match: exact
+function fn_3294(a:int_ptr, b:int, c:int, d:int, e:int, f:int, g:int_ptr, h:int) { // func3294
+  var i:int = g_a - 16;
+  g_a = i;
+  if (eqz(g)) goto B_b;
+  if (eqz(g[4])) {
+    if (c != 1) goto B_b;
+    if (g[2]) goto B_c;
+    goto B_b;
+  }
+  if (c != 1) goto B_b;
+  label B_c:
+  var j:int = b[9]:int;
+  if (eqz(if (j < 0) {
+            1
+          } else {
+            var k:int = e + j * 40;
+            j = k[9]:int;
+            if (j & 128) { k[9]:int = (j = fn_252(k)) }
+            if (j & 12) goto B_b;
+            k = e + (j = b[9]:int) * 40;
+            if (eqz(k[0]:float > 0.0f)) goto B_b;
+            k[4]:float > 0.0f;
+          })) goto B_b;
+  if (b[48]:ubyte & 1) goto B_b;
+  i[0]:simd@8 = b[5]:simd@4;
+  if (j >= 0) { fn_259(e + j * 40, i, i) }
+  c = b[0]:int;
+  if (eqz(c)) goto B_a;
+  var m:float = i[3]:float - i[1]:float;
+  if (eqz(m > 0.0f)) goto B_a;
+  var l:float = i[2]:float - i[0]:float;
+  if (eqz(l > 0.0f)) goto B_a;
+  l = (l - l) * m;
+  if (l != l) goto B_a;
+  m = b[4]:float - b[2]:float;
+  if (eqz(m > 0.0f)) goto B_a;
+  l = b[3]:float - b[1]:float;
+  if (eqz(l > 0.0f)) goto B_a;
+  l = (l - l) * m;
+  if (l != l) goto B_a;
+  call_indirect(a, c, b + 4, i, f, g, h, (a[0])[36]:int);
+  goto B_a;
+  label B_b:
+  call_indirect(a, b, c, d, e, f, g, h, (a[0])[39]:int);
+  label B_a:
+  g_a = i + 16;
+}
+
+// Function 3295
+// Public source: SkCanvas::drawAtlas(SkImage const*, SkSpan<SkRSXform const, 4294967295ul>, SkSpan<SkRect const, 4294967295ul>, SkSpan<unsigned int const, 4294967295ul>, SkBlendMode, SkSamplingOptions const&, SkRect const*, SkPaint const*) | src/core/SkCanvas.cpp | match: exact
+// Direct callers in the API: pencil_canvas_draw_atlas
+function fn_3295(a:int_ptr, b:int, c:{ a:int, b:int }, d:{ a:int, b:int }, e:{ a:int, b:int }, f:int, g:int, h:int, i:int) { // func3295
+  var j:int;
+  if (eqz(b)) goto B_a;
+  var k:int = d.b;
+  k = select_if(k, j = c.b, j > k);
+  j = e.b;
+  if (eqz(select_if(j, 0, j < k))) {
+    j = k;
+    if (eqz(j)) goto B_a;
+  }
+  call_indirect(a, b, c.a, d.a, e.a, j, f, g, h, i, (a[0])[38]:int);
+  label B_a:
+}
+
+// Function 3296
+// Public source: SkCanvas::drawOval(SkRect const&, SkPaint const&) | src/core/SkCanvas.cpp | match: exact
+// Direct callers in the API: pencil_canvas_draw_oval
+function fn_3296(a:int_ptr, b:{ a:float, b:float, c:float, d:float }, c:int) { // func3296
+  var g:float;
+  var h:float;
+  var d:{ a:float, b:float, c:float, d:float } = g_a - 16;
+  g_a = d;
+  var e:float = b.a;
+  var f:float = b.c;
+  d.d = select_if(g = b.d, h = b.b, g > h);
+  d.c = select_if(f, e, e < f);
+  d.b = select_if(g, h, g < h);
+  d.a = select_if(f, e, e > f);
+  call_indirect(a, d, c, (a[0])[27]:int);
+  g_a = d + 16;
+}
+
+// Function 3297
+// Public source: SkCanvas::drawDRRect(SkRRect const&, SkRRect const&, SkPaint const&) | src/core/SkCanvas.cpp | match: exact
+// Direct callers in the API: pencil_canvas_draw_drrect
+function fn_3297(a:int_ptr, b:int, c:int, d:int) { // func3297
+  var f:float;
+  var h:float;
+  if (eqz(b[12]:int)) goto B_a;
+  if (eqz(c[12]:int)) {
+    call_indirect(a, b, d, (a[0])[25]:int);
+    return ;
+  }
+  var e:float = c[0]:float;
+  if (eqz(e < (f = c[2]:float))) goto B_a;
+  var g:float = c[1]:float;
+  if (eqz(g < (h = c[3]:float))) goto B_a;
+  if (eqz(f <= (f = b[2]:float))) goto B_a;
+  if (eqz(e >= (e = b[0]:float))) goto B_a;
+  if (eqz(e < f)) goto B_a;
+  e = b[1]:float;
+  if (eqz(e < (f = b[3]:float))) goto B_a;
+  if (eqz(e <= g)) goto B_a;
+  if (eqz(f >= h)) goto B_a;
+  call_indirect(a, b, c, d, (a[0])[26]:int);
+  label B_a:
+}
+
+// Function 3298
+// Public source: SkCanvas::onClipRegion(SkRegion const&, SkClipOp) | src/core/SkCanvas.cpp | match: exact
+// Initial table slot: 3611
+function fn_3298(a:int, b:int_ptr, c:int) { // func3298
+  var d:{ a:simd, b:simd, c:simd } = g_a - 48;
+  g_a = d;
+  var e:int_ptr = (a[649]:int)[1]:int;
+  call_indirect(e, b, c, (e[0])[10]:int);
+  b = (a[649]:int)[1]:int;
+  if (call_indirect(b, (b[0])[13]:int)) {
+    d.a = V128;
+    goto B_a;
+  }
+  call_indirect(d + 16, b, (b[0])[4]:int);
+  d.c = f32x4_convert_i32x4_s(d.b);
+  fn_699(d, b + 108, d + 32);
+  d.a = d.a f32x4_add V128;
+  label B_a:
+  a[663]:simd@4 = d.a;
+  g_a = d + 48;
+}
+
+// Function 3299
+// Initial table slot: 3610
+function fn_3299(a:int, b:int, c:int_ptr) { // func3299
+  var d:int = g_a + -64;
+  g_a = d;
+  var g:int = (a[649]:int)[1]:int;
+  b = b[0]:int;
+  if (b) { AtomicRmw(b, 1) }
+  d[3]:int = b;
+  var e:int_ptr = g_a - 16;
+  g_a = e;
+  var h:int = d[3]:int;
+  var f:int_ptr = g_a - 16;
+  g_a = f;
+  b = allocate_or_abort_207(52);
+  AtomicRmw(h, 1);
+  f[3] = h;
+  b[1]:int = 1;
+  b[0]:int = 939912;
+  b[0]:int = 912696;
+  h = f[3];
+  f[3] = 0;
+  b[2]:int = h;
+  b[3]:long@4 = g[59]:long@4;
+  b[5]:simd@4 = g[61]:simd@4;
+  b[9]:simd@4 = g[65]:simd@4;
+  e[3] = b;
+  b = f[3];
+  if (eqz(b)) goto B_b;
+  if (AtomicRmw(b, -1) != 1) goto B_b;
+  call_indirect(b, (b[0]:int)[2]:int);
+  label B_b:
+  g_a = f + 16;
+  f = e[3];
+  e[3] = 0;
+  b = d[3]:int;
+  d[3]:int = f;
+  if (eqz(b)) goto B_c;
+  if (AtomicRmw(b, -1) == 1) { call_indirect(b, (b[0]:int)[2]:int) }
+  b = e[3];
+  if (eqz(b)) goto B_c;
+  if (AtomicRmw(b, -1) != 1) goto B_c;
+  call_indirect(b, (b[0]:int)[2]:int);
+  label B_c:
+  b = d[3]:int;
+  if (eqz(c)) {
+    c = g_a - 16;
+    g_a = c;
+    f = c + 12;
+    fn_2029(f, -1, 7);
+    fn_3621(e + 8, b, f);
+    b = c[3];
+    if (eqz(b)) goto B_f;
+    if (AtomicRmw(b, -1) != 1) goto B_f;
+    call_indirect(b, (b[0]:int)[2]:int);
+    label B_f:
+    g_a = c + 16;
+    c = e[2];
+    e[2] = 0;
+    b = d[3]:int;
+    d[3]:int = c;
+    if (eqz(b)) goto B_g;
+    if (AtomicRmw(b, -1) == 1) { call_indirect(b, (b[0]:int)[2]:int) }
+    b = e[2];
+    if (eqz(b)) goto B_g;
+    if (AtomicRmw(b, -1) != 1) goto B_g;
+    call_indirect(b, (b[0]:int)[2]:int);
+    label B_g:
+    b = d[3]:int;
+  }
+  d[3]:int = 0;
+  e[1] = b;
+  call_indirect(g, e + 4, (g[0]:int)[64]:int);
+  b = e[1];
+  if (eqz(b)) goto B_i;
+  if (AtomicRmw(b, -1) != 1) goto B_i;
+  call_indirect(b, (b[0]:int)[2]:int);
+  label B_i:
+  g_a = e + 16;
+  b = d[3]:int;
+  if (eqz(b)) goto B_j;
+  if (AtomicRmw(b, -1) != 1) goto B_j;
+  call_indirect(b, (b[0]:int)[2]:int);
+  label B_j:
+  b = (a[649]:int)[1]:int;
+  if (call_indirect(b, (b[0]:int)[13]:int)) {
+    d[1]:simd = V128;
+    goto B_k;
+  }
+  call_indirect(d + 32, b, (b[0]:int)[4]:int);
+  d[3]:simd = f32x4_convert_i32x4_s(d[2]:simd);
+  fn_699(d + 16, b + 108, d + 48);
+  d[1]:simd = d[1]:simd f32x4_add V128;
+  label B_k:
+  a[663]:simd@4 = d[1]:simd;
+  g_a = d - -64;
+}
+

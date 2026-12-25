@@ -1,0 +1,48 @@
+// Function 11456
+// Exports: qg = pencil_paragraph_get_unresolved_codepoints
+function pencil_paragraph_get_unresolved_codepoints(a:int_ptr, b:int_ptr):int { // func11456
+  var g:int;
+  var d:int;
+  var f:int;
+  var c:int_ptr = g_a - 32;
+  g_a = c;
+  call_indirect(c + 12, a, (a[0])[13]:int);
+  f = c[6];
+  if (f) {
+    d = malloc(f << 2);
+    a = c[5];
+    if (eqz(a)) goto B_b;
+    var e:int_ptr = a;
+    loop L_e {
+      d[g]:int = e[2];
+      g = g + 1;
+      e = e[0];
+      if (e) continue L_e;
+    }
+    b[0] = d;
+    goto B_c;
+  }
+  a = c[5];
+  b[0] = 0;
+  if (eqz(a)) goto B_a;
+  label B_c:
+  loop L_f {
+    let t0 = a[0];
+    free(a);
+    a = t0;
+    if (a) continue L_f;
+  }
+  goto B_a;
+  label B_b:
+  b[0] = d;
+  label B_a:
+  a = c[3];
+  c[3] = 0;
+  if (a) {
+    c[4];
+    free(a);
+  }
+  g_a = c + 32;
+  return f;
+}
+

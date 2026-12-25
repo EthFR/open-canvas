@@ -1,0 +1,82 @@
+// Function 11589
+// Exports: Id = pencil_canvas_write_pixels
+function pencil_canvas_write_pixels(canvas:int_ptr, pixels:int, rowBytes:int, width:int, height:int, colorType:int, alphaType:int, colorSpace:int, dstX:int, dstY:int):int { // func11589
+  var k:int_ptr = g_a - 32;
+  g_a = k;
+  br_table[B_g, B_f, B_e, B_d, B_c, ..B_b](colorSpace)
+  label B_g:
+  fn_414(k + 8);
+  goto B_a;
+  label B_f:
+  fn_909(k + 8);
+  goto B_a;
+  label B_e:
+  fn_509(k + 8, 892920, 892948);
+  goto B_a;
+  label B_d:
+  fn_509(k + 8, 892920, 892984);
+  goto B_a;
+  label B_c:
+  k[2] = 0;
+  goto B_a;
+  label B_b:
+  fn_414(k + 8);
+  label B_a:
+  fn_752(k + 12, width, height, colorType, alphaType, k + 8);
+  width = k[2];
+  if (eqz(width)) goto B_h;
+  width[0]:int = (height = width[0]:int) - 1;
+  if (height != 1) goto B_h;
+  width[0]:int = 1;
+  free(width);
+  label B_h:
+  alphaType = 0;
+  width = g_a - 48;
+  g_a = width;
+  height = canvas[650];
+  colorType = k + 12;
+  var l:long = colorType[3]:int;
+  var m:long = colorType[4]:int;
+  width[9]:int = dstY;
+  width[8]:int = dstX;
+  width[11]:int =
+    select_if(
+      -2147483647L,
+      m = 
+        select_if(2147483647L, m = m + i64_extend_i32_s(dstY), m >= 2147483647L),
+      m <= -2147483647L);
+  width[10]:int =
+    select_if(
+      -2147483647L,
+      l = 
+        select_if(2147483647L, l = l + i64_extend_i32_s(dstX), l >= 2147483647L),
+      l <= -2147483647L);
+  width[1]:long@4 = 0L;
+  width[3]:int = height[5]:int;
+  width[4]:int = height[6]:int;
+  colorSpace = width + 32;
+  if (eqz(fn_248(colorSpace, colorSpace, width + 4))) goto B_i;
+  canvas = canvas[657];
+  if (canvas) {
+    if (
+      eqz(fn_510(canvas,
+                 i32_wrap_i64(l = height[5]:long@4) != width[10]:int - width[8]:int |
+                 i32_wrap_i64(l >> 32L) != width[11]:int - width[9]:int))) goto B_i
+  }
+  width[2]:int = rowBytes;
+  width[1]:int = pixels;
+  canvas = colorType[0]:int;
+  if (canvas) { AtomicRmw(canvas, 1) }
+  pixels = width + 12;
+  pixels[0]:int = canvas;
+  pixels[1]:long@4 = colorType[1]:long@4;
+  width[6]:long@4 = colorType[3]:long@4;
+  alphaType = call_indirect(height, width + 4, dstX, dstY, (height[0]:int)[61]:int);
+  fn_211(pixels);
+  label B_i:
+  g_a = width + 48;
+  fn_211(colorType);
+  g_a = k + 32;
+  return alphaType;
+}
+

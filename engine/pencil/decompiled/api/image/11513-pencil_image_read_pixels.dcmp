@@ -1,0 +1,55 @@
+// Function 11513
+// Exports: hf = pencil_image_read_pixels
+function pencil_image_read_pixels(image:int_ptr, x:int, y:int, width:int_ptr, height:int, colorType:int, alphaType:int, colorSpace:int, sizeOut:int_ptr):int { // func11513
+  var j:int_ptr = g_a - 32;
+  g_a = j;
+  if (colorType >= 30) { unreachable }
+  var k:int = ((colorType << 2) + 129996)[0]:int;
+  if (eqz(k)) {
+    colorType = 0;
+    goto B_b;
+  }
+  var l:int = width * k;
+  var m:int = l * height;
+  k = malloc(m);
+  br_table[B_j, B_i, B_h, B_g, B_f, ..B_e](colorSpace)
+  label B_j:
+  fn_414(j + 8);
+  goto B_d;
+  label B_i:
+  fn_909(j + 8);
+  goto B_d;
+  label B_h:
+  fn_509(j + 8, 893120, 893148);
+  goto B_d;
+  label B_g:
+  fn_509(j + 8, 893120, 893184);
+  goto B_d;
+  label B_f:
+  j[2] = 0;
+  goto B_d;
+  label B_e:
+  fn_414(j + 8);
+  label B_d:
+  fn_752(j + 12, width, height, colorType, alphaType, j + 8);
+  width = j[2];
+  if (eqz(width)) goto B_k;
+  width[0] = (height = width[0]) - 1;
+  if (height != 1) goto B_k;
+  width[0] = 1;
+  free(width);
+  label B_k:
+  colorType = 0;
+  if (eqz(call_indirect(image, 0, j + 12, k, l, x, y, 0, (image[0])[12]:int))) {
+    free(k);
+    goto B_l;
+  }
+  sizeOut[0] = m;
+  colorType = k;
+  label B_l:
+  fn_211(j + 12);
+  label B_b:
+  g_a = j + 32;
+  return colorType;
+}
+

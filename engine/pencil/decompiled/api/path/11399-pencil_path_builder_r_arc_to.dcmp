@@ -1,0 +1,37 @@
+// Function 11399
+// Exports: $g = pencil_path_builder_r_arc_to
+function pencil_path_builder_r_arc_to(builder:int_ptr, radiusX:float, radiusY:float, rotation:float, largeArc:int, sweep:int, deltaX:float, deltaY:float) { // func11399
+  var m:long;
+  var i:int = g_a - 32;
+  g_a = i;
+  i[7]:float = radiusY;
+  i[6]:float = radiusX;
+  i[5]:float = deltaY;
+  i[4]:float = deltaX;
+  i[1]:long = i[6]:long@4;
+  i[0]:long = i[4]:long@4;
+  var j:int = eqz(largeArc);
+  var k:int = sweep != 0;
+  largeArc = g_a - 32;
+  g_a = largeArc;
+  sweep = builder[65];
+  var l:long = if (sweep) {
+                 if (sweep <= 0) goto B_b;
+                 (builder[64] + (sweep << 3) - 8)[0]:long@4;
+               } else {
+                 0L
+               }
+  largeArc[3]:long = (m = i[2]:long@4);
+  largeArc[4]:float = i[0]:float + f32_reinterpret_i32(i32_wrap_i64(l));
+  largeArc[5]:float = i[1]:float + f32_reinterpret_i32(i32_wrap_i64(l >> 32L));
+  largeArc[1]:long = m;
+  largeArc[0]:long = largeArc[4]:long@4;
+  fn_3486(builder, largeArc + 8, rotation, j, k, largeArc);
+  g_a = largeArc + 32;
+  goto B_a;
+  label B_b:
+  unreachable;
+  label B_a:
+  g_a = i + 32;
+}
+

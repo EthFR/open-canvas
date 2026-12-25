@@ -1,0 +1,27 @@
+// Function 11395
+// Exports: Sh = pencil_path_builder_r_line_to
+function pencil_path_builder_r_line_to(builder:int_ptr, deltaX:float, deltaY:float) { // func11395
+  var d:int = g_a - 16;
+  g_a = d;
+  d[3]:float = deltaY;
+  d[2]:float = deltaX;
+  d[0]:long = d[2]:long@4;
+  var e:int = g_a - 16;
+  g_a = e;
+  fn_398(builder);
+  var f:int = builder[65];
+  if (eqz(f)) { unreachable }
+  f = builder[64] + (f << 3);
+  deltaX = (f - 8)[0]:float;
+  deltaY = d[0]:float;
+  e[1]:float = (f - 4)[0]:float + d[1]:float;
+  e[0]:float = deltaX + deltaY;
+  fn_398(builder);
+  fn_281(builder + 256, e);
+  e[15]:byte = 1;
+  fn_333(builder + 300, e + 15);
+  builder[99] = builder[99] | 1;
+  g_a = e + 16;
+  g_a = d + 16;
+}
+

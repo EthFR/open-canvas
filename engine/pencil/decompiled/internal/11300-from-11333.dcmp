@@ -1,0 +1,34 @@
+// Function 11333
+// Public source: portable::lowp::matrix_perspective(SkRasterPipelineStage*, unsigned long, unsigned long, unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8]) | src/core/SkOpts.cpp | match: exact
+// Initial table slot: 815
+function fn_11333(a:int_ptr, b:int, c:int, d:simd, e:simd, f:simd, g:simd, h:simd, i:simd, j:simd, k:simd) { // func11333
+  var l:simd;
+  var m:simd;
+  var n:simd;
+  var o:simd;
+  var p:simd;
+  var q:simd;
+  var r:simd;
+  call_indirect(
+    a + 8,
+    b,
+    c,
+    ((d f32x4_mul (l = LoadSplat(b = a[1]))) f32x4_add
+     ((m = LoadSplat(b)) f32x4_add (f f32x4_mul (n = LoadSplat(b))))) f32x4_mul
+    (r = V128 f32x4_div
+         ((d f32x4_mul (o = LoadSplat(b))) f32x4_add
+          ((p = LoadSplat(b)) f32x4_add (f f32x4_mul (q = LoadSplat(b)))))),
+    ((e f32x4_mul l) f32x4_add (m f32x4_add (g f32x4_mul n))) f32x4_mul
+    (l = V128 f32x4_div
+         ((e f32x4_mul o) f32x4_add (p f32x4_add (g f32x4_mul q)))),
+    ((d f32x4_mul (d = LoadSplat(b))) f32x4_add
+     ((m = LoadSplat(b)) f32x4_add (f f32x4_mul (f = LoadSplat(b))))) f32x4_mul
+    r,
+    ((e f32x4_mul d) f32x4_add (m f32x4_add (g f32x4_mul f))) f32x4_mul l,
+    h,
+    i,
+    j,
+    k,
+    a[2]);
+}
+

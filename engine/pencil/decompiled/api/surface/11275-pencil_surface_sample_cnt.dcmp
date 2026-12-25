@@ -1,0 +1,48 @@
+// Function 11275
+// Exports: kj = pencil_surface_sample_cnt
+function pencil_surface_sample_cnt(surface:int_ptr):int { // func11275
+  var e:int_ptr;
+  var c:int = g_a - 208;
+  g_a = c;
+  if (eqz(surface)) goto B_b;
+  if (call_indirect(surface, (surface[0])[5]:int) != 1) goto B_b;
+  var b:int = g_a + -64;
+  g_a = b;
+  var d:int_ptr = call_indirect(surface, (surface[0])[6]:int);
+  d = call_indirect(d, (d[0])[3]:int);
+  if (eqz(d)) goto B_c;
+  if (call_indirect(d, (d[0])[8]:int)) goto B_c;
+  b[11]:int = d;
+  d = 0;
+  var f:int_ptr = fn_1593(surface[13]);
+  if (f) { d = f + (f[0] - 12)[0]:int }
+  b[3]:simd@8 = V128;
+  b[1]:simd@8 = V128;
+  b[15]:int = d;
+  b[14]:int = d != 0;
+  b[13]:int = b + 60;
+  b[0]:long = b[13]:long@4;
+  fn_1264(b + 50, b + 44, b, b + 8);
+  if (b[50]:ubyte != 1) goto B_c;
+  surface = fn_1593(surface[13]);
+  surface = (surface + (surface[0] - 12)[0]:int)[2]:int;
+  if (eqz(surface)) goto B_c;
+  e = call_indirect(surface, (surface[0])[14]:int);
+  label B_c:
+  g_a = b - -64;
+  if (eqz(e)) goto B_b;
+  call_indirect(c, e, (e[0])[3]:int);
+  goto B_a;
+  label B_b:
+  c[200]:byte = 0;
+  c[5]:int = 5;
+  c[0]:short = 0;
+  label B_a:
+  surface = c[0]:ubyte;
+  let t0 = c[3]:int;
+  if (c[200]:ubyte == 1) { call_indirect(c + 24, (c[6]:int)[0]:int) }
+  c[200]:byte = 0;
+  g_a = c + 208;
+  return select_if(t0, 0, surface);
+}
+

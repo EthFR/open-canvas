@@ -1,0 +1,114 @@
+// Function 11584
+// Exports: Vd = pencil_color_filter_make_lerp
+function pencil_color_filter_make_lerp(a:float, b:int, c:{ a:int, b:int, c:int, d:int }):int { // func11584
+  var e:int;
+  var d:int_ptr = g_a - 16;
+  g_a = d;
+  if (b) {
+    e = b[1]:int;
+    if (e <= 0) goto B_b;
+    b[1]:int = e + 1;
+  }
+  d[2] = b;
+  if (c) {
+    b = c.b;
+    if (b <= 0) goto B_b;
+    c.b = b + 1;
+  }
+  d[1] = c;
+  c = d + 12;
+  b = g_a - 48;
+  g_a = b;
+  b[11]:float = a;
+  e = d[2];
+  if (e) goto B_f;
+  if (d[1]) goto B_f;
+  c.a = 0;
+  goto B_e;
+  label B_f:
+  if (a != a) {
+    c.a = 0;
+    goto B_e;
+  }
+  var f:int = d[1];
+  if (f == e) {
+    d[2] = 0;
+    c.a = e;
+    goto B_e;
+  }
+  if (a <= 0.0f) {
+    d[2] = 0;
+    c.a = e;
+    goto B_e;
+  }
+  if (a >= 1.0f) {
+    d[1] = 0;
+    c.a = f;
+    goto B_e;
+  }
+  f = fn_755(526);
+  e = d[2];
+  if (e) { AtomicRmw(e, 1) }
+  b[9]:int = e;
+  e = d[1];
+  if (e) { AtomicRmw(e, 1) }
+  b[10]:int = e;
+  fn_395(b + 28, b + 44, 4);
+  b[6]:int = 2;
+  b[8]:int = b[7]:int;
+  b[7]:int = 0;
+  b[5]:int = b + 36;
+  b[1]:long = b[5]:long@4;
+  fn_3365(c, f, b + 32, b + 8);
+  c = b[8]:int;
+  if (eqz(c)) goto B_m;
+  if (AtomicRmw(c, -1) != 1) goto B_m;
+  e = c.b;
+  if (e) { call_indirect(c.d, c.c, e) }
+  free(c);
+  label B_m:
+  c = b[7]:int;
+  if (eqz(c)) goto B_o;
+  if (AtomicRmw(c, -1) != 1) goto B_o;
+  e = c.b;
+  if (e) { call_indirect(c.d, c.c, e) }
+  free(c);
+  label B_o:
+  c = b[10]:int;
+  if (eqz(c)) goto B_q;
+  if (AtomicRmw(c, -1) != 1) goto B_q;
+  call_indirect(c, c.a[2]:int);
+  label B_q:
+  c = b[9]:int;
+  if (eqz(c)) goto B_e;
+  if (AtomicRmw(c, -1) != 1) goto B_e;
+  call_indirect(c, c.a[2]:int);
+  label B_e:
+  g_a = b + 48;
+  b = d[1];
+  if (eqz(b)) goto B_r;
+  c = b[1]:int;
+  if (c <= 0) goto B_a;
+  b[1]:int = c - 1;
+  if (c != 1) goto B_r;
+  call_indirect(b, (b[0]:int)[2]:int);
+  label B_r:
+  b = d[2];
+  if (eqz(b)) goto B_s;
+  c = b[1]:int;
+  if (c <= 0) goto B_a;
+  b[1]:int = c - 1;
+  if (c != 1) goto B_s;
+  call_indirect(b, (b[0]:int)[2]:int);
+  label B_s:
+  let t0 = d[3];
+  g_a = d + 16;
+  return t0;
+  label B_b:
+  fn_479();
+  unreachable;
+  label B_a:
+  fn_407();
+  return unreachable;
+}
+

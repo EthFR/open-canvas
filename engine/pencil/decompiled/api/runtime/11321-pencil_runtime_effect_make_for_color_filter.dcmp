@@ -1,0 +1,46 @@
+// Function 11321
+// Exports: zi = pencil_runtime_effect_make_for_color_filter
+function pencil_runtime_effect_make_for_color_filter(a:{ a:int, b:int }, b:int, c:int, d:int, e:int_ptr, f:int_ptr):int { // func11321
+  var g:int = g_a - 48;
+  g_a = g;
+  b = fn_592(g + 36, a, b);
+  g[7]:long@4 = 0L;
+  g[12]:byte = 0;
+  g[4]:long@4 = 0L;
+  g[24]:byte = 0;
+  if (d == 1) {
+    g[24]:byte = 0;
+    g[4]:long@4 = 0L;
+    g[8]:int = 1;
+  }
+  if (c) { g[24]:byte = 1 }
+  fn_720(g + 40, b, g + 12);
+  d = g[10]:int;
+  if (d) {
+    g[10]:int = 0;
+    goto B_c;
+  }
+  a = (g[11]:int)[0]:int;
+  c = malloc(a);
+  var h:int = fn_364(g + 44);
+  if (a) { memory_copy(c, h, a) }
+  e[0] = c;
+  f[0] = a;
+  label B_c:
+  fn_209(g + 44);
+  a = g[10]:int;
+  if (eqz(a)) goto B_g;
+  c = a.b;
+  if (c <= 0) goto B_f;
+  a.b = c - 1;
+  if (c != 1) goto B_g;
+  call_indirect(a, a.a[2]:int);
+  label B_g:
+  fn_209(b);
+  g_a = g + 48;
+  return d;
+  label B_f:
+  fn_407();
+  return unreachable;
+}
+

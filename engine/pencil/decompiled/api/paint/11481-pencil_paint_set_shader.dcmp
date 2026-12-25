@@ -1,0 +1,30 @@
+// Function 11481
+// Exports: Bf = pencil_paint_set_shader
+function pencil_paint_set_shader(paint:{ a:int, b:int }, shader:int_ptr) { // func11481
+  var c:int_ptr = g_a - 16;
+  g_a = c;
+  if (shader) {
+    var d:int = shader[1];
+    if (d <= 0) goto B_b;
+    shader[1] = d + 1;
+  }
+  c[3] = shader;
+  fn_436(paint, c + 12);
+  paint = c[3];
+  if (eqz(paint)) goto B_d;
+  shader = paint.b;
+  if (shader <= 0) goto B_a;
+  paint.b = shader - 1;
+  if (shader != 1) goto B_d;
+  call_indirect(paint, paint.a[2]:int);
+  label B_d:
+  g_a = c + 16;
+  return ;
+  label B_b:
+  fn_479();
+  unreachable;
+  label B_a:
+  fn_407();
+  unreachable;
+}
+

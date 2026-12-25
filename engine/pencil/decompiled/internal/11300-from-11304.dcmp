@@ -1,0 +1,14 @@
+// Function 11304
+// Public source: portable::lowp::decal_x_and_y(SkRasterPipelineStage*, unsigned long, unsigned long, unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8]) | src/core/SkOpts.cpp | match: exact
+// Initial table slot: 818
+function fn_11304(a:int_ptr, b:int, c:int, d:simd, e:simd, f:simd, g:simd, h:simd, i:simd, j:simd, k:simd) { // func11304
+  var l:simd;
+  var m:simd_ptr@4 = a[1];
+  m[0] =
+    SimdShuffleOp(f f32x4_lt (l = LoadSplat(m)), g f32x4_lt l) v128_and
+    ((SimdShuffleOp(d f32x4_ge V128, e f32x4_ge V128) v128_and
+      SimdShuffleOp(f f32x4_ge V128, g f32x4_ge V128)) v128_and
+     SimdShuffleOp(d f32x4_lt (l = LoadSplat(m)), e f32x4_lt l));
+  call_indirect(a + 8, b, c, d, e, f, g, h, i, j, k, a[2]);
+}
+

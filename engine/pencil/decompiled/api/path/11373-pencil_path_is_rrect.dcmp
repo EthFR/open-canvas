@@ -1,0 +1,20 @@
+// Function 11373
+// Exports: rh = pencil_path_is_rrect
+function pencil_path_is_rrect(path:int, roundedRectOut:simd_ptr@4):int { // func11373
+  var d:int;
+  var c:{ a:simd, b:simd, c:simd, d:int } = g_a + -64;
+  g_a = c;
+  c.d = 0;
+  c.c = V128;
+  c.b = V128;
+  c.a = V128;
+  if (fn_3525(path, c)) {
+    roundedRectOut[0] = c.a;
+    roundedRectOut[4] = c.b;
+    roundedRectOut[8] = c.c;
+    d = 1;
+  }
+  g_a = c - -64;
+  return d;
+}
+

@@ -1,0 +1,86 @@
+// Function 11241
+// Exports: dk = pencil_font_mgr_make_from_data
+function pencil_font_mgr_make_from_data(a:int, b:{ a:int, b:int, c:int, d:int }, c:int):int { // func11241
+  var d:{ a:int, b:int, c:int, d:int }
+  var g:int_ptr;
+  var i:int;
+  var e:int = g_a - 32;
+  g_a = e;
+  g = 
+    allocate_or_abort_207(
+      select_if(-1, select_if(-1, g = (d = c << 2) + 4, d > g), c > 1073741823));
+  g[0] = c;
+  var h:int = g + 4;
+  if (eqz(c)) {
+    e[6]:int = 0;
+    e[5]:int = h;
+    goto B_c;
+  }
+  if (d) { memory_fill(h, 0, d) }
+  if (c <= 0) goto B_a;
+  loop L_f {
+    fn_395(e + 28, (a + (d = i << 2))[0]:int, (b + d)[0]:int);
+    var f:int = e[7]:int;
+    e[7]:int = 0;
+    var j:int_ptr = d + h;
+    d = j[0];
+    j[0] = f;
+    if (eqz(d)) goto B_g;
+    d.a = (f = d.a) - 1;
+    if (f == 1) {
+      d.a = 1;
+      f = d.b;
+      if (f) { call_indirect(d.d, d.c, f) }
+      free(d);
+    }
+    d = e[7]:int;
+    if (eqz(d)) goto B_g;
+    d.a = (f = d.a) - 1;
+    if (f != 1) goto B_g;
+    d.a = 1;
+    f = d.b;
+    if (f) { call_indirect(d.d, d.c, f) }
+    free(d);
+    label B_g:
+    i = i + 1;
+    if (i != c) continue L_f;
+  }
+  e[5]:int = h;
+  e[6]:int = c;
+  if (c >= 1073741823) goto B_b;
+  label B_c:
+  e[1]:long = e[5]:long@4;
+  a = g_a - 16;
+  g_a = a;
+  a[2]:long@4 = e[2]:long@4;
+  a[1]:int = 1852872;
+  e[7]:int = fn_4571(allocate_or_abort_207(28), a + 4);
+  g_a = a + 16;
+  b = g[0];
+  a = (b << 2) + 4;
+  if (b) {
+    loop L_l {
+      b = (g + (a = a - 4))[0]:int;
+      if (eqz(b)) goto B_m;
+      b.a = (c = b.a) - 1;
+      if (c != 1) goto B_m;
+      b.a = 1;
+      c = b.b;
+      if (c) { call_indirect(b.d, b.c, c) }
+      free(b);
+      label B_m:
+      if (a != 4) continue L_l;
+    }
+  }
+  free(g);
+  let t0 = e[7]:int;
+  g_a = e + 32;
+  return t0;
+  label B_b:
+  fn_613();
+  unreachable;
+  label B_a:
+  fn_1062();
+  return unreachable;
+}
+

@@ -1,0 +1,47 @@
+// Function 11284
+// Exports: pj = pencil_surface_flush
+function pencil_surface_flush(surface:int_ptr) { // func11284
+  var f:int = g_a - 16;
+  g_a = f;
+  var c:int_ptr = call_indirect(surface, (surface[0])[6]:int);
+  if (eqz(c)) goto B_a;
+  c = call_indirect(c, (c[0])[3]:int);
+  if (eqz(c)) goto B_a;
+  var d:int = f + 14;
+  var b:int = g_a + -64;
+  g_a = b;
+  b[4]:simd@8 = V128;
+  b[2]:simd@8 = V128;
+  if (eqz(surface)) {
+    d[0]:short@1 = 0;
+    goto B_b;
+  }
+  if (call_indirect(surface, (surface[0])[5]:int) != 1) {
+    d[0]:short@1 = 0;
+    goto B_b;
+  }
+  var e:int_ptr = fn_1593(surface[13]);
+  b[12]:int = c;
+  surface = 0;
+  if (e) { surface = e + (e[0] - 12)[0]:int }
+  b[15]:int = surface;
+  b[14]:int = surface != 0;
+  b[13]:int = b + 60;
+  b[1]:long = b[13]:long@4;
+  fn_1264(d, b + 48, b + 8, b + 16);
+  label B_b:
+  b[3]:long = 0L;
+  surface = 0;
+  b[17]:byte = 0;
+  b[16]:byte = 0;
+  if (call_indirect(c, (c[0])[8]:int)) goto B_f;
+  c = c[15];
+  if (eqz(c)) goto B_f;
+  surface = fn_1866(c, b + 16);
+  label B_f:
+  d[0]:byte = surface & d[0]:ubyte;
+  g_a = b - -64;
+  label B_a:
+  g_a = f + 16;
+}
+

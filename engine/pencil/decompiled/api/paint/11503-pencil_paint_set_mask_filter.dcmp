@@ -1,0 +1,30 @@
+// Function 11503
+// Exports: vf = pencil_paint_set_mask_filter
+function pencil_paint_set_mask_filter(paint:{ a:int, b:int }, mask_filter:int_ptr) { // func11503
+  var c:int_ptr = g_a - 16;
+  g_a = c;
+  if (mask_filter) {
+    var d:int = mask_filter[1];
+    if (d <= 0) goto B_b;
+    mask_filter[1] = d + 1;
+  }
+  c[3] = mask_filter;
+  fn_602(paint, c + 12);
+  paint = c[3];
+  if (eqz(paint)) goto B_d;
+  mask_filter = paint.b;
+  if (mask_filter <= 0) goto B_a;
+  paint.b = mask_filter - 1;
+  if (mask_filter != 1) goto B_d;
+  call_indirect(paint, paint.a[2]:int);
+  label B_d:
+  g_a = c + 16;
+  return ;
+  label B_b:
+  fn_479();
+  unreachable;
+  label B_a:
+  fn_407();
+  unreachable;
+}
+

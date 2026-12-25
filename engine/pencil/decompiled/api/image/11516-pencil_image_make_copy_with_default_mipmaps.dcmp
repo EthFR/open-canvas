@@ -1,0 +1,22 @@
+// Function 11516
+// Exports: of = pencil_image_make_copy_with_default_mipmaps
+function pencil_image_make_copy_with_default_mipmaps(a:int_ptr):int { // func11516
+  var c:int_ptr = g_a - 16;
+  g_a = c;
+  var b:int_ptr = g_a - 16;
+  g_a = b;
+  b[3] = 0;
+  var d:int_ptr = c + 12;
+  call_indirect(d, a, b + 12, (a[0])[30]:int);
+  var e:int = b[3];
+  if (e) { via_image_make_copy_with_default_mipmaps_287(e, 0) }
+  if (eqz(d[0])) {
+    AtomicRmw(a, 1);
+    d[0] = a;
+  }
+  g_a = b + 16;
+  let t0 = c[3];
+  g_a = c + 16;
+  return t0;
+}
+

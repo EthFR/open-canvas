@@ -1,0 +1,204 @@
+// Function 11229
+// Public source: portable::lowp::gradient(SkRasterPipelineStage*, unsigned long, unsigned long, unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8]) | src/core/SkOpts.cpp | match: exact
+// Initial table slot: 825
+function fn_11229(a:int_ptr, b:int, c:int, d:simd, e:simd, f:simd, g:simd, h:simd, i:simd, j:simd, k:simd) { // func11229
+  var x:simd;
+  var l:simd_ptr@1;
+  var y:simd;
+  var aa:simd;
+  var ba:simd;
+  var ca:simd;
+  var da:simd;
+  var ea:simd;
+  var fa:simd;
+  var ga:simd;
+  var m:{ a:int, b:int, c:int, d:int, e:int, f:int, g:int, h:int, i:int, j:int }
+  var p:int;
+  var n:int;
+  var o:int;
+  var ka:simd;
+  var na:simd;
+  var ja:simd;
+  var ma:simd;
+  var ia:simd;
+  var la:simd;
+  var ha:simd;
+  g = V128;
+  g = 
+    {
+      m = a[1];
+      o = m.a;
+      if (o >= 2) {
+        l = m.j;
+        n = 1;
+        loop L_d {
+          x = x i32x4_sub e f32x4_ge (f = LoadSplat(l + (n << 2)));
+          g = g i32x4_sub d f32x4_ge f;
+          n = n + 1;
+          if (n != o) continue L_d;
+        }
+        if (o > 8) goto B_b;
+      }
+      l = m.i;
+      var z:simd = l[16];
+      ha = 
+        (z i8x16_swizzle
+         (f = (y = (g i32x4_mul V128) i32x4_add V128) i8x16_add V128)) v128_or
+        ((aa = l[0]) i8x16_swizzle y);
+      l = m.h;
+      var oa:simd = l[16];
+      ia = (oa i8x16_swizzle f) v128_or ((ba = l[0]) i8x16_swizzle y);
+      l = m.g;
+      var pa:simd = l[16];
+      ja = (pa i8x16_swizzle f) v128_or ((ca = l[0]) i8x16_swizzle y);
+      l = m.f;
+      var qa:simd = l[16];
+      ka = (qa i8x16_swizzle f) v128_or ((da = l[0]) i8x16_swizzle y);
+      l = m.e;
+      var ra:simd = l[16];
+      la = (ra i8x16_swizzle f) v128_or ((ea = l[0]) i8x16_swizzle y);
+      l = m.d;
+      var sa:simd = l[16];
+      ma = (sa i8x16_swizzle f) v128_or ((fa = l[0]) i8x16_swizzle y);
+      l = m.c;
+      var ta:simd = l[16];
+      na = (ta i8x16_swizzle f) v128_or ((ga = l[0]) i8x16_swizzle y);
+      l = m.b;
+      g = l[16];
+      y = (g i8x16_swizzle f) v128_or ((f = l[0]) i8x16_swizzle y);
+      aa = 
+        (z i8x16_swizzle
+         (z = (x = (x i32x4_mul V128) i32x4_add V128) i8x16_add V128)) v128_or
+        (aa i8x16_swizzle x);
+      ba = (oa i8x16_swizzle z) v128_or (ba i8x16_swizzle x);
+      ca = (pa i8x16_swizzle z) v128_or (ca i8x16_swizzle x);
+      da = (qa i8x16_swizzle z) v128_or (da i8x16_swizzle x);
+      ea = (ra i8x16_swizzle z) v128_or (ea i8x16_swizzle x);
+      fa = (sa i8x16_swizzle z) v128_or (fa i8x16_swizzle x);
+      ga = (ta i8x16_swizzle z) v128_or (ga i8x16_swizzle x);
+      (g i8x16_swizzle z) v128_or (f i8x16_swizzle x);
+      goto B_a;
+      label B_b:
+      var q:int = m.i;
+      ha = 
+        SimdLoadLane(
+          q + (p = SimdLaneOp(g) << 2),
+          SimdLoadLane(q + (n = SimdLaneOp(g) << 2),
+                       SimdLoadLane(q + (o = SimdLaneOp(g) << 2),
+                                    LoadZero(q + (l = SimdLaneOp(g) << 2)))));
+      var r:int = m.h;
+      ia = SimdLoadLane(
+             r + p,
+             SimdLoadLane(n + r, SimdLoadLane(o + r, LoadZero(l + r))));
+      var s:int = m.g;
+      ja = SimdLoadLane(
+             s + p,
+             SimdLoadLane(n + s, SimdLoadLane(o + s, LoadZero(l + s))));
+      var t:int = m.f;
+      ka = SimdLoadLane(
+             t + p,
+             SimdLoadLane(n + t, SimdLoadLane(o + t, LoadZero(l + t))));
+      var u:int = m.e;
+      la = SimdLoadLane(
+             u + p,
+             SimdLoadLane(n + u, SimdLoadLane(o + u, LoadZero(l + u))));
+      var v:int = m.d;
+      ma = SimdLoadLane(
+             v + p,
+             SimdLoadLane(n + v, SimdLoadLane(o + v, LoadZero(l + v))));
+      var w:int = m.c;
+      na = SimdLoadLane(
+             w + p,
+             SimdLoadLane(n + w, SimdLoadLane(o + w, LoadZero(l + w))));
+      m = m.b;
+      y = SimdLoadLane(
+            m + p,
+            SimdLoadLane(m + n, SimdLoadLane(m + o, LoadZero(l + m))));
+      aa = 
+        SimdLoadLane(
+          q + (p = SimdLaneOp(x) << 2),
+          SimdLoadLane(q + (n = SimdLaneOp(x) << 2),
+                       SimdLoadLane(q + (o = SimdLaneOp(x) << 2),
+                                    LoadZero(q + (l = SimdLaneOp(x) << 2)))));
+      ba = SimdLoadLane(
+             p + r,
+             SimdLoadLane(n + r, SimdLoadLane(o + r, LoadZero(l + r))));
+      ca = SimdLoadLane(
+             p + s,
+             SimdLoadLane(n + s, SimdLoadLane(o + s, LoadZero(l + s))));
+      da = SimdLoadLane(
+             p + t,
+             SimdLoadLane(n + t, SimdLoadLane(o + t, LoadZero(l + t))));
+      ea = SimdLoadLane(
+             p + u,
+             SimdLoadLane(n + u, SimdLoadLane(o + u, LoadZero(l + u))));
+      fa = SimdLoadLane(
+             p + v,
+             SimdLoadLane(n + v, SimdLoadLane(o + v, LoadZero(l + v))));
+      ga = SimdLoadLane(
+             p + w,
+             SimdLoadLane(n + w, SimdLoadLane(o + w, LoadZero(l + w))));
+      SimdLoadLane(
+        m + p,
+        SimdLoadLane(m + n, SimdLoadLane(m + o, LoadZero(l + m))));
+      label B_a:
+    }
+  call_indirect(
+    a + 8,
+    b,
+    c,
+    (i32x4_trunc_sat_f32x4_s(
+       v128_bitselect(
+         ((f = V128 f32x4_pmax ((d f32x4_mul y) f32x4_add ka)) f32x4_mul V128) f32x4_add
+         V128,
+         V128,
+         f f32x4_lt V128)) v128_and
+     V128) i16x8_narrow_i32x4_u
+    (i32x4_trunc_sat_f32x4_s(
+       v128_bitselect(
+         ((f = V128 f32x4_pmax ((e f32x4_mul g) f32x4_add da)) f32x4_mul V128) f32x4_add
+         V128,
+         V128,
+         f f32x4_lt V128)) v128_and
+     V128),
+    (i32x4_trunc_sat_f32x4_s(
+       v128_bitselect(
+         ((f = V128 f32x4_pmax ((d f32x4_mul na) f32x4_add ja)) f32x4_mul V128) f32x4_add
+         V128,
+         V128,
+         f f32x4_lt V128)) v128_and
+     V128) i16x8_narrow_i32x4_u
+    (i32x4_trunc_sat_f32x4_s(
+       v128_bitselect(
+         ((f = V128 f32x4_pmax ((e f32x4_mul ga) f32x4_add ca)) f32x4_mul V128) f32x4_add
+         V128,
+         V128,
+         f f32x4_lt V128)) v128_and
+     V128),
+    (i32x4_trunc_sat_f32x4_s(
+       v128_bitselect(
+         ((f = V128 f32x4_pmax ((d f32x4_mul ma) f32x4_add ia)) f32x4_mul V128) f32x4_add
+         V128,
+         V128,
+         f f32x4_lt V128)) v128_and
+     V128) i16x8_narrow_i32x4_u
+    (i32x4_trunc_sat_f32x4_s(
+       v128_bitselect(
+         ((f = V128 f32x4_pmax ((e f32x4_mul fa) f32x4_add ba)) f32x4_mul V128) f32x4_add
+         V128,
+         V128,
+         f f32x4_lt V128)) v128_and
+     V128),
+    (i32x4_trunc_sat_f32x4_s(
+       (((d f32x4_mul la) f32x4_add ha) f32x4_mul V128) f32x4_add V128) v128_and
+     V128) i16x8_narrow_i32x4_u
+    (i32x4_trunc_sat_f32x4_s(
+       (((e f32x4_mul ea) f32x4_add aa) f32x4_mul V128) f32x4_add V128) v128_and
+     V128),
+    h,
+    i,
+    j,
+    k,
+    a[2]);
+}
+

@@ -1,0 +1,78 @@
+// Function 1160
+// Exports: la = QTS_GetOwnPropertyNames
+function QTS_GetOwnPropertyNames(a:int, b:{ a:int, b:int }, c:int_ptr, d:long_ptr, e:int):int { // func1160
+  var f:int;
+  var i:int;
+  var j:int;
+  var n:long;
+  var h:int_ptr = g_a - 16;
+  g_a = h;
+  let t2 = 
+    {
+      n = d[0];
+      if (n <= -4294967297L) {
+        fn_37(a);
+        goto B_c;
+      }
+      let t0 = 
+        fn_119(a, h + 12, h + 8, i32_wrap_i64(n), e | (f = e & 192) == 64);
+      i = h[3];
+      if (t0 >= 0) goto B_b;
+      if (eqz(i)) goto B_c;
+      b = a[4]:int;
+      call_indirect(b + 16, i, b.b);
+      label B_c:
+      a = a[4]:int;
+      let t1 = a[17]:long;
+      a[17]:long = 17179869184L;
+      fn_47(t1);
+      goto B_a;
+      label B_b:
+      b.a = malloc((j = h[2]) << 3);
+      d = 0;
+      var k:int = f != 64;
+      var l:int = (e & 129) != 129;
+      f = 0;
+      loop L_e {
+        if (d == j) {
+          a = a[4]:int;
+          call_indirect(a + 16, i, a[1]:int);
+          c[0] = f;
+          0;
+        } else {
+          var g:int = (i + (d << 3))[1]:int;
+          if (g < 0) {
+            var m:int = fn_47(if (k) {
+                                if (l) goto B_i;
+                                fn_87(a, g);
+                              } else {
+                                i64_extend_i32_u(g & 2147483647)
+                              });
+            b.a[f]:int = m;
+            f = f + 1;
+            label B_i:
+            fn_25(a, g);
+            goto B_g;
+          }
+          n = fn_87(a, g);
+          fn_25(a, g);
+          if ((n >> 32L) - 4294967291L >= -2L) {
+            if (e & 1) { goto B_l }
+            fn_19(a, n);
+            goto B_g;
+            label B_l:
+          }
+          g = fn_47(n);
+          b.a[f]:int = g;
+          f = f + 1;
+          label B_g:
+          d = d + 1;
+          continue L_e;
+        }
+      }
+      label B_a:
+    }
+  g_a = h + 16;
+  return t2;
+}
+

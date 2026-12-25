@@ -1,0 +1,108 @@
+// Function 11330
+// Exports: vi = pencil_picture_make_shader
+function pencil_picture_make_shader(a:int, b:int, c:int, d:int, e:int, f:int):int { // func11330
+  var j:int;
+  var k:simd;
+  var g:int = g_a - 80;
+  g_a = g;
+  g[8]:long = 69784829952L;
+  g[3]:simd = V128;
+  g[2]:simd = V128;
+  if (e) {
+    var l:float = e[8]:float;
+    g[2]:simd = e[0]:simd@4;
+    k = e[4]:simd@4;
+    g[17]:int = 128;
+    g[16]:float = l;
+    g[3]:simd = k;
+    j = g + 32;
+  }
+  g[1]:simd = V128;
+  e = g + 12;
+  var h:int = if (f) {
+                g[1]:simd = f[0]:simd@4;
+                g + 16;
+              } else {
+                0
+              }
+  var i:int = g_a - 48;
+  g_a = i;
+  if (j) {
+    fn_303(i + 4, j);
+    if (i[44]:ubyte) goto B_f;
+    e[0]:int = 0;
+    goto B_c;
+  }
+  AtomicRmw(a, 1);
+  i[0]:int = a;
+  if (eqz(a[3]:float < a[5]:float)) goto B_h;
+  if (eqz(a[4]:float < a[6]:float)) goto B_h;
+  if (eqz(h)) {
+    h = a + 12;
+    goto B_d;
+  }
+  if (eqz(h[0]:float < h[2]:float)) goto B_h;
+  if (h[1]:float < h[3]:float) goto B_d;
+  label B_h:
+  fn_1807(e);
+  goto B_e;
+  label B_f:
+  AtomicRmw(a, 1);
+  i[0]:int = a;
+  a = i[0]:int;
+  if (eqz(a)) goto B_l;
+  if (eqz(a[3]:float < a[5]:float)) goto B_l;
+  if (eqz(a[4]:float < a[6]:float)) goto B_l;
+  if (eqz(h)) {
+    h = a + 12;
+    goto B_k;
+  }
+  if (eqz(h[0]:float < h[2]:float)) goto B_l;
+  if (h[1]:float < h[3]:float) goto B_k;
+  label B_l:
+  fn_1807(e);
+  goto B_j;
+  label B_k:
+  f = allocate_or_abort_207(40);
+  i[0]:int = 0;
+  f[1]:int = 1;
+  f[0]:int = 939912;
+  f[2]:int = a;
+  f[0]:int = 940128;
+  k = h[0]:simd@4;
+  f[9]:int = d;
+  f[8]:int = c;
+  f[7]:int = b;
+  f[3]:simd@4 = k;
+  if (eqz(j)) {
+    e[0]:int = f;
+    goto B_j;
+  }
+  fn_701(e, f, j);
+  if (AtomicRmw(f, -1) == 1) { call_indirect(f, (f[0]:int)[2]:int) }
+  label B_j:
+  a = i[0]:int;
+  if (eqz(a)) goto B_c;
+  label B_e:
+  if (AtomicRmw(a, -1) != 1) goto B_c;
+  call_indirect(a, (a[0]:int)[2]:int);
+  goto B_c;
+  label B_d:
+  f = allocate_or_abort_207(40);
+  f[1]:int = 1;
+  f[0]:int = 939912;
+  f[2]:int = a;
+  f[0]:int = 940128;
+  k = h[0]:simd@4;
+  f[9]:int = d;
+  f[8]:int = c;
+  f[7]:int = b;
+  f[3]:simd@4 = k;
+  e[0]:int = f;
+  label B_c:
+  g_a = i + 48;
+  let t0 = g[3]:int;
+  g_a = g + 80;
+  return t0;
+}
+

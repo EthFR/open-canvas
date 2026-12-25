@@ -1,0 +1,68 @@
+// Function 11539
+// Exports: Ee = pencil_image_filter_make_drop_shadow
+function pencil_image_filter_make_drop_shadow(a:float, b:float, c:float, d:float, e:float, f:float, g:float, h:float, i:int):int { // func11539
+  var j:int = g_a - 80;
+  g_a = j;
+  j[12]:float = h;
+  j[11]:float = g;
+  j[10]:float = f;
+  j[9]:float = e;
+  var k:int_ptr = fn_853(j + 36);
+  if (i) {
+    var l:int = i[1]:int;
+    if (l <= 0) goto B_b;
+    i[1]:int = l + 1;
+  }
+  j[32]:byte = 0;
+  j[16]:byte = 0;
+  fn_537(j - -64, k);
+  j[14]:int = i;
+  j[15]:int = 0;
+  j[0]:simd@8 = j[16]:simd@4;
+  i = g_a - 32;
+  g_a = i;
+  k = j[15]:int;
+  j[15]:int = 0;
+  i[7]:int = k;
+  k = j[14]:int;
+  j[14]:int = 0;
+  i[6]:int = k;
+  i[1]:simd@8 = j[0]:simd@4;
+  fn_3311(j + 52, a, b, c, d, i + 8, i + 28, 0, i + 24, j + 16);
+  k = i[6]:int;
+  if (eqz(k)) goto B_d;
+  if (AtomicRmw(k, -1) != 1) goto B_d;
+  call_indirect(k, (k[0])[2]:int);
+  label B_d:
+  k = i[7]:int;
+  if (eqz(k)) goto B_e;
+  if (AtomicRmw(k, -1) != 1) goto B_e;
+  free(k);
+  label B_e:
+  g_a = i + 32;
+  i = j[14]:int;
+  if (eqz(i)) goto B_f;
+  k = i[1]:int;
+  if (k <= 0) goto B_a;
+  i[1]:int = k - 1;
+  if (k != 1) goto B_f;
+  call_indirect(i, (i[0]:int)[2]:int);
+  label B_f:
+  i = j[15]:int;
+  if (eqz(i)) goto B_g;
+  i[0]:int = (k = i[0]:int) - 1;
+  if (k != 1) goto B_g;
+  i[0]:int = 1;
+  free(i);
+  label B_g:
+  let t0 = j[13]:int;
+  g_a = j + 80;
+  return t0;
+  label B_b:
+  fn_479();
+  unreachable;
+  label B_a:
+  fn_407();
+  return unreachable;
+}
+

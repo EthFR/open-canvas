@@ -1,0 +1,86 @@
+// Function 1103
+// Initial table slot: 67
+function fn_1103(a:int_ptr, b:int_ptr, c:int):int { // func1103
+  var e:long;
+  var d:long = (a[0])[17]:long;
+  return (d > (e = (b[0])[17]:long)) - (d < e);
+}
+
+// Function 1104
+// Initial table slot: 65
+function fn_1104(a:int_ptr, b:long, c:int, d:int, e:int, f:int_ptr):long { // func1104
+  c = g_a - 32;
+  g_a = c;
+  d = f[0];
+  br_table[B_b, B_d, ..B_c](d[103]:ubyte - 4);
+  label B_d:
+  b = 12884901888L;
+  if (d[176]:ubyte) goto B_a;
+  host_b(10781, 18527, 30716, 18268);
+  unreachable;
+  label B_c:
+  host_b(21287, 18527, 30719, 18268);
+  unreachable;
+  label B_b:
+  if (eqz(d[176]:ubyte)) {
+    if (eqz(d[33]:int)) goto B_f;
+    d[33]:int = 0;
+    fn_678(a, d);
+    c[7]:int = 0;
+    c[5]:long@4 = 0L;
+    let t0 = fn_677(a, d, c + 20);
+    e = c[5]:int;
+    if (t0 < 0) {
+      b = 25769803776L;
+      goto B_e;
+    }
+    fn_217(e, d = c[6]:int, 4, 67, 0);
+    var h:int = select_if(d, 0, d > 0);
+    f = 0;
+    loop L_i {
+      if (f == h) {
+        b = 12884901888L;
+        goto B_e;
+      } else {
+        d = e[f]:int;
+        var g:int = d[25]:int;
+        if ((g & -16777216) == 83886080) {
+          if (d[176]:ubyte) goto B_k;
+          host_b(10758, 18527, 30744, 18268);
+          unreachable;
+        }
+        if (g & 255) {
+          via_QTS_Eval_681(a, d);
+          goto B_k;
+        }
+        if (via_QTS_Eval_680(a, d, g = c + 8) < 0) {
+          d[0]:int = d[0]:int + 1;
+          c[0]:long = (b = i64_extend_i32_u(d) | -12884901888L);
+          fn_506(a, b, f, g, f, c);
+          fn_19(a, b);
+          fn_19(a, c[1]:long);
+          goto B_k;
+        }
+        d[33]:int = 0;
+        fn_678(a, d);
+        label B_k:
+        f = f + 1;
+        continue L_i;
+      }
+      unreachable;
+    }
+    unreachable;
+  }
+  host_b(10780, 18527, 30720, 18268);
+  unreachable;
+  label B_f:
+  host_b(11119, 18527, 30721, 18268);
+  unreachable;
+  label B_e:
+  a = a[4];
+  call_indirect(a + 16, e, a[1]);
+  label B_a:
+  g_a = c + 32;
+  return b;
+}
+

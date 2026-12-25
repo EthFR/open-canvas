@@ -1,0 +1,804 @@
+// Function 216
+// Public source: emscripten_builtin_malloc | match: close
+// Exports: Xc = malloc
+// Direct callers in the API: pencil_canvas_read_pixels, pencil_font_mgr_get_family_name, pencil_image_encode_to_bytes, pencil_image_read_pixels, pencil_paragraph_builder_get_text, pencil_paragraph_get_rects_for_placeholders, pencil_paragraph_get_rects_for_range, pencil_paragraph_get_unresolved_codepoints ...
+function malloc(size:int):int { // func216
+  var g:int_ptr;
+  var c:int_ptr;
+  var f:int_ptr;
+  var i:int_ptr;
+  var d:int;
+  var h:int_ptr;
+  var b:int;
+  var e:int;
+  var j:int_ptr;
+  var l:int;
+  var k:int = g_a - 16;
+  g_a = k;
+  if (size <= 244) {
+    e = 1870724[0]:int;
+    b = e >> (size = (g = select_if(16, size + 11 & 504, size < 11)) >> 3);
+    if (b & 3) {
+      d = ((b ^ -1) & 1) + size;
+      b = d << 3;
+      size = b + 1870764;
+      if (size == (f = (c = b[467693]:int)[2])) {
+        1870724[0]:int = e & -2 << d;
+        goto B_m;
+      }
+      f[3] = size;
+      size[2]:int = f;
+      label B_m:
+      size = c + 8;
+      c[1] = b | 3;
+      b = b + c;
+      b[1]:int = b[1]:int | 1;
+      goto B_a;
+    }
+    if (g <= (i = 1870732[0]:int)) goto B_j;
+    if (b) {
+      c = 2 << size;
+      d = ctz((c | 0 - c) & b << size);
+      b = d << 3;
+      c = b + 1870764;
+      if (c == (f = (size = b[467693]:int)[2]:int)) {
+        1870724[0]:int = (e = e & -2 << d);
+        goto B_p;
+      }
+      f[3] = c;
+      c[2] = f;
+      label B_p:
+      size[1]:int = g | 3;
+      h = size + g;
+      h[1] = (f = b - g) | 1;
+      (size + b)[0]:int = f;
+      if (i) {
+        b = (i & -8) + 1870764;
+        c = 1870744[0]:int;
+        d = {
+              if (eqz(e & (d = 1 << (i >> 3)))) {
+                1870724[0]:int = d | e;
+                b;
+                goto B_s;
+              }
+              b[2]:int;
+              label B_s:
+            }
+        b[2]:int = c;
+        d[3]:int = c;
+        c[3] = b;
+        c[2] = d;
+      }
+      size = size + 8;
+      1870744[0]:int = h;
+      1870732[0]:int = f;
+      goto B_a;
+    }
+    l = 1870728[0]:int;
+    if (eqz(l)) goto B_j;
+    b = (ctz(l) << 2)[467757]:int;
+    d = (b[1]:int & -8) - g;
+    c = b;
+    loop L_u {
+      size = b[4]:int;
+      if (eqz(size)) {
+        size = b[5]:int;
+        if (eqz(size)) goto B_v;
+      }
+      b = (size[1]:int & -8) - g;
+      d = select_if(b, d, b = b < d);
+      c = select_if(size, c, b);
+      b = size;
+      continue L_u;
+      label B_v:
+    }
+    j = c[6];
+    if (c != (size = c[3])) {
+      b = c[2];
+      b[3]:int = size;
+      size[2]:int = b;
+      goto B_b;
+    }
+    b = c[5];
+    f = if (b) {
+          c + 20
+        } else {
+          b = c[4];
+          if (eqz(b)) goto B_i;
+          c + 16;
+        }
+    loop L_z {
+      h = f;
+      size = b;
+      f = size + 20;
+      b = size[5]:int;
+      if (b) continue L_z;
+      f = size + 16;
+      b = size[4]:int;
+      if (b) continue L_z;
+    }
+    h[0] = 0;
+    goto B_b;
+  }
+  g = -1;
+  if (size > -65) goto B_j;
+  b = size + 11;
+  g = b & -8;
+  h = 1870728[0]:int;
+  if (eqz(h)) goto B_j;
+  i = 31;
+  d = 0 - g;
+  if (size <= 16777204) { i = (g >> 38 - (size = clz(b >> 8)) & 1) - (size << 1) + 62 }
+  b = (i << 2)[467757]:int;
+  if (eqz(b)) {
+    size = 0;
+    goto B_da;
+  }
+  size = 0;
+  c = g << select_if(25 - (i >> 1), 0, i != 31);
+  loop L_fa {
+    e = (b[1]:int & -8) - g;
+    if (e >= d) goto B_ga;
+    f = b;
+    d = e;
+    if (d) goto B_ga;
+    d = 0;
+    size = b;
+    goto B_ca;
+    label B_ga:
+    size = 
+      select_if(
+        select_if(size, e = b[5]:int, e == (b = (b + (c >> 29 & 4))[4]:int)),
+        size,
+        e);
+    c = c << 1;
+    if (b) continue L_fa;
+  }
+  label B_da:
+  if (eqz(size | f)) {
+    f = 0;
+    size = 2 << i;
+    size = (size | 0 - size) & h;
+    if (eqz(size)) goto B_j;
+    size = (ctz(size) << 2)[467757]:int;
+  }
+  if (eqz(size)) goto B_ba;
+  label B_ca:
+  loop L_ia {
+    c = (size[1]:int & -8) - g;
+    b = c < d;
+    d = select_if(c, d, b);
+    f = select_if(size, f, b);
+    b = size[4]:int;
+    size = if (b) { b } else { size[5]:int }
+    if (size) continue L_ia;
+  }
+  label B_ba:
+  if (eqz(f)) goto B_j;
+  if (d >= 1870732[0]:int - g) goto B_j;
+  i = f[6];
+  if (f != (size = f[3])) {
+    b = f[2];
+    b[3]:int = size;
+    size[2]:int = b;
+    goto B_c;
+  }
+  b = f[5];
+  c = if (b) {
+        f + 20
+      } else {
+        b = f[4];
+        if (eqz(b)) goto B_h;
+        f + 16;
+      }
+  loop L_ma {
+    e = c;
+    size = b;
+    c = size + 20;
+    b = size[5]:int;
+    if (b) continue L_ma;
+    c = size + 16;
+    b = size[4]:int;
+    if (b) continue L_ma;
+  }
+  e[0]:int = 0;
+  goto B_c;
+  label B_j:
+  if (g <= (f = 1870732[0]:int)) {
+    size = 1870744[0]:int;
+    b = f - g;
+    if (b >= 16) {
+      c = size + g;
+      c[1] = b | 1;
+      (size + f)[0]:int = b;
+      size[1]:int = g | 3;
+      goto B_oa;
+    }
+    size[1]:int = f | 3;
+    b = size + f;
+    b[1]:int = b[1]:int | 1;
+    b = 0;
+    c = 0;
+    label B_oa:
+    1870732[0]:int = b;
+    1870744[0]:int = c;
+    size = size + 8;
+    goto B_a;
+  }
+  if (g < (c = 1870736[0]:int)) {
+    1870736[0]:int = (b = c - g);
+    1870748[0]:int = (c = (size = 1870748[0]:int) + g);
+    c[1] = b | 1;
+    size[1]:int = g | 3;
+    size = size + 8;
+    goto B_a;
+  }
+  size = 0;
+  d = g + 47;
+  e = d +
+      (b = {
+             if (1871196[0]:int) {
+               1871204[0]:int;
+               goto B_ra;
+             }
+             1871208[0]:long@4 = -1L;
+             1871200[0]:long@4 = 17592186048512L;
+             1871196[0]:int = (k + 12 & -16) ^ 1431655768;
+             1871216[0]:int = 0;
+             1871168[0]:int = 0;
+             4096;
+             label B_ra:
+           });
+  b = e & (h = 0 - b);
+  if (b <= g) goto B_a;
+  f = 1871164[0]:int;
+  if (f) {
+    i = 1871156[0]:int;
+    j = i + b;
+    if (j <= i) goto B_a;
+    if (f < j) goto B_a;
+  }
+  if (eqz(1871168[0]:ubyte & 4)) {
+    f = 1870748[0]:int;
+    if (f) {
+      size = 1871172;
+      loop L_bb {
+        i = size[0]:int;
+        if (i <= f) { if (f < i + size[1]:int) goto B_za }
+        size = size[2]:int;
+        if (size) continue L_bb;
+      }
+    }
+    c = fn_1825(0);
+    if (c == -1) goto B_wa;
+    e = b;
+    size = 1871200[0]:int;
+    f = size - 1;
+    if (f & c) { e = b - c + (c + f & 0 - size) }
+    if (e <= g) goto B_wa;
+    size = 1871164[0]:int;
+    if (size) {
+      f = 1871156[0]:int;
+      h = f + e;
+      if (h <= f) goto B_wa;
+      if (size < h) goto B_wa;
+    }
+    size = fn_1825(e);
+    if (size != c) goto B_ya;
+    goto B_ua;
+    label B_za:
+    e = e - c & h;
+    c = fn_1825(e);
+    if (c == size[0]:int + size[1]:int) goto B_xa;
+    size = c;
+    label B_ya:
+    if (size == -1) goto B_wa;
+    if (g + 48 <= e) {
+      c = size;
+      goto B_ua;
+    }
+    c = 1871204[0]:int;
+    c = c + d - e & 0 - c;
+    if (fn_1825(c) == -1) goto B_wa;
+    e = c + e;
+    c = size;
+    goto B_ua;
+    label B_xa:
+    if (c != -1) goto B_ua;
+    label B_wa:
+    1871168[0]:int = 1871168[0]:int | 4;
+  }
+  c = fn_1825(b);
+  size = fn_1825(0);
+  if (c == -1) goto B_e;
+  if (size == -1) goto B_e;
+  if (size <= c) goto B_e;
+  e = size - c;
+  if (e <= g + 40) goto B_e;
+  label B_ua:
+  1871156[0]:int = (size = 1871156[0]:int + e);
+  if (1871160[0]:int < size) { 1871160[0]:int = size }
+  d = 1870748[0]:int;
+  if (d) {
+    size = 1871172;
+    loop L_jb {
+      if (c == (b = size[0]:int) + (f = size[1]:int)) goto B_hb;
+      size = size[2]:int;
+      if (size) continue L_jb;
+    }
+    goto B_g;
+  }
+  size = 1870740[0]:int;
+  if (eqz(select_if(size, 0, size <= c))) { 1870740[0]:int = c }
+  size = 0;
+  1871176[0]:int = e;
+  1871172[0]:int = c;
+  1870756[0]:int = -1;
+  1870760[0]:int = 1871196[0]:int;
+  1871184[0]:int = 0;
+  loop L_lb {
+    b = size << 3;
+    b[467693]:int = (f = b + 1870764);
+    b[467694]:int = f;
+    size = size + 1;
+    if (size != 32) continue L_lb;
+  }
+  1870736[0]:int = (f = (size = e - 40) - (b = -8 - c & 7));
+  1870748[0]:int = (b = b + c);
+  b[1]:int = f | 1;
+  (size + c)[1]:int = 40;
+  1870752[0]:int = 1871212[0]:int;
+  goto B_f;
+  label B_hb:
+  if (c <= d) goto B_g;
+  if (b > d) goto B_g;
+  if (size[3]:int & 8) goto B_g;
+  size[1]:int = e + f;
+  1870748[0]:int = (b = d + (size = -8 - d & 7));
+  1870736[0]:int = (size = (c = 1870736[0]:int + e) - size);
+  b[1]:int = size | 1;
+  (c + d)[1]:int = 40;
+  1870752[0]:int = 1871212[0]:int;
+  goto B_f;
+  label B_i:
+  size = 0;
+  goto B_b;
+  label B_h:
+  size = 0;
+  goto B_c;
+  label B_g:
+  if (1870740[0]:int > c) { 1870740[0]:int = c }
+  f = c + e;
+  size = 1871172;
+  loop L_ob {
+    if (f != (b = size[0]:int)) {
+      size = size[2]:int;
+      if (size) continue L_ob;
+      goto B_nb;
+    }
+  }
+  if (eqz(size[12]:ubyte & 8)) goto B_d;
+  label B_nb:
+  size = 1871172;
+  loop L_qb {
+    b = size[0]:int;
+    if (b <= d) { if (d < (f = b + size[1]:int)) goto B_rb }
+    size = size[2]:int;
+    continue L_qb;
+    label B_rb:
+  }
+  1870736[0]:int = (h = (size = e - 40) - (b = -8 - c & 7));
+  1870748[0]:int = (b = b + c);
+  b[1]:int = h | 1;
+  (size + c)[1]:int = 40;
+  1870752[0]:int = 1871212[0]:int;
+  b = select_if(d, size = f + (39 - f & 7) - 47, size < d + 16);
+  b[1]:int = 27;
+  b[4]:long@4 = 1871180[0]:long@4;
+  b[2]:long@4 = 1871172[0]:long@4;
+  1871180[0]:int = b + 8;
+  1871176[0]:int = e;
+  1871172[0]:int = c;
+  1871184[0]:int = 0;
+  size = b + 24;
+  loop L_tb {
+    size[1]:int = 7;
+    let t0 = size + 8;
+    size = size + 4;
+    if (t0 < f) continue L_tb;
+  }
+  if (b == d) goto B_f;
+  b[1]:int = b[1]:int & -2;
+  d[1]:int = (c = b - d) | 1;
+  b[0]:int = c;
+  ({
+     if (c <= 255) {
+       size = (c & 248) + 1870764;
+       b = {
+             b = 1870724[0]:int;
+             if (eqz(b & (c = 1 << (c >> 3)))) {
+               1870724[0]:int = b | c;
+               size;
+               goto B_wb;
+             }
+             size[2]:int;
+             label B_wb:
+           }
+       size[2]:int = d;
+       b[3]:int = d;
+       c = 12;
+       8;
+       goto B_ub;
+     }
+     size = 31;
+     if (c <= 16777215) { size = ((c >> 38 - (size = clz(c >> 8)) & 1) | size << 1) ^ 62 }
+     d[7]:int = size;
+     d[4]:long@4 = 0L;
+     b = (size << 2) + 1871028;
+     f = 1870728[0]:int;
+     if (eqz(f & (e = 1 << size))) {
+       1870728[0]:int = e | f;
+       b[0]:int = d;
+       goto B_ac;
+     }
+     size = c << select_if(25 - (size >> 1), 0, size != 31);
+     f = b[0]:int;
+     loop L_cc {
+       b = f;
+       if ((b[1]:int & -8) == c) goto B_zb;
+       f = size >> 29;
+       size = size << 1;
+       e = b + (f & 4);
+       f = e[4]:int;
+       if (f) continue L_cc;
+     }
+     e[4]:int = d;
+     label B_ac:
+     d[6]:int = b;
+     c = 8;
+     b = d;
+     size = b;
+     12;
+     goto B_ub;
+     label B_zb:
+     size = b[2]:int;
+     size[3]:int = d;
+     b[2]:int = d;
+     d[2]:int = size;
+     size = 0;
+     c = 24;
+     12;
+     label B_ub:
+   } +
+   d)[0]:int =
+    b;
+  (c + d)[0]:int = size;
+  label B_f:
+  size = 1870736[0]:int;
+  if (size <= g) goto B_e;
+  1870736[0]:int = (b = size - g);
+  1870748[0]:int = (c = (size = 1870748[0]:int) + g);
+  c[1] = b | 1;
+  size[1]:int = g | 3;
+  size = size + 8;
+  goto B_a;
+  label B_e:
+  1870720[0]:int = 48;
+  size = 0;
+  goto B_a;
+  label B_d:
+  size[0]:int = c;
+  size[1]:int = size[1]:int + e;
+  i = c + (-8 - c & 7);
+  i[1] = g | 3;
+  e = b + (-8 - b & 7);
+  h = e - (d = g + i);
+  if (1870748[0]:int == e) {
+    1870748[0]:int = d;
+    1870736[0]:int = (size = 1870736[0]:int + h);
+    d[1]:int = size | 1;
+    goto B_dc;
+  }
+  if (1870744[0]:int == e) {
+    1870744[0]:int = d;
+    1870732[0]:int = (size = 1870732[0]:int + h);
+    d[1]:int = size | 1;
+    (size + d)[0]:int = size;
+    goto B_dc;
+  }
+  size = e[1]:int;
+  if ((size & 3) == 1) {
+    j = size & -8;
+    c = e[3]:int;
+    if (size <= 255) {
+      b = e[2]:int;
+      if (b == c) {
+        1870724[0]:int = 1870724[0]:int & -2 << (size >> 3);
+        goto B_hc;
+      }
+      b[3]:int = c;
+      c[2] = b;
+      goto B_hc;
+    }
+    g = e[6]:int;
+    if (c != e) {
+      size = e[2]:int;
+      size[3]:int = c;
+      c[2] = size;
+      goto B_kc;
+    }
+    size = e[5]:int;
+    b = if (size) {
+          e + 20
+        } else {
+          size = e[4]:int;
+          if (eqz(size)) goto B_mc;
+          e + 16;
+        }
+    loop L_oc {
+      f = b;
+      c = size;
+      b = c + 20;
+      size = size[5]:int;
+      if (size) continue L_oc;
+      b = c + 16;
+      size = c[4];
+      if (size) continue L_oc;
+    }
+    f[0] = 0;
+    goto B_kc;
+    label B_mc:
+    c = 0;
+    label B_kc:
+    if (eqz(g)) goto B_hc;
+    size = e[7]:int;
+    b = size << 2;
+    if (b[467757]:int == e) {
+      (b + 1871028)[0]:int = c;
+      if (c) goto B_pc;
+      1870728[0]:int = 1870728[0]:int & -2 << size;
+      goto B_hc;
+    }
+    if (e == g[4]) {
+      g[4] = c;
+      goto B_rc;
+    }
+    g[5] = c;
+    label B_rc:
+    if (eqz(c)) goto B_hc;
+    label B_pc:
+    c[6] = g;
+    size = e[4]:int;
+    if (size) {
+      c[4] = size;
+      size[6]:int = c;
+    }
+    size = e[5]:int;
+    if (eqz(size)) goto B_hc;
+    c[5] = size;
+    size[6]:int = c;
+    label B_hc:
+    h = h + j;
+    e = e + j;
+    size = e[1]:int;
+  }
+  e[1]:int = size & -2;
+  d[1]:int = h | 1;
+  (d + h)[0]:int = h;
+  if (h <= 255) {
+    size = (h & 248) + 1870764;
+    b = {
+          b = 1870724[0]:int;
+          if (eqz(b & (c = 1 << (h >> 3)))) {
+            1870724[0]:int = b | c;
+            size;
+            goto B_vc;
+          }
+          size[2]:int;
+          label B_vc:
+        }
+    size[2]:int = d;
+    b[3]:int = d;
+    d[3]:int = size;
+    d[2]:int = b;
+    goto B_dc;
+  }
+  c = 31;
+  if (h <= 16777215) { c = ((h >> 38 - (size = clz(h >> 8)) & 1) | size << 1) ^ 62 }
+  d[7]:int = c;
+  d[4]:long@4 = 0L;
+  size = (c << 2) + 1871028;
+  b = 1870728[0]:int;
+  if (eqz(b & (f = 1 << c))) {
+    1870728[0]:int = b | f;
+    size[0]:int = d;
+    goto B_zc;
+  }
+  c = h << select_if(25 - (c >> 1), 0, c != 31);
+  b = size[0]:int;
+  loop L_bd {
+    size = b;
+    if ((size[1]:int & -8) == h) goto B_yc;
+    b = c >> 29;
+    c = c << 1;
+    f = size + (b & 4);
+    b = f[4];
+    if (b) continue L_bd;
+  }
+  f[4] = d;
+  label B_zc:
+  d[6]:int = size;
+  d[3]:int = d;
+  d[2]:int = d;
+  goto B_dc;
+  label B_yc:
+  b = size[2]:int;
+  b[3]:int = d;
+  size[2]:int = d;
+  d[6]:int = 0;
+  d[3]:int = size;
+  d[2]:int = b;
+  label B_dc:
+  size = i + 8;
+  goto B_a;
+  label B_c:
+  if (eqz(i)) goto B_cd;
+  b = f[7];
+  c = b << 2;
+  if (c[467757] == f) {
+    (c + 1871028)[0]:int = size;
+    if (size) goto B_dd;
+    1870728[0]:int = (h = h & -2 << b);
+    goto B_cd;
+  }
+  if (f == i[4]) {
+    i[4] = size;
+    goto B_fd;
+  }
+  i[5] = size;
+  label B_fd:
+  if (eqz(size)) goto B_cd;
+  label B_dd:
+  size[6]:int = i;
+  b = f[4];
+  if (b) {
+    size[4]:int = b;
+    b[6]:int = size;
+  }
+  b = f[5];
+  if (eqz(b)) goto B_cd;
+  size[5]:int = b;
+  b[6]:int = size;
+  label B_cd:
+  if (d <= 15) {
+    f[1] = (size = d + g) | 3;
+    size = size + f;
+    size[1]:int = size[1]:int | 1;
+    goto B_id;
+  }
+  f[1] = g | 3;
+  e = f + g;
+  e[1]:int = d | 1;
+  (d + e)[0]:int = d;
+  if (d <= 255) {
+    size = (d & 248) + 1870764;
+    b = {
+          b = 1870724[0]:int;
+          if (eqz(b & (c = 1 << (d >> 3)))) {
+            1870724[0]:int = b | c;
+            size;
+            goto B_ld;
+          }
+          size[2]:int;
+          label B_ld:
+        }
+    size[2]:int = e;
+    b[3]:int = e;
+    e[3]:int = size;
+    e[2]:int = b;
+    goto B_id;
+  }
+  size = 31;
+  if (d <= 16777215) { size = ((d >> 38 - (size = clz(d >> 8)) & 1) | size << 1) ^ 62 }
+  e[7]:int = size;
+  e[4]:long@4 = 0L;
+  b = (size << 2) + 1871028;
+  if (eqz(h & (c = 1 << size))) {
+    1870728[0]:int = c | h;
+    b[0]:int = e;
+    e[6]:int = b;
+    goto B_pd;
+  }
+  size = d << select_if(25 - (size >> 1), 0, size != 31);
+  b = b[0]:int;
+  loop L_rd {
+    c = b;
+    if ((c[1] & -8) == d) goto B_od;
+    b = size >> 29;
+    size = size << 1;
+    h = c + (b & 4);
+    b = h[4];
+    if (b) continue L_rd;
+  }
+  h[4] = e;
+  e[6]:int = c;
+  label B_pd:
+  e[3]:int = e;
+  e[2]:int = e;
+  goto B_id;
+  label B_od:
+  size = c[2];
+  size[3]:int = e;
+  c[2] = e;
+  e[6]:int = 0;
+  e[3]:int = c;
+  e[2]:int = size;
+  label B_id:
+  size = f + 8;
+  goto B_a;
+  label B_b:
+  if (eqz(j)) goto B_sd;
+  b = c[7];
+  f = b << 2;
+  if (f[467757] == c) {
+    (f + 1871028)[0]:int = size;
+    if (size) goto B_td;
+    1870728[0]:int = l & -2 << b;
+    goto B_sd;
+  }
+  if (c == j[4]) {
+    j[4] = size;
+    goto B_vd;
+  }
+  j[5] = size;
+  label B_vd:
+  if (eqz(size)) goto B_sd;
+  label B_td:
+  size[6]:int = j;
+  b = c[4];
+  if (b) {
+    size[4]:int = b;
+    b[6]:int = size;
+  }
+  b = c[5];
+  if (eqz(b)) goto B_sd;
+  size[5]:int = b;
+  b[6]:int = size;
+  label B_sd:
+  if (d <= 15) {
+    c[1] = (size = d + g) | 3;
+    size = size + c;
+    size[1]:int = size[1]:int | 1;
+    goto B_yd;
+  }
+  c[1] = g | 3;
+  f = c + g;
+  f[1] = d | 1;
+  (d + f)[0]:int = d;
+  if (i) {
+    size = (i & -8) + 1870764;
+    b = 1870744[0]:int;
+    e = {
+          h = 1 << (i >> 3);
+          if (eqz(h & e)) {
+            1870724[0]:int = e | h;
+            size;
+            goto B_be;
+          }
+          size[2]:int;
+          label B_be:
+        }
+    size[2]:int = b;
+    e[3]:int = b;
+    b[3]:int = size;
+    b[2]:int = e;
+  }
+  1870744[0]:int = f;
+  1870732[0]:int = d;
+  label B_yd:
+  size = c + 8;
+  label B_a:
+  g_a = k + 16;
+  return size;
+}
+

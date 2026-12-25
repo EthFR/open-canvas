@@ -1,0 +1,577 @@
+// Function 4900
+// Public source: icu::ICUService::clearServiceCache() | third_party/externals/icu/source/common/serv.cpp | match: exact
+function fn_4900(a:int_ptr) { // func4900
+  var b:int_ptr = a[20];
+  if (b) {
+    var c:int = b[0];
+    if (c) { fn_367(c) }
+    fn_222(b);
+  }
+  a[20] = 0;
+}
+
+// Function 4901
+// Public source: SkReadPixelsRec::trim(int, int) | src/core/SkReadPixelsRec.cpp | match: close
+// Direct call path from pencil_image_encode_to_bytes
+function via_image_encode_to_bytes_4901(a:int, b:int, c:int):int { // func4901
+  var j:int;
+  var d:int = g_a - 48;
+  g_a = d;
+  var k:long = a[5]:int;
+  var g:int = a + 8;
+  var e:int = g[1]:int;
+  if (e >= 30) { unreachable }
+  e = ((e << 2) + 129996)[0]:int;
+  if (eqz(a[0]:int)) goto B_b;
+  k = i64_extend_i32_s(e) * k;
+  if (k > 2147483647L) goto B_b;
+  if (a[1]:int <= i32_wrap_i64(k) - 1) goto B_b;
+  var h:int = a[5]:int;
+  if (h <= 0) goto B_b;
+  var i:int = a[6]:int;
+  if (i <= 0) goto B_b;
+  e = a[7]:int;
+  if (e == -2147483648) goto B_b;
+  var f:int = a[8]:int;
+  if (f == -2147483648) goto B_b;
+  d[9]:int = f;
+  d[11]:int =
+    select_if(2147483647L,
+              k = i64_extend_i32_s(f) + i64_extend_i32_u(i),
+              k >= 2147483647L);
+  d[8]:int = e;
+  d[10]:int =
+    select_if(2147483647L,
+              k = i64_extend_i32_s(e) + i64_extend_i32_u(h),
+              k >= 2147483647L);
+  d[6]:int = c;
+  d[5]:int = b;
+  d[3]:long@4 = 0L;
+  b = d + 32;
+  if (eqz(fn_248(b, b, b = d + 12))) goto B_b;
+  let t0 = a[1]:uint;
+  if ((c = g[1]:int) >= 30) { unreachable }
+  c = ((c << 2) + 129996)[0]:int;
+  k = t0 * i64_extend_i32_u(0 - (f >> 31 & f));
+  if (i32_wrap_i64(k >> 32L)) goto B_b;
+  var l:long = 
+    i64_extend_i32_u(0 - (e >> 31 & e)) * i64_extend_i32_u(c);
+  if (i32_wrap_i64(l >> 32L)) goto B_b;
+  c = i32_wrap_i64(l);
+  e = c + i32_wrap_i64(k);
+  if (e < c) goto B_b;
+  a[0]:int = a[0]:int + e;
+  e = d[9]:int;
+  f = d[11]:int;
+  h = d[8]:int;
+  i = d[10]:int;
+  c = g[0]:int;
+  if (c) { AtomicRmw(c, 1) }
+  b[0]:int = c;
+  b[1]:long@4 = g[1]:long@4;
+  b[3]:long@4 =
+    i64_extend_i32_u(i - h) | i64_extend_i32_u(f - e) << 32L;
+  fn_390(g, b);
+  a[5]:long@4 = b[3]:long@4;
+  fn_211(b);
+  a[7]:int = d[8]:int;
+  a[8]:int = d[9]:int;
+  j = 1;
+  label B_b:
+  g_a = d + 48;
+  return j;
+}
+
+// Function 4902
+function fn_4902(a:int_ptr, b:int_ptr, c:int_ptr) { // func4902
+  var e:{ a:int, b:int }
+  var d:int_ptr;
+  var g:int_ptr = g_a - 16;
+  g_a = g;
+  fn_780(b);
+  if (c[0] <= 0) {
+    let t0 = b[4];
+    b[4] = 3850;
+    var i:int = t0;
+    fn_409(1858264);
+    e = {
+          if (c[0] > 0) goto B_e;
+          d = a[21];
+          if (d) goto B_e;
+          d = fn_228(56);
+          if (eqz(d)) goto B_d;
+          d[0] = 0;
+          if (c[0] > 0) goto B_f;
+          e = d + 4;
+          fn_1483(e, 4091, 3849, 0, c);
+          if (c[0] > 0) goto B_f;
+          d[0] = e;
+          d[5];
+          d[5] = 3850;
+          label B_f:
+          a[21] = d;
+          e = a[19];
+          if (eqz(e)) goto B_e;
+          e = e.b;
+          if (e > 0) {
+            loop L_h {
+              var h:int_ptr = a[19];
+              var f:int_ptr = 0;
+              d = e - 1;
+              if (d < 0) goto B_i;
+              if (d >= h[1]) goto B_i;
+              f = (h[3])[d]:int;
+              label B_i:
+              call_indirect(f, a[21], c, (f[0])[4]:int);
+              let t1 = e > 1;
+              e = d;
+              if (t1) continue L_h;
+            }
+            d = a[21];
+          }
+          if (c[0] <= 0) goto B_e;
+          if (d) {
+            e = d[0];
+            if (e) { fn_367(e) }
+            fn_222(d);
+          }
+          d = 0;
+          a[21] = 0;
+          label B_e:
+          d;
+          goto B_c;
+          label B_d:
+          a[21] = 0;
+          c[0] = 7;
+          0;
+          label B_c:
+        }
+    if (eqz(e)) goto B_b;
+    a = call_indirect(a, 0, c, (a[0])[13]:int);
+    g[3] = -1;
+    if (c[0] > 0) goto B_m;
+    if (eqz(a)) {
+      loop L_o {
+        d = fn_1482(e.a, g + 12);
+        if (eqz(d)) goto B_m;
+        d = d[2];
+        d = call_indirect(d, (d[0])[7]:int);
+        if (d) goto B_p;
+        if (c[0] > 0) goto B_p;
+        c[0] = 7;
+        label B_p:
+        fn_902(b, d, c);
+        if (c[0] <= 0) continue L_o;
+        goto B_m;
+      }
+      unreachable;
+    }
+    loop L_q {
+      d = fn_1482(e.a, g + 12);
+      if (eqz(d)) goto B_m;
+      if (call_indirect(a, d = d[2], (a[0])[8]:int)) {
+        d = call_indirect(d, (d[0])[7]:int);
+        if (d) goto B_s;
+        if (c[0] > 0) goto B_s;
+        c[0] = 7;
+        label B_s:
+        fn_902(b, d, c);
+      }
+      if (c[0] <= 0) continue L_q;
+    }
+    goto B_l;
+    label B_m:
+    if (eqz(a)) goto B_b;
+    label B_l:
+    call_indirect(a, (a[0])[1]:int);
+    label B_b:
+    AtomicLoad(1858288);
+    if (c[0] > 0) { fn_780(b) }
+    b[4];
+    b[4] = i;
+  }
+  g_a = g + 16;
+}
+
+// Function 4903
+// Public source: icu::ICUService::~ICUService() | third_party/externals/icu/source/common/serv.cpp | match: close
+// Initial table slot: 4209
+function fn_4903(a:int_ptr):int { // func4903
+  a[0] = 1822028;
+  fn_409(1858264);
+  call_indirect(a, (a[0])[18]:int);
+  var b:int_ptr = a[19];
+  if (b) { call_indirect(b, (b[0])[1]:int) }
+  a[19] = 0;
+  AtomicLoad(1858288);
+  fn_268(a + 8);
+  return fn_4907(a);
+}
+
+// Function 4904
+function fn_4904(a:int_ptr, b:int, c:int, d:int) { // func4904
+  let t0 = a[0];
+  if (a = fn_228(64)) { fn_622(a, b) }
+  fn_621(t0, a, c, d);
+}
+
+// Function 4905
+function fn_4905(a:int) { // func4905
+  var b:int;
+  b = 
+    fn_1107(a, 47, 0, select_if(a[2]:int, (b = a[2]:short) >> 5, b < 0));
+  if (b >= 0) {
+    b = b + 1;
+    if (b == 2147483647) {
+      a[2]:short = select_if(2, (a = a[2]:ushort) & 30, a & 1);
+      return ;
+    }
+    fn_854(a, 0, b, 0, 0, 0);
+  }
+}
+
+// Function 4906
+// Public source: SkFloatToHalf(float) | src/core/SkHalf.cpp | match: close
+function fn_4906(a:float):int { // func4906
+  var c:int;
+  var b:int;
+  var d:float;
+  return 
+    if (a != a) {
+      31745
+    } else {
+      b = 
+        i32_reinterpret_f32(
+          select_if(
+            0.5f,
+            d = (a = f32_reinterpret_i32(
+                       select_if(1199570944,
+                                 b = (c = i32_reinterpret_f32(a)) & 2147483647,
+                                 b >= 1199570944))) *
+                8192.0f,
+            d < 0.5f)) &
+        2139095040;
+      (b >> 13) + i32_reinterpret_f32(a + f32_reinterpret_i32(b)) + 2048 |
+      (c >> 16 & 32768);
+    } &
+    65535;
+}
+
+// Function 4907
+// Public source: icu::ICUNotifier::~ICUNotifier() | third_party/externals/icu/source/common/servnotf.cpp | match: likely
+// Initial table slot: 4187
+function fn_4907(a:{ a:int, b:int }):int { // func4907
+  a.a = 1821888;
+  fn_409(1858228);
+  var b:int_ptr = a.b;
+  if (b) { call_indirect(b, (b[0])[1]:int) }
+  a.b = 0;
+  AtomicLoad(1858252);
+  return a;
+}
+
+// Function 4908
+// Public source: icu::RuleBasedBreakIterator::handleSafePrevious(int) | third_party/externals/icu/source/common/rbbi.cpp | match: exact
+function fn_4908(a:int, b:int):int { // func4908
+  var f:int_ptr = a[56]:int;
+  var c:int_ptr = f;
+  var h:ubyte_ptr = c[2];
+  var d:int_ptr = (c[6])[23]:byte;
+  var j:long = i64_extend_i32_s(b);
+  var i:long = j - a[18]:long;
+  c = i >= 0L & i < i64_extend_i32_s(b = a[35]:int);
+  var e:int = a + 112;
+  var g:int_ptr = f[2];
+  if (h[16] & 4) {
+    if (d == 2) {
+      if (eqz(c)) goto B_g;
+      if ((a[40]:int)[c = i32_wrap_i64(i)]:ushort > 56319) goto B_g;
+      a[38]:int = c;
+      goto B_f;
+      label B_g:
+      fn_297(e, j);
+      if (eqz(a[56]:int)) goto B_c;
+      b = a[35]:int;
+      c = a[38]:int;
+      label B_f:
+      if (eqz({
+                if (b >= c) {
+                  a[18]:long + i64_extend_i32_s(c);
+                  goto B_h;
+                }
+                call_indirect(e, (a[41]:int)[10]:int);
+                label B_h:
+              })) goto B_c;
+      c = a[38]:int;
+      if (c <= 0) goto B_l;
+      b = (a[40]:int + (c << 1) - 2)[0]:ushort;
+      if (b > 55295) goto B_l;
+      a[38]:int = c - 1;
+      goto B_k;
+      label B_l:
+      b = fn_956(e);
+      if (b == -1) goto B_j;
+      label B_k:
+      h = g + 23;
+      c = g[1];
+      loop L_m {
+        d = (a[56]:int)[6]:int;
+        f = d[1];
+        d = (({
+                if (b <= 65535) {
+                  (d[0] + (b >> 5 & 134217726))[0]:ushort + (b & 63);
+                  goto B_n;
+                }
+                if (b <= 1114111) {
+                  if (d[4] <= b) {
+                    d[3] - 2;
+                    goto B_n;
+                  }
+                  fn_359(d, b);
+                  goto B_n;
+                }
+                d[3] - 1;
+                label B_n:
+              } +
+              f)[0]:ubyte +
+             c + h)[0]:ubyte;
+        if (eqz(d)) goto B_j;
+        f = g[1];
+        c = a[38]:int;
+        if (c <= 0) goto B_s;
+        b = (a[40]:int + (c << 1) - 2)[0]:ushort;
+        if (b > 55295) goto B_s;
+        a[38]:int = c - 1;
+        goto B_r;
+        label B_s:
+        b = fn_956(e);
+        label B_r:
+        c = d * f;
+        if (b != -1) continue L_m;
+      }
+      label B_j:
+      b = a[38]:int;
+      if (b <= a[35]:int) goto B_b;
+      goto B_a;
+    }
+    if (eqz(c)) goto B_u;
+    if ((a[40]:int)[c = i32_wrap_i64(i)]:ushort > 56319) goto B_u;
+    a[38]:int = c;
+    goto B_t;
+    label B_u:
+    fn_297(e, j);
+    if (eqz(a[56]:int)) goto B_c;
+    b = a[35]:int;
+    c = a[38]:int;
+    label B_t:
+    if (eqz({
+              if (b >= c) {
+                a[18]:long + i64_extend_i32_s(c);
+                goto B_v;
+              }
+              call_indirect(e, (a[41]:int)[10]:int);
+              label B_v:
+            })) goto B_c;
+    c = a[38]:int;
+    if (c <= 0) goto B_z;
+    b = (a[40]:int + (c << 1) - 2)[0]:ushort;
+    if (b > 55295) goto B_z;
+    a[38]:int = c - 1;
+    goto B_y;
+    label B_z:
+    b = fn_956(e);
+    if (b == -1) goto B_x;
+    label B_y:
+    h = g + 23;
+    c = g[1];
+    loop L_aa {
+      d = (a[56]:int)[6]:int;
+      d = ((d[1] +
+            ({
+               if (b <= 65535) {
+                 (d[0] + (b >> 5 & 134217726))[0]:ushort + (b & 63);
+                 goto B_ba;
+               }
+               if (b <= 1114111) {
+                 if (d[4] <= b) {
+                   d[3] - 2;
+                   goto B_ba;
+                 }
+                 fn_359(d, b);
+                 goto B_ba;
+               }
+               d[3] - 1;
+               label B_ba:
+             } <<
+             1))[0]:ushort +
+           c + h)[0]:ubyte;
+      if (eqz(d)) goto B_x;
+      f = g[1];
+      c = a[38]:int;
+      if (c <= 0) goto B_ga;
+      b = (a[40]:int + (c << 1) - 2)[0]:ushort;
+      if (b > 55295) goto B_ga;
+      a[38]:int = c - 1;
+      goto B_fa;
+      label B_ga:
+      b = fn_956(e);
+      label B_fa:
+      c = d * f;
+      if (b != -1) continue L_aa;
+    }
+    label B_x:
+    b = a[38]:int;
+    if (b <= a[35]:int) goto B_b;
+    goto B_a;
+  }
+  if (d == 2) {
+    if (eqz(c)) goto B_ja;
+    if ((a[40]:int)[c = i32_wrap_i64(i)]:ushort > 56319) goto B_ja;
+    a[38]:int = c;
+    goto B_ia;
+    label B_ja:
+    fn_297(e, j);
+    if (eqz(a[56]:int)) goto B_c;
+    b = a[35]:int;
+    c = a[38]:int;
+    label B_ia:
+    if (eqz({
+              if (b >= c) {
+                a[18]:long + i64_extend_i32_s(c);
+                goto B_ka;
+              }
+              call_indirect(e, (a[41]:int)[10]:int);
+              label B_ka:
+            })) goto B_c;
+    c = a[38]:int;
+    if (c <= 0) goto B_oa;
+    b = (a[40]:int + (c << 1) - 2)[0]:ushort;
+    if (b > 55295) goto B_oa;
+    a[38]:int = c - 1;
+    goto B_na;
+    label B_oa:
+    b = fn_956(e);
+    if (b == -1) goto B_ma;
+    label B_na:
+    h = g + 26;
+    c = g[1];
+    loop L_pa {
+      d = (a[56]:int)[6]:int;
+      f = d[1];
+      d = (c + h +
+           (({
+               if (b <= 65535) {
+                 (d[0] + (b >> 5 & 134217726))[0]:ushort + (b & 63);
+                 goto B_qa;
+               }
+               if (b <= 1114111) {
+                 if (d[4] <= b) {
+                   d[3] - 2;
+                   goto B_qa;
+                 }
+                 fn_359(d, b);
+                 goto B_qa;
+               }
+               d[3] - 1;
+               label B_qa:
+             } +
+             f)[0]:ubyte <<
+            1))[0]:ushort;
+      if (eqz(d)) goto B_ma;
+      f = g[1];
+      c = a[38]:int;
+      if (c <= 0) goto B_va;
+      b = (a[40]:int + (c << 1) - 2)[0]:ushort;
+      if (b > 55295) goto B_va;
+      a[38]:int = c - 1;
+      goto B_ua;
+      label B_va:
+      b = fn_956(e);
+      label B_ua:
+      c = d * f;
+      if (b != -1) continue L_pa;
+    }
+    label B_ma:
+    b = a[38]:int;
+    if (b <= a[35]:int) goto B_b;
+    goto B_a;
+  }
+  if (eqz(c)) goto B_xa;
+  if ((a[40]:int)[c = i32_wrap_i64(i)]:ushort > 56319) goto B_xa;
+  a[38]:int = c;
+  goto B_wa;
+  label B_xa:
+  fn_297(e, j);
+  if (eqz(a[56]:int)) goto B_c;
+  b = a[35]:int;
+  c = a[38]:int;
+  label B_wa:
+  if (eqz({
+            if (b >= c) {
+              a[18]:long + i64_extend_i32_s(c);
+              goto B_ya;
+            }
+            call_indirect(e, (a[41]:int)[10]:int);
+            label B_ya:
+          })) goto B_c;
+  c = a[38]:int;
+  if (c <= 0) goto B_cb;
+  b = (a[40]:int + (c << 1) - 2)[0]:ushort;
+  if (b > 55295) goto B_cb;
+  a[38]:int = c - 1;
+  goto B_bb;
+  label B_cb:
+  b = fn_956(e);
+  if (b == -1) goto B_ab;
+  label B_bb:
+  h = g + 26;
+  c = g[1];
+  loop L_db {
+    d = (a[56]:int)[6]:int;
+    f = d[1];
+    d = (c + h +
+         ((f +
+           ({
+              if (b <= 65535) {
+                (d[0] + (b >> 5 & 134217726))[0]:ushort + (b & 63);
+                goto B_eb;
+              }
+              if (b <= 1114111) {
+                if (d[4] <= b) {
+                  d[3] - 2;
+                  goto B_eb;
+                }
+                fn_359(d, b);
+                goto B_eb;
+              }
+              d[3] - 1;
+              label B_eb:
+            } <<
+            1))[0]:ushort <<
+          1))[0]:ushort;
+    if (eqz(d)) goto B_ab;
+    f = g[1];
+    c = a[38]:int;
+    if (c <= 0) goto B_jb;
+    b = (a[40]:int + (c << 1) - 2)[0]:ushort;
+    if (b > 55295) goto B_jb;
+    a[38]:int = c - 1;
+    goto B_ib;
+    label B_jb:
+    b = fn_956(e);
+    label B_ib:
+    c = d * f;
+    if (b != -1) continue L_db;
+  }
+  label B_ab:
+  b = a[38]:int;
+  if (b <= a[35]:int) goto B_b;
+  return i32_wrap_i64(call_indirect(e, (a[41]:int)[10]:int));
+  label B_c:
+  return -1;
+  label B_b:
+  return i32_wrap_i64(a[18]:long + i64_extend_i32_u(b));
+  label B_a:
+  return i32_wrap_i64(call_indirect(e, (a[41]:int)[10]:int));
+}
+

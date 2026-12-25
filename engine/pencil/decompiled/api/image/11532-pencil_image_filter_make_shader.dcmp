@@ -1,0 +1,34 @@
+// Function 11532
+// Exports: Ne = pencil_image_filter_make_shader
+function pencil_image_filter_make_shader(a:{ a:int, b:int }):int { // func11532
+  var c:int;
+  var b:int = g_a - 32;
+  g_a = b;
+  if (a) {
+    c = a.b;
+    if (c <= 0) goto B_b;
+    a.b = c + 1;
+  }
+  b[20]:byte = 0;
+  b[4]:byte = 0;
+  b[7]:int = a;
+  via_image_filter_make_shader_2028(b + 24, b + 28, 0, b + 4);
+  a = b[7]:int;
+  if (eqz(a)) goto B_d;
+  c = a.b;
+  if (c <= 0) goto B_a;
+  a.b = c - 1;
+  if (c != 1) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  label B_d:
+  let t0 = b[6]:int;
+  g_a = b + 32;
+  return t0;
+  label B_b:
+  fn_479();
+  unreachable;
+  label B_a:
+  fn_407();
+  return unreachable;
+}
+

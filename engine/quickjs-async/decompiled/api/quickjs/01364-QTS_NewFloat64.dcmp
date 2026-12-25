@@ -1,0 +1,26 @@
+// Function 1364
+// Exports: Z = QTS_NewFloat64
+function QTS_NewFloat64(context:int, value:double):int { // func1364
+  var c:long;
+  return 
+    fn_48(
+      {
+        if (eqz(value <= 2147483647.0 & value >= -2147483648.0)) {
+          c = i64_reinterpret_f64(value);
+          goto B_b;
+        }
+        c = i64_reinterpret_f64(value);
+        if (
+          c !=
+          i64_reinterpret_f64(f64_convert_i32_s(context = i32_trunc_sat_f64_s(value)))) goto B_b;
+        i64_extend_i32_u(context);
+        goto B_a;
+        label B_b:
+        select_if(-42949672960L,
+                  c - 9221120279990763520L,
+                  (i64_reinterpret_f64(value) & 9223372036854775807L) >
+                  9218868437227405312L);
+        label B_a:
+      });
+}
+

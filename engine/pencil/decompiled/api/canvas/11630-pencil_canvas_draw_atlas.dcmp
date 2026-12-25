@@ -1,0 +1,39 @@
+// Function 11630
+// Exports: Pd = pencil_canvas_draw_atlas
+function pencil_canvas_draw_atlas(canvas:int, image:int, transforms:int, textureRects:int, colors:int, count:int, blendMode:int, filterMode:int, mipmapMode:int, paint:int) { // func11630
+  var k:int = g_a - 80;
+  g_a = k;
+  k[19]:int = mipmapMode;
+  k[18]:int = filterMode;
+  k[16]:long@4 = 0L;
+  k[60]:byte = 0;
+  k[14]:int = 0;
+  if (eqz(transforms)) {
+    if (eqz(count)) goto B_c;
+    fn_631();
+    unreachable;
+  }
+  if (count >= 268435455) goto B_b;
+  if (textureRects) goto B_c;
+  if (count) goto B_a;
+  label B_c:
+  k[13]:int = count;
+  k[12]:int = transforms;
+  k[11]:int = count;
+  k[10]:int = textureRects;
+  k[8]:int = colors;
+  k[9]:int = select_if(count, 0, colors);
+  k[3]:long = k[12]:long@4;
+  k[2]:long = k[10]:long@4;
+  k[1]:long = k[8]:long@4;
+  fn_3295(canvas, image, k + 24, k + 16, k + 8, blendMode, k + 56, 0, paint);
+  g_a = k + 80;
+  return ;
+  label B_b:
+  fn_613();
+  unreachable;
+  label B_a:
+  fn_631();
+  unreachable;
+}
+

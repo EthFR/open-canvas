@@ -1,0 +1,47 @@
+// Function 11540
+// Exports: Pe = pencil_image_filter_make_displacement_map
+function pencil_image_filter_make_displacement_map(a:{ a:int, b:int }, b:int, c:float, d:int_ptr, e:int_ptr):int { // func11540
+  var f:int = g_a - 32;
+  g_a = f;
+  if (d) {
+    var g:int = d[1];
+    if (g <= 0) goto B_b;
+    d[1] = g + 1;
+  }
+  f[6]:int = d;
+  if (e) {
+    d = e[1];
+    if (d <= 0) goto B_b;
+    e[1] = d + 1;
+  }
+  f[5]:int = e;
+  f[16]:byte = 0;
+  f[0]:byte = 0;
+  via_image_filter_make_displacement_map_5165(f + 28, a, b, c, f + 24, f + 20, f);
+  a = f[5]:int;
+  if (eqz(a)) goto B_e;
+  b = a.b;
+  if (b <= 0) goto B_a;
+  a.b = b - 1;
+  if (b != 1) goto B_e;
+  call_indirect(a, a.a[2]:int);
+  label B_e:
+  a = f[6]:int;
+  if (eqz(a)) goto B_f;
+  b = a.b;
+  if (b <= 0) goto B_a;
+  a.b = b - 1;
+  if (b != 1) goto B_f;
+  call_indirect(a, a.a[2]:int);
+  label B_f:
+  let t0 = f[7]:int;
+  g_a = f + 32;
+  return t0;
+  label B_b:
+  fn_479();
+  unreachable;
+  label B_a:
+  fn_407();
+  return unreachable;
+}
+

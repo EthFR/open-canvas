@@ -1,0 +1,22 @@
+// Function 11619
+// Exports: Od = pencil_canvas_draw_patch
+function pencil_canvas_draw_patch(canvas:int_ptr, cubics:int, colors:int, texCoords:int, blendMode:int, paint:int) { // func11619
+  var g:int = g_a + -64;
+  g_a = g;
+  if (paint) {
+    fn_286(g + 12, paint);
+    goto B_a;
+  }
+  paint = g + 12;
+  paint[0]:simd@4 = V128;
+  paint[12]:int = 0;
+  paint[10]:long@4 = 4647714815446351872L;
+  paint[4]:simd@4 = V128;
+  paint[8]:long@4 = 4575657221408423936L;
+  label B_a:
+  paint = g + 12;
+  if (cubics) { call_indirect(canvas, cubics, colors, texCoords, blendMode, paint, (canvas[0])[33]:int) }
+  fn_249(paint);
+  g_a = g - -64;
+}
+

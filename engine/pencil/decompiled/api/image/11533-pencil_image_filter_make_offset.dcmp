@@ -1,0 +1,34 @@
+// Function 11533
+// Exports: Ie = pencil_image_filter_make_offset
+function pencil_image_filter_make_offset(a:float, b:float, c:{ a:int, b:int }):int { // func11533
+  var e:int;
+  var d:int = g_a - 32;
+  g_a = d;
+  if (c) {
+    e = c.b;
+    if (e <= 0) goto B_b;
+    c.b = e + 1;
+  }
+  d[6]:int = c;
+  d[20]:byte = 0;
+  d[4]:byte = 0;
+  via_image_filter_make_offset_5163(d + 28, a, b, d + 24, d + 4);
+  c = d[6]:int;
+  if (eqz(c)) goto B_d;
+  e = c.b;
+  if (e <= 0) goto B_a;
+  c.b = e - 1;
+  if (e != 1) goto B_d;
+  call_indirect(c, c.a[2]:int);
+  label B_d:
+  let t0 = d[7]:int;
+  g_a = d + 32;
+  return t0;
+  label B_b:
+  fn_479();
+  unreachable;
+  label B_a:
+  fn_407();
+  return unreachable;
+}
+

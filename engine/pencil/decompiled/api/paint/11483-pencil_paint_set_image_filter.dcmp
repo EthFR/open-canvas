@@ -1,0 +1,30 @@
+// Function 11483
+// Exports: Cf = pencil_paint_set_image_filter
+function pencil_paint_set_image_filter(paint:{ a:int, b:int }, image_filter:int_ptr) { // func11483
+  var c:int_ptr = g_a - 16;
+  g_a = c;
+  if (image_filter) {
+    var d:int = image_filter[1];
+    if (d <= 0) goto B_b;
+    image_filter[1] = d + 1;
+  }
+  c[3] = image_filter;
+  fn_1029(paint, c + 12);
+  paint = c[3];
+  if (eqz(paint)) goto B_d;
+  image_filter = paint.b;
+  if (image_filter <= 0) goto B_a;
+  paint.b = image_filter - 1;
+  if (image_filter != 1) goto B_d;
+  call_indirect(paint, paint.a[2]:int);
+  label B_d:
+  g_a = c + 16;
+  return ;
+  label B_b:
+  fn_479();
+  unreachable;
+  label B_a:
+  fn_407();
+  unreachable;
+}
+

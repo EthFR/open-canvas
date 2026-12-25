@@ -1,0 +1,57 @@
+// Function 11307
+// Exports: Li = pencil_shader_make_two_point_conical_gradient
+function pencil_shader_make_two_point_conical_gradient(a:float, b:float, c:float, d:float, e:float, f:float, g:int_ptr, h:int, i:int, j:int, k:int, l:int):int { // func11307
+  var o:long;
+  var n:int;
+  var m:int = g_a - 128;
+  g_a = m;
+  if (h >= 0) {
+    if (eqz(g)) {
+      if (eqz(h)) goto B_c;
+      fn_631();
+      unreachable;
+    }
+    if (h >= 268435455) goto B_a;
+    label B_c:
+    m[121]:short@1 = 0;
+    m[29]:int = j;
+    m[28]:int = 0;
+    m[120]:byte = l & 1;
+    m[12]:long = (o = i64_extend_i32_u(h) << 32L) | i64_extend_i32_u(g);
+    m[13]:long = select_if(o | i64_extend_i32_u(i), 0L, i);
+    m[10]:long = 69784829952L;
+    m[4]:simd = V128;
+    m[3]:simd = V128;
+    m[10]:float = b;
+    m[9]:float = a;
+    m[8]:float = e;
+    m[7]:float = d;
+    if (k) {
+      a = k[8]:float;
+      m[3]:simd = k[0]:simd@4;
+      var p:simd = k[4]:simd@4;
+      m[21]:int = 128;
+      m[20]:float = a;
+      m[4]:simd = p;
+      n = m + 48;
+    }
+    m[2]:long = m[9]:long@4;
+    m[1]:long = m[7]:long@4;
+    via_shader_make_two_point_conical_gradient_3448(m + 44, m + 16, c, m + 8, f, m + 96, n);
+    let t0 = m[11]:int;
+    if (eqz(g = m[28]:int)) goto B_f;
+    g[0] = (i = g[0]) - 1;
+    if (i != 1) goto B_f;
+    g[0] = 1;
+    free(g);
+    label B_f:
+    g_a = m + 128;
+    return t0;
+  }
+  fn_1062();
+  unreachable;
+  label B_a:
+  fn_613();
+  return unreachable;
+}
+

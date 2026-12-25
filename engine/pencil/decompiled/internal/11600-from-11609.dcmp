@@ -1,0 +1,28 @@
+// Function 11609
+// Public source: portable::lowp::lerp_1_float(SkRasterPipelineStage*, unsigned long, unsigned long, unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8]) | src/core/SkOpts.cpp | match: exact
+// Initial table slot: 789
+function fn_11609(a:int_ptr, b:int, c:int, d:simd, e:simd, f:simd, g:simd, h:simd, i:simd, j:simd, k:simd) { // func11609
+  var l:simd;
+  call_indirect(
+    a + 8,
+    b,
+    c,
+    ((((l = 
+          i16x8_splat(b = i32_trunc_sat_f32_u((a[1])[0]:float * 255.0f + 0.5f))) i16x8_mul
+       d) i16x8_add
+      ((d = i16x8_splat(255 - b)) i16x8_mul h)) i16x8_add
+     V128) i16x8_shr_u
+    8,
+    (((l i16x8_mul e) i16x8_add (d i16x8_mul i)) i16x8_add V128) i16x8_shr_u
+    8,
+    (((l i16x8_mul f) i16x8_add (d i16x8_mul j)) i16x8_add V128) i16x8_shr_u
+    8,
+    (((l i16x8_mul g) i16x8_add (d i16x8_mul k)) i16x8_add V128) i16x8_shr_u
+    8,
+    h,
+    i,
+    j,
+    k,
+    a[2]);
+}
+

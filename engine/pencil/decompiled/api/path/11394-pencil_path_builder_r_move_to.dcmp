@@ -1,0 +1,58 @@
+// Function 11394
+// Exports: Rh = pencil_path_builder_r_move_to
+function pencil_path_builder_r_move_to(builder:int, deltaX:float, deltaY:float) { // func11394
+  var g:int;
+  var d:int;
+  var e:int = g_a - 16;
+  g_a = e;
+  e[3]:float = deltaY;
+  e[2]:float = deltaX;
+  e[0]:long = e[2]:long@4;
+  deltaX = 0.0f;
+  var f:int = g_a - 16;
+  g_a = f;
+  var h:int_ptr = builder + 256;
+  var i:int = builder[76]:int;
+  deltaY = {
+        0.0f;
+        if (eqz(g = builder[65]:int)) goto B_c;
+        if (eqz(i)) goto B_b;
+        if ((builder[75]:int + i - 1)[0]:ubyte == 5) {
+          d = builder[100]:int;
+          if (d < 0) goto B_b;
+          if (d >= g) goto B_b;
+          d = h[0] + (d << 3);
+          deltaX = d[1]:float;
+          d[0]:float;
+          goto B_c;
+        }
+        d = h[0] + (g << 3);
+        deltaX = (d - 4)[0]:float;
+        (d - 8)[0]:float;
+        label B_c:
+      }
+  var j:float = e[0]:float;
+  f[1]:float = deltaX + e[1]:float;
+  f[0]:float = deltaY + j;
+  d = builder + 300;
+  if (eqz(i)) goto B_f;
+  if ((d[0]:int + i - 1)[0]:ubyte) goto B_f;
+  if (eqz(g)) goto B_b;
+  (h[0] + (g << 3) - 8)[0]:long@4 = f[0]:long;
+  goto B_e;
+  label B_f:
+  builder[100]:int = g;
+  fn_281(h, f);
+  f[15]:byte = 0;
+  fn_333(d, f + 15);
+  if ((builder[404]:ubyte - 1 & 255) <= 1) { builder[404]:byte = 0 }
+  builder[98]:int = 4;
+  label B_e:
+  g_a = f + 16;
+  goto B_a;
+  label B_b:
+  unreachable;
+  label B_a:
+  g_a = e + 16;
+}
+

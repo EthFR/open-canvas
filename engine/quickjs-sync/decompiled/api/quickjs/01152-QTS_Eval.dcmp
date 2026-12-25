@@ -1,0 +1,88 @@
+// Function 1152
+// Exports: pa = QTS_Eval
+function QTS_Eval(context:int, source:int, byteLength:int, filename:int, detectModule:int, flags:int):int { // func1152
+  var g:long;
+  var h:long;
+  var i:long;
+  var j:int = g_a - 16;
+  g_a = j;
+  let t0 = 
+    {
+      g = {
+            if (detectModule) {
+              j[2]:int = source;
+              var k:int = j + 8;
+              via_QTS_Eval_778(k, source + byteLength);
+              detectModule = 1;
+              br_table[B_d, B_e, B_f, ..B_e](via_QTS_Eval_557(k, 0) + 53)
+              label B_f:
+              detectModule = via_QTS_Eval_557(j + 8, 0);
+              detectModule = detectModule != 46 & detectModule != 40;
+              goto B_d;
+              label B_e:
+              detectModule = 0;
+              label B_d:
+              flags = detectModule | flags;
+            }
+            if ((flags & 33) == 1) {
+              g = via_QTS_Eval_556(context, source, byteLength, filename, flags | 32);
+              h = g & -4294967296L;
+              if (h != -12884901888L) {
+                if (h == 25769803776L) {
+                  fn_47(g);
+                  goto B_a;
+                }
+                fn_19(context, g);
+                fn_54(context, 6806, 0);
+                fn_47(25769803776L);
+                goto B_a;
+              }
+              source = i32_wrap_i64(g);
+              if (eqz(source)) {
+                fn_19(context, g);
+                fn_54(context, 12179, 0);
+                fn_47(25769803776L);
+                goto B_a;
+              }
+              via_QTS_Eval_777(context, g);
+              goto B_b;
+            }
+            via_QTS_Eval_556(context, source, byteLength, filename, flags);
+            label B_b:
+          }
+      if (eqz(flags & 1) | (g & -4294967296L) == 25769803776L) goto B_k;
+      br_table[B_n, B_l, B_n, B_m, ..B_k](fn_555(g) + 1)
+      label B_n:
+      fn_19(context, g);
+      fn_47(fn_256(context, source));
+      goto B_a;
+      label B_m:
+      fn_138(context, fn_554(g));
+      fn_19(context, g);
+      fn_47(25769803776L);
+      goto B_a;
+      label B_l:
+      j[1]:long = (h = fn_256(context, source));
+      if ((h & -4294967296L) == 25769803776L) {
+        fn_19(context, g);
+        fn_47(h);
+        goto B_a;
+      }
+      j[0]:long = (i = fn_111(context, 46, 0, 0, 1, j + 8));
+      fn_19(context, h);
+      if (i != 25769803776L) {
+        i = via_QTS_Eval_288(context, g, source = fn_139(context, 11871), 1, j);
+        fn_25(context, source);
+        fn_19(context, j[0]:long);
+      }
+      fn_19(context, g);
+      fn_47(i);
+      goto B_a;
+      label B_k:
+      fn_47(g);
+      label B_a:
+    }
+  g_a = j + 16;
+  return t0;
+}
+

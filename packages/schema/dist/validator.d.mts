@@ -1,0 +1,62 @@
+//#region src/validator.generated.d.ts
+export type ValidationError = {
+  path: string;
+  message: string;
+  unexpectedProperty?: boolean;
+};
+export type ValidationContext = {
+  errors: ValidationError[];
+  partial: boolean;
+  transform?: (tag: string, value: unknown) => unknown;
+};
+export declare function validate_variable(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_booleanOrVariable(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_theme(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_color(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_colorOrVariable(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_numberOrVariable(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_stringOrVariable(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_position(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_entity(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_sizingBehavior(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_size(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_blendMode(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_shaderUniforms(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_effect(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_effects(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_canHaveEffects(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_affineTransform(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_fill(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_fills(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_canHaveStroke(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_canHaveGraphics(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_rectangleish(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_variant(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_reusable(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_layout(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_variants(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_group(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_rectangle(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_ellipse(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_line(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_path(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_polygon(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_textStyle(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_textContent(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_text(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_note(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_icon(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_script(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_browser(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_idPath(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_ref(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_child(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_canHaveChildren(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_frame(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_connectionAnchor(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_connectionEndpoint(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_connection(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_page(v: unknown, ctx: ValidationContext, path: string): void;
+export declare function validate_document(v: unknown, ctx: ValidationContext, path: string): void;
+//#endregion
+//# sourceMappingURL=validator.d.mts.map

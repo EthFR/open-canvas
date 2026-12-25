@@ -1,0 +1,68 @@
+// Function 11278
+// Exports: vj = pencil_surface_make_image_snapshot
+function pencil_surface_make_image_snapshot(surface:int_ptr, bounds:int):int { // func11278
+  var g:int;
+  var d:int = g_a - 32;
+  g_a = d;
+  let t0 = 
+    {
+      if (bounds) {
+        d[0]:simd = bounds[0]:simd@4;
+        var f:int_ptr = d + 28;
+        var c:int = g_a - 48;
+        g_a = c;
+        c[7]:long@4 = 0L;
+        c[9]:int = surface[6];
+        c[10]:int = surface[7];
+        c[1]:simd@8 = d[0]:simd@4;
+        bounds = c + 8;
+        if (eqz(fn_248(bounds, bounds, c + 28))) {
+          f[0] = 0;
+          goto B_c;
+        }
+        if (c[2]:int != c[7]:int) goto B_e;
+        if (c[3]:int != c[8]:int) goto B_e;
+        if (c[4]:int != c[9]:int) goto B_e;
+        if (c[5]:int != c[10]:int) goto B_e;
+        bounds = surface[11];
+        if (eqz(bounds)) {
+          if (call_indirect(surface, (surface[0])[8]:int)) {
+            bounds = call_indirect(surface, (surface[0])[8]:int);
+            call_indirect(bounds, surface, (bounds[0]:int)[5]:int);
+          }
+          call_indirect(c + 44, surface, 0, (surface[0])[11]:int);
+          bounds = c[11]:int;
+          c[11]:int = 0;
+          var e:int_ptr = surface[11];
+          surface[11] = bounds;
+          if (e) {
+            if (AtomicRmw(e, -1) == 1) { call_indirect(e, (e[0])[2]:int) }
+            bounds = c[11]:int;
+            if (eqz(bounds)) goto B_k;
+            if (AtomicRmw(bounds, -1) != 1) goto B_k;
+            call_indirect(bounds, (bounds[0]:int)[2]:int);
+            label B_k:
+            bounds = surface[11];
+          }
+          if (eqz(bounds)) goto B_f;
+        }
+        AtomicRmw(bounds, 1);
+        g = bounds;
+        label B_f:
+        f[0] = g;
+        goto B_c;
+        label B_e:
+        call_indirect(f, surface, c + 8, (surface[0])[11]:int);
+        label B_c:
+        g_a = c + 48;
+        d[7]:int;
+        goto B_a;
+      }
+      via_surface_make_image_snapshot_1116(d, surface);
+      d[0]:int;
+      label B_a:
+    }
+  g_a = d + 32;
+  return t0;
+}
+

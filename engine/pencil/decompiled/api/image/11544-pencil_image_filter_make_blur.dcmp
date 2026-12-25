@@ -1,0 +1,33 @@
+// Function 11544
+// Exports: De = pencil_image_filter_make_blur
+function pencil_image_filter_make_blur(a:float, b:float, c:{ a:int, b:int }, d:int_ptr):int { // func11544
+  var e:int = g_a - 32;
+  g_a = e;
+  if (d) {
+    var f:int = d[1];
+    if (f <= 0) goto B_b;
+    d[1] = f + 1;
+  }
+  e[6]:int = d;
+  e[20]:byte = 0;
+  e[4]:byte = 0;
+  fn_2041(e + 28, a, b, c, e + 24, e + 4);
+  c = e[6]:int;
+  if (eqz(c)) goto B_d;
+  d = c.b;
+  if (d <= 0) goto B_a;
+  c.b = d - 1;
+  if (d != 1) goto B_d;
+  call_indirect(c, c.a[2]:int);
+  label B_d:
+  let t0 = e[7]:int;
+  g_a = e + 32;
+  return t0;
+  label B_b:
+  fn_479();
+  unreachable;
+  label B_a:
+  fn_407();
+  return unreachable;
+}
+

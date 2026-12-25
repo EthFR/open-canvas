@@ -1,0 +1,1169 @@
+// Function 11039
+// Public source: __cxxabiv1::__class_type_info::search_above_dst(__cxxabiv1::__dynamic_cast_info*, void const*, void const*, int, bool) const | match: exact
+// Initial table slot: 9349
+function fn_11039(a:int, b:int_ptr, c:int, d:int, e:int, f:int) { // func11039
+  if (fn_1249(a, b[2], f)) { fn_3628(b, c, d, e) }
+}
+
+// Function 11040
+// Initial table slot: 9345
+function fn_11040(a:int, b:int, c:int, d:int, e:int, f:int) { // func11040
+  var g:{ a:int, b:int }
+  var j:int;
+  var i:int;
+  var k:int;
+  if (fn_1249(a, b[2]:int, f)) {
+    fn_3628(b, c, d, e);
+    return ;
+  }
+  let t0 = b[53]:ubyte;
+  g = a[3]:int;
+  b[53]:byte = 0;
+  let t1 = b[52]:ubyte;
+  b[52]:byte = 0;
+  fn_3625(a[4]:int, a[5]:int, b, c, d, e, f);
+  i = t1 | (j = b[52]:ubyte);
+  var h:int = t0 | (k = b[53]:ubyte);
+  if (g < 2) goto B_b;
+  var l:int = a + 16 + (g << 3);
+  g = a + 24;
+  loop L_c {
+    if (b[54]:ubyte) goto B_b;
+    if (j & 1) {
+      if (b[6]:int == 1) goto B_b;
+      if (a[8]:ubyte & 2) goto B_d;
+      goto B_b;
+    }
+    if (eqz(k & 1)) goto B_d;
+    if (eqz(a[8]:ubyte & 1)) goto B_b;
+    label B_d:
+    b[26]:short = 0;
+    fn_3625(g.a, g.b, b, c, d, e, f);
+    k = b[53]:ubyte;
+    h = (k | h) & 1;
+    j = b[52]:ubyte;
+    i = (j | i) & 1;
+    g = g + 8;
+    if (g < l) continue L_c;
+  }
+  label B_b:
+  b[53]:byte = h & 1;
+  b[52]:byte = i & 1;
+}
+
+// Function 11041
+// Public source: __cxxabiv1::__class_type_info::search_below_dst(__cxxabiv1::__dynamic_cast_info*, void const*, int, bool) const | match: exact
+// Initial table slot: 9350
+function fn_11041(a:int, b:int, c:int, d:int, e:int) { // func11041
+  if (fn_1249(a, b[2]:int, e)) {
+    if (c != b[1]:int) goto B_a;
+    if (b[7]:int == 1) goto B_a;
+    b[7]:int = d;
+    return ;
+  }
+  if (eqz(fn_1249(a, b[0]:int, e))) goto B_a;
+  if (b[4]:int != c) { if (c != b[5]:int) goto B_c }
+  if (d != 1) goto B_a;
+  b[8]:int = 1;
+  return ;
+  label B_c:
+  b[5]:int = c;
+  b[8]:int = d;
+  b[10]:int = b[10]:int + 1;
+  if (b[9]:int != 1) goto B_e;
+  if (b[6]:int != 2) goto B_e;
+  b[54]:byte = 1;
+  label B_e:
+  b[11]:int = 4;
+  label B_a:
+}
+
+// Function 11042
+// Initial table slot: 9346
+function fn_11042(a:int, b:int, c:int, d:int, e:int) { // func11042
+  var g:int;
+  var f:{ a:int, b:int }
+  if (fn_1249(a, b[2]:int, e)) {
+    if (c != b[1]:int) goto B_a;
+    if (b[7]:int == 1) goto B_a;
+    b[7]:int = d;
+    return ;
+  }
+  if (fn_1249(a, b[0]:int, e)) {
+    if (b[4]:int != c) { if (c != b[5]:int) goto B_d }
+    if (d != 1) goto B_a;
+    b[8]:int = 1;
+    return ;
+    label B_d:
+    b[8]:int = d;
+    if (b[11]:int == 4) goto B_f;
+    f = a + 16;
+    var h:int = f + (a[3]:int << 3);
+    d = 0;
+    loop L_h {
+      if (f >= h) goto B_i;
+      b[26]:short = 0;
+      fn_3625(f.a, f.b, b, c, c, 1, e);
+      if (b[54]:ubyte) goto B_i;
+      if (b[53]:ubyte != 1) goto B_j;
+      if (b[52]:ubyte == 1) {
+        if (b[6]:int != 1) {
+          d = 1;
+          g = 1;
+          if (a[8]:ubyte & 2) goto B_j;
+        }
+        b[11]:int = 3;
+        return ;
+      }
+      d = 1;
+      if (eqz(a[8]:ubyte & 1)) goto B_g;
+      label B_j:
+      f = f + 8;
+      continue L_h;
+      label B_i:
+    }
+    b[11]:int = select_if(3, 4, d);
+    if (eqz(g)) goto B_f;
+    goto B_a;
+    label B_g:
+    b[11]:int = 3;
+    if (g) goto B_a;
+    label B_f:
+    b[5]:int = c;
+    b[10]:int = b[10]:int + 1;
+    if (b[9]:int != 1) goto B_a;
+    if (b[6]:int != 2) goto B_a;
+    b[54]:byte = 1;
+    return ;
+  }
+  f = a[3]:int;
+  fn_2685(a[4]:int, a[5]:int, b, c, d, e);
+  if (f < 2) goto B_a;
+  g = a + 16 + (f << 3);
+  f = a + 24;
+  a = a[2]:int;
+  if (eqz(a & 2)) { if (b[9]:int != 1) goto B_m }
+  loop L_o {
+    if (b[54]:ubyte) goto B_a;
+    fn_2685(f.a, f.b, b, c, d, e);
+    f = f + 8;
+    if (f < g) continue L_o;
+  }
+  goto B_a;
+  label B_m:
+  if (eqz(a & 1)) {
+    loop L_q {
+      if (b[54]:ubyte) goto B_a;
+      if (b[9]:int == 1) goto B_a;
+      fn_2685(f.a, f.b, b, c, d, e);
+      f = f + 8;
+      if (f < g) continue L_q;
+      goto B_a;
+    }
+    unreachable;
+  }
+  loop L_r {
+    if (b[54]:ubyte) goto B_a;
+    if (b[9]:int == 1) { if (b[6]:int == 1) goto B_a }
+    fn_2685(f.a, f.b, b, c, d, e);
+    f = f + 8;
+    if (f < g) continue L_r;
+  }
+  label B_a:
+}
+
+// Function 11043
+// Initial table slot: 9347
+function fn_11043(a:int_ptr, b:int, c:int, d:int) { // func11043
+  if (a[1] == (b[2]:int)[1]:int) {
+    fn_3627(b, c, d);
+    return ;
+  }
+  var e:int = a[3];
+  fn_5901(a[4], a[5], b, c, d);
+  if (e < 2) goto B_b;
+  e = a + 16 + (e << 3);
+  a = a + 24;
+  loop L_c {
+    fn_5901(a[0], a[1], b, c, d);
+    if (b[54]:ubyte) goto B_b;
+    a = a + 8;
+    if (a < e) continue L_c;
+  }
+  label B_b:
+}
+
+// Function 11044
+// Public source: __cxxabiv1::__class_type_info::has_unambiguous_public_base(__cxxabiv1::__dynamic_cast_info*, void*, int) const | match: exact
+// Initial table slot: 9351
+function fn_11044(a:int_ptr, b:int_ptr, c:int, d:int) { // func11044
+  if (a[1] == (b[2])[1]:int) { fn_3627(b, c, d) }
+}
+
+// Function 11045
+// Public source: __cxxabiv1::__si_class_type_info::has_unambiguous_public_base(__cxxabiv1::__dynamic_cast_info*, void*, int) const | match: exact
+// Initial table slot: 9355
+function fn_11045(a:{ a:int, b:int, c:int }, b:int_ptr, c:int, d:int) { // func11045
+  if (a.b == (b[2])[1]:int) {
+    fn_3627(b, c, d);
+    return ;
+  }
+  a = a.c;
+  call_indirect(a, b, c, d, a.a[7]:int);
+}
+
+// Function 11046
+// Public source: __cxxabiv1::__si_class_type_info::search_below_dst(__cxxabiv1::__dynamic_cast_info*, void const*, int, bool) const | match: exact
+// Initial table slot: 9354
+function fn_11046(a:int_ptr, b:int, c:int, d:int, e:int) { // func11046
+  if (fn_1249(a, b[2]:int, e)) {
+    if (c != b[1]:int) goto B_a;
+    if (b[7]:int == 1) goto B_a;
+    b[7]:int = d;
+    return ;
+  }
+  if (fn_1249(a, b[0]:int, e)) {
+    if (b[4]:int != c) { if (c != b[5]:int) goto B_d }
+    if (d != 1) goto B_a;
+    b[8]:int = 1;
+    return ;
+    label B_d:
+    b[8]:int = d;
+    if (b[11]:int == 4) goto B_f;
+    b[26]:short = 0;
+    a = a[2];
+    call_indirect(a, b, c, c, 1, e, (a[0])[5]:int);
+    if (b[53]:ubyte == 1) {
+      b[11]:int = 3;
+      if (eqz(b[52]:ubyte)) goto B_f;
+      goto B_a;
+    }
+    b[11]:int = 4;
+    label B_f:
+    b[5]:int = c;
+    b[10]:int = b[10]:int + 1;
+    if (b[9]:int != 1) goto B_a;
+    if (b[6]:int != 2) goto B_a;
+    b[54]:byte = 1;
+    return ;
+  }
+  a = a[2];
+  call_indirect(a, b, c, d, e, (a[0])[6]:int);
+  label B_a:
+}
+
+// Function 11047
+// Public source: __cxxabiv1::__si_class_type_info::search_above_dst(__cxxabiv1::__dynamic_cast_info*, void const*, void const*, int, bool) const | match: exact
+// Initial table slot: 9353
+function fn_11047(a:int_ptr, b:int_ptr, c:int, d:int, e:int, f:int) { // func11047
+  if (fn_1249(a, b[2], f)) {
+    fn_3628(b, c, d, e);
+    return ;
+  }
+  a = a[2];
+  call_indirect(a, b, c, d, e, f, (a[0])[5]:int);
+}
+
+// Function 11048
+// Initial table slot: 9344
+function fn_11048(a:int_ptr, b:{ a:int, b:int }, c:int_ptr):int { // func11048
+  var d:int = g_a + -64;
+  g_a = d;
+  let t0 = {
+             1;
+             if (a[1] == b.b) goto B_b;
+             0;
+             if (eqz(b = fn_5902(b, 908172, 908220))) goto B_b;
+             var e:int = c[0];
+             if (eqz(e)) goto B_a;
+             memory_fill(d + 8, 0, 56);
+             d[59]:byte = 1;
+             d[4]:int = -1;
+             d[3]:int = a;
+             d[1]:int = b;
+             d[13]:int = 1;
+             call_indirect(b, d + 4, e, 1, b.a[7]:int);
+             a = d[7]:int;
+             if (a == 1) { c[0] = d[5]:int }
+             a == 1;
+             label B_b:
+           }
+  g_a = d - -64;
+  return t0;
+  label B_a:
+  fn_237();
+  return unreachable;
+}
+
+// Function 11049
+// Public source: std::__2::basic_string<char, std::__2::char_traits<char>, std::__2::allocator<char>>::__throw_length_error[abi:nn190106]() const | match: likely
+// Initial table slot: 4
+function fn_11049() { // func11049
+  fn_237();
+  unreachable;
+}
+
+// Function 11050
+// Initial table slot: 9100
+function fn_11050(a:int) { // func11050
+  free(fn_5907(a))
+}
+
+// Function 11051
+// Public source: std::__2::ctype<char>::do_narrow(char const*, char const*, char, char*) const | match: exact
+// Initial table slot: 9111
+function fn_11051(a:int, b:byte_ptr, c:int, d:int, e:byte_ptr):int { // func11051
+  loop L_a {
+    if (eqz(b == c)) {
+      e[0] = select_if(d, a = b[0], a < 0);
+      e = e + 1;
+      b = b + 1;
+      continue L_a;
+    }
+  }
+  return b;
+}
+
+// Function 11052
+// Public source: std::__2::ctype<char>::do_narrow(char, char) const | match: exact
+// Initial table slot: 9110
+function fn_11052(a:int, b:int, c:int):int { // func11052
+  return select_if(c, b, b < 0)
+}
+
+// Function 11053
+// Public source: std::__2::ctype<char>::do_widen(char const*, char const*, char*) const | match: exact
+// Initial table slot: 9109
+function fn_11053(a:int, b:ubyte_ptr, c:int, d:byte_ptr):int { // func11053
+  loop L_a {
+    if (eqz(b == c)) {
+      d[0] = b[0];
+      d = d + 1;
+      b = b + 1;
+      continue L_a;
+    }
+  }
+  return b;
+}
+
+// Function 11054
+// Public source: std::__2::ctype<char>::do_tolower(char*, char const*) const | match: exact
+// Initial table slot: 9107
+function fn_11054(a:int, b:int, c:int):int { // func11054
+  loop L_a {
+    if (eqz(b == c)) {
+      b[0]:byte = select_if(a = b[0]:ubyte, a | 32, (a - 91 & 255) < 230);
+      b = b + 1;
+      continue L_a;
+    }
+  }
+  return b;
+}
+
+// Function 11055
+// Public source: std::__2::ctype<char>::do_tolower(char) const | match: exact
+// Initial table slot: 9106
+function fn_11055(a:int, b:int):int { // func11055
+  return select_if(b, b | 32, (b - 91 & 255) < 230)
+}
+
+// Function 11056
+// Public source: std::__2::ctype<char>::do_toupper(char*, char const*) const | match: exact
+// Initial table slot: 9105
+function fn_11056(a:int, b:int, c:int):int { // func11056
+  loop L_a {
+    if (eqz(b == c)) {
+      b[0]:byte = select_if(a = b[0]:ubyte, a & 95, (a - 123 & 255) < 230);
+      b = b + 1;
+      continue L_a;
+    }
+  }
+  return b;
+}
+
+// Function 11057
+// Public source: std::__2::ctype<char>::do_toupper(char) const | match: exact
+// Initial table slot: 9104
+function fn_11057(a:int, b:int):int { // func11057
+  return select_if(b, b & 95, (b - 123 & 255) < 230)
+}
+
+// Function 11058
+// Public source: std::__2::ctype<char>::~ctype() | match: likely
+// Initial table slot: 9103
+function fn_11058(a:int) { // func11058
+  free(fn_5908(a))
+}
+
+// Function 11059
+// Public source: std::__2::ctype<wchar_t>::do_narrow(wchar_t const*, wchar_t const*, char, char*) const | match: exact
+// Initial table slot: 9149
+function fn_11059(a:int, b:int_ptr, c:int, d:int, e:byte_ptr):int { // func11059
+  loop L_a {
+    if (eqz(b == c)) {
+      e[0] = select_if(a = b[0], d, a < 128);
+      e = e + 1;
+      b = b + 4;
+      continue L_a;
+    }
+  }
+  return b;
+}
+
+// Function 11060
+// Initial table slot: 9148
+function fn_11060(a:int, b:int, c:int):int { // func11060
+  return i32_extend8_s(select_if(b, c, b < 128))
+}
+
+// Function 11061
+// Public source: std::__2::ctype<wchar_t>::do_widen(char const*, char const*, wchar_t*) const | match: exact
+// Initial table slot: 9147
+function fn_11061(a:int, b:byte_ptr, c:int, d:int_ptr):int { // func11061
+  loop L_a {
+    if (eqz(b == c)) {
+      d[0] = b[0];
+      d = d + 4;
+      b = b + 1;
+      continue L_a;
+    }
+  }
+  return b;
+}
+
+// Function 11062
+// Public source: std::__2::ctype<wchar_t>::do_tolower(wchar_t*, wchar_t const*) const | match: exact
+// Initial table slot: 9145
+function fn_11062(a:int, b:int_ptr, c:int):int { // func11062
+  loop L_a {
+    if (eqz(b == c)) {
+      b[0] = select_if(a = b[0], a | 32, a - 91 < -26);
+      b = b + 4;
+      continue L_a;
+    }
+  }
+  return b;
+}
+
+// Function 11063
+// Public source: std::__2::ctype<wchar_t>::do_tolower(wchar_t) const | match: exact
+// Initial table slot: 9144
+function fn_11063(a:int, b:int):int { // func11063
+  return select_if(b, b | 32, b - 91 < -26)
+}
+
+// Function 11064
+// Public source: std::__2::ctype<wchar_t>::do_toupper(wchar_t*, wchar_t const*) const | match: exact
+// Initial table slot: 9143
+function fn_11064(a:int, b:int_ptr, c:int):int { // func11064
+  loop L_a {
+    if (eqz(b == c)) {
+      b[0] = select_if(a = b[0], a & 95, a - 123 < -26);
+      b = b + 4;
+      continue L_a;
+    }
+  }
+  return b;
+}
+
+// Function 11065
+// Public source: std::__2::ctype<wchar_t>::do_toupper(wchar_t) const | match: exact
+// Initial table slot: 9142
+function fn_11065(a:int, b:int):int { // func11065
+  return select_if(b, b & 95, b - 123 < -26)
+}
+
+// Function 11066
+// Initial table slot: 9141
+function fn_11066(a:int, b:int, c:int_ptr, d:int):int { // func11066
+  loop L_a {
+    if (c == d) goto B_b;
+    a = c[0];
+    if (a > 127) goto B_b;
+    if (eqz((a << 2)[224964]:int & b)) goto B_b;
+    c = c + 4;
+    continue L_a;
+    label B_b:
+  }
+  return c;
+}
+
+// Function 11067
+// Initial table slot: 9140
+function fn_11067(a:int, b:int, c:int_ptr, d:int):int { // func11067
+  loop L_a {
+    if (c == d) goto B_b;
+    a = c[0];
+    if (a <= 127) { if ((a << 2)[224964]:int & b) goto B_b }
+    c = c + 4;
+    continue L_a;
+    label B_b:
+  }
+  return c;
+}
+
+// Function 11068
+// Initial table slot: 9139
+function fn_11068(a:int, b:int_ptr, c:int, d:int_ptr):int { // func11068
+  var e:int;
+  loop L_a {
+    if (eqz(b == c)) {
+      a = 0;
+      d[0] = if ((e = b[0]) <= 127) { (e << 2)[224964]:int } else { 0 }
+      d = d + 4;
+      b = b + 4;
+      continue L_a;
+    }
+  }
+  return b;
+}
+
+// Function 11069
+// Initial table slot: 9138
+function fn_11069(a:int, b:int, c:int):int { // func11069
+  a = 0;
+  return if (c <= 127) { ((c << 2)[224964]:int & b) != 0 } else { 0 }
+}
+
+// Function 11070
+// Initial table slot: 9156
+function fn_11070(a:int, b:int, c:int, d:int, e:int):int { // func11070
+  a = d - c;
+  return select_if(a, e, a < e);
+}
+
+// Function 11071
+// Public source: std::__2::codecvt<wchar_t, char, __mbstate_t>::do_max_length() const | match: exact
+// Initial table slot: 9120
+function fn_11071(a:int_ptr):int { // func11071
+  a = a[2];
+  if (eqz(a)) { return 1 }
+  return fn_5910(a);
+}
+
+// Function 11072
+// Public source: std::__2::codecvt<wchar_t, char, __mbstate_t>::do_length(__mbstate_t&, char const*, char const*, unsigned long) const | match: likely
+// Initial table slot: 9119
+function fn_11072(a:int_ptr, b:int, c:int, d:int, e:int):int { // func11072
+  var h:int;
+  var i:int;
+  loop L_a {
+    if (e <= h) goto B_b;
+    if (c == d) goto B_b;
+    var f:int = d_HFmdyHMSx[7]:int;
+    var g:int = a[2];
+    if (g) { d_HFmdyHMSx[7]:int = select_if(1871736, g, g == -1) }
+    f = select_if(-1, f, f == 1871736);
+    g = via_make_webgl_gr_context_2706(0, c, d - c, b);
+    if (f) {
+      d_HFmdyHMSx[7]:int;
+      if (f) { d_HFmdyHMSx[7]:int = select_if(1871736, f, f == -1) }
+    }
+    f = 1;
+    br_table[B_b, B_b, B_f, ..B_g](g + 2)
+    label B_g:
+    f = g;
+    label B_f:
+    h = h + 1;
+    i = f + i;
+    c = c + f;
+    continue L_a;
+    label B_b:
+  }
+  return i;
+}
+
+// Function 11073
+// Public source: std::__2::codecvt<wchar_t, char, __mbstate_t>::do_encoding() const | match: likely
+// Initial table slot: 9117
+function fn_11073(a:int_ptr):int { // func11073
+  var b:int = d_HFmdyHMSx[7]:int;
+  var c:int = a[2];
+  if (c) { d_HFmdyHMSx[7]:int = select_if(1871736, c, c == -1) }
+  b = select_if(-1, b, b == 1871736);
+  if (b) {
+    d_HFmdyHMSx[7]:int;
+    if (b) { d_HFmdyHMSx[7]:int = select_if(1871736, b, b == -1) }
+  }
+  a = a[2];
+  if (eqz(a)) { return 1 }
+  return fn_5910(a) == 1;
+}
+
+// Function 11074
+// Public source: std::__2::codecvt<wchar_t, char, __mbstate_t>::do_unshift(__mbstate_t&, char*, char*, char*&) const | match: likely
+// Initial table slot: 9116
+function fn_11074(a:int_ptr, b:ubyte_ptr, c:int, d:byte_ptr, e:int_ptr):int { // func11074
+  var f:int = g_a - 16;
+  g_a = f;
+  e[0] = c;
+  b = 1;
+  a = fn_3630(f + 12, 0, a[2]);
+  if (a <= 0) {
+    b = 2;
+    goto B_a;
+  }
+  c = a - 1;
+  if (c > d - e[0]) goto B_a;
+  b = f + 12;
+  b = loop L_c {
+        if (c) {
+          a = b[0];
+          e[0] = (d = e[0]) + 1;
+          d[0] = a;
+          c = c - 1;
+          b = b + 1;
+          continue L_c;
+        } else {
+          0
+        }
+      }
+  label B_a:
+  g_a = f + 16;
+  return b;
+}
+
+// Function 11075
+// Public source: std::__2::codecvt<wchar_t, char, __mbstate_t>::do_in(__mbstate_t&, char const*, char const*, char const*&, wchar_t*, wchar_t*, wchar_t*&) const | match: likely
+// Initial table slot: 9115
+function fn_11075(a:int_ptr, b:int, c:int, d:int, e:int_ptr, f:int, g:int, h:int_ptr):int { // func11075
+  var t:int;
+  var l:int;
+  var r:long_ptr = g_a - 16;
+  g_a = r;
+  var j:ubyte_ptr = c;
+  loop L_a {
+    if (d == j) {
+      j = d;
+      goto B_b;
+    }
+    if (eqz(j[0])) goto B_b;
+    j = j + 1;
+    continue L_a;
+    label B_b:
+  }
+  h[0] = f;
+  e[0] = c;
+  loop L_d {
+    let t0 = 
+      {
+        if (c == d) goto B_g;
+        if (f == g) goto B_g;
+        r[1] = b[0]:long@4;
+        var i:int = d_HFmdyHMSx[7]:int;
+        var k:int = a[2];
+        if (k) { d_HFmdyHMSx[7]:int = select_if(1871736, k, k == -1) }
+        var q:int = select_if(-1, i, i == 1871736);
+        var o:int = j - c;
+        k = 0;
+        var n:int_ptr = g_a - 1040;
+        g_a = n;
+        n[3] = (i = e[0]);
+        var m:int = select_if(g - f >> 2, 256, f);
+        var p:int = select_if(f, n + 16, f);
+        if (eqz(i)) goto B_l;
+        if (eqz(m)) goto B_l;
+        loop L_m {
+          l = o >> 2;
+          if (o > 131) goto B_n;
+          if (l >= m) goto B_n;
+          l = i;
+          goto B_j;
+          label B_n:
+          var s:int = fn_5940(p, n + 12, select_if(l, m, l < m), b);
+          l = n[3];
+          if (s == -1) {
+            m = 0;
+            k = -1;
+            goto B_k;
+          }
+          m = m - (t = select_if(s, 0, p != n + 16));
+          p = p + (t << 2);
+          o = select_if(i + o - l, 0, l);
+          k = k + s;
+          if (eqz(l)) goto B_k;
+          i = l;
+          if (m) continue L_m;
+        }
+        goto B_k;
+        label B_l:
+        l = i;
+        label B_k:
+        if (eqz(l)) goto B_i;
+        label B_j:
+        if (eqz(m)) goto B_i;
+        if (eqz(o)) goto B_i;
+        i = k;
+        loop L_p {
+          k = via_make_webgl_gr_context_2706(p, l, o, b);
+          if (k + 2 <= 2) {
+            br_table[B_i, B_u, ..B_t](k + 1)
+            label B_u:
+            n[3] = 0;
+            goto B_r;
+            label B_t:
+            b[0]:int = 0;
+            goto B_r;
+          }
+          n[3] = (l = n[3] + k);
+          i = i + 1;
+          m = m - 1;
+          if (m) goto B_q;
+          label B_r:
+          k = i;
+          goto B_i;
+          label B_q:
+          p = p + 4;
+          o = o - k;
+          k = i;
+          if (o) continue L_p;
+        }
+        label B_i:
+        if (f) { e[0] = n[3] }
+        g_a = n + 1040;
+        i = k;
+        if (q) {
+          d_HFmdyHMSx[7]:int;
+          if (q) { d_HFmdyHMSx[7]:int = select_if(1871736, q, q == -1) }
+        }
+        if (i == -1) {
+          loop L_da {
+            h[0] = f;
+            if (c == e[0]) goto B_ea;
+            g = 1;
+            b = fn_5912(f, c, j - c, r + 8, a[2]);
+            br_table[B_z, B_ha, B_fa, ..B_ga](b + 2);
+            label B_ha:
+            e[0] = c;
+            goto B_ba;
+            label B_ga:
+            g = b;
+            label B_fa:
+            c = c + g;
+            f = h[0] + 4;
+            continue L_da;
+            label B_ea:
+          }
+          e[0] = c;
+          goto B_g;
+        }
+        h[0] = (f = h[0] + (i << 2));
+        if (f == g) goto B_y;
+        c = e[0];
+        if (d == j) goto B_e;
+        if (eqz(fn_5912(f, c, 1, b, a[2]))) goto B_aa;
+        label B_ba:
+        2;
+        goto B_f;
+        label B_aa:
+        h[0] = (f = h[0] + 4);
+        e[0] = (c = e[0] + 1);
+        j = c;
+        loop L_ia {
+          if (d == j) goto B_e;
+          if (eqz(j[0])) continue L_d;
+          j = j + 1;
+          continue L_ia;
+        }
+        unreachable;
+        label B_z:
+        e[0] = c;
+        1;
+        goto B_f;
+        label B_y:
+        c = e[0];
+        label B_g:
+        c != d;
+        label B_f:
+      }
+    g_a = r + 16;
+    return t0;
+    label B_e:
+    j = d;
+    continue L_d;
+  }
+  return unreachable;
+}
+
+// Function 11076
+// Public source: std::__2::codecvt<wchar_t, char, __mbstate_t>::do_out(__mbstate_t&, wchar_t const*, wchar_t const*, wchar_t const*&, char*, char*, char*&) const | match: likely
+// Initial table slot: 9114
+function fn_11076(a:int_ptr, b:int_ptr, c:int, d:int, e:int_ptr, f:int, g:int, h:int_ptr):int { // func11076
+  var i:byte_ptr;
+  var o:int = g_a - 16;
+  g_a = o;
+  b = c;
+  loop L_a {
+    if (b == d) {
+      b = d;
+      goto B_b;
+    }
+    if (eqz(b[0])) goto B_b;
+    b = b + 4;
+    continue L_a;
+    label B_b:
+  }
+  h[0] = f;
+  e[0] = c;
+  loop L_d {
+    if (c == d) goto B_g;
+    if (f == g) goto B_g;
+    i = d_HFmdyHMSx[7]:int;
+    var j:int_ptr = a[2];
+    if (j) { d_HFmdyHMSx[7]:int = select_if(1871736, j, j == -1) }
+    var m:int = select_if(-1, i, i == 1871736);
+    var p:int = b - c >> 2;
+    var k:int = g - (i = f);
+    var n:int = 0;
+    var q:int = g_a - 16;
+    g_a = q;
+    j = e[0];
+    if (eqz(j)) goto B_i;
+    if (eqz(p)) goto B_i;
+    k = select_if(k, 0, i);
+    loop L_j {
+      var l:int = fn_2704(select_if(q + 12, i, k < 4), j[0]);
+      if (l == -1) {
+        n = -1;
+        goto B_i;
+      }
+      i = if (i) {
+            if (k <= 3) {
+              if (k < l) goto B_i;
+              fn_1063(i, q + 12, l);
+            }
+            k = k - l;
+            i + l;
+          } else {
+            0
+          }
+      if (eqz(j[0])) {
+        j = 0;
+        goto B_i;
+      }
+      n = l + n;
+      j = j + 4;
+      p = p - 1;
+      if (p) continue L_j;
+    }
+    label B_i:
+    if (i) { e[0] = j }
+    g_a = q + 16;
+    j = n;
+    if (m) {
+      d_HFmdyHMSx[7]:int;
+      if (m) { d_HFmdyHMSx[7]:int = select_if(1871736, m, m == -1) }
+    }
+    i = 1;
+    br_table[B_v, B_f, ..B_u](j + 1)
+    label B_v:
+    h[0] = f;
+    loop L_w {
+      if (c == e[0]) goto B_x;
+      b = fn_3630(f, c[0]:int, a[2]);
+      if (b == -1) goto B_x;
+      h[0] = (f = h[0] + b);
+      c = c + 4;
+      continue L_w;
+      label B_x:
+    }
+    e[0] = c;
+    goto B_t;
+    label B_u:
+    h[0] = (f = h[0] + j);
+    if (f == g) goto B_r;
+    if (b == d) {
+      c = e[0];
+      b = d;
+      continue L_d;
+    }
+    b = fn_3630(o + 12, 0, a[2]);
+    if (b != -1) goto B_s;
+    label B_t:
+    i = 2;
+    goto B_f;
+    label B_s:
+    c = o + 12;
+    if (g - h[0] < b) goto B_f;
+    loop L_z {
+      if (b) {
+        f = c[0]:ubyte;
+        h[0] = (i = h[0]) + 1;
+        i[0] = f;
+        b = b - 1;
+        c = c + 1;
+        continue L_z;
+      }
+    }
+    e[0] = (c = e[0] + 4);
+    b = c;
+    loop L_ba {
+      if (b == d) {
+        b = d;
+        goto B_e;
+      }
+      if (eqz(b[0])) goto B_e;
+      b = b + 4;
+      continue L_ba;
+    }
+    unreachable;
+    label B_r:
+    c = e[0];
+    label B_g:
+    i = c != d;
+    label B_f:
+    g_a = o + 16;
+    return i;
+    label B_e:
+    f = h[0];
+    continue L_d;
+  }
+  return unreachable;
+}
+
+// Function 11077
+// Public source: std::__2::codecvt<wchar_t, char, __mbstate_t>::~codecvt() | match: likely
+// Initial table slot: 9113
+function fn_11077(a:int) { // func11077
+  free(fn_5913(a))
+}
+
+// Function 11078
+// Public source: std::__2::numpunct<char>::do_falsename() const | match: likely
+// Initial table slot: 9127
+function fn_11078(a:int, b:int) { // func11078
+  fn_2142(a, 59127)
+}
+
+// Function 11079
+// Public source: std::__2::numpunct<char>::do_truename() const | match: likely
+// Initial table slot: 9126
+function fn_11079(a:int, b:int) { // func11079
+  fn_2142(a, 58527)
+}
+
+// Function 11080
+// Public source: std::__2::numpunct<char>::do_grouping() const | match: exact
+// Initial table slot: 9125
+function fn_11080(a:int, b:int) { // func11080
+  fn_2687(a, b + 12)
+}
+
+// Function 11081
+// Public source: std::__2::numpunct<char>::do_thousands_sep() const | match: exact
+// Initial table slot: 9124
+function fn_11081(a:byte_ptr):int { // func11081
+  return a[9]
+}
+
+// Function 11082
+// Public source: std::__2::numpunct<char>::do_decimal_point() const | match: exact
+// Initial table slot: 9123
+function fn_11082(a:byte_ptr):int { // func11082
+  return a[8]
+}
+
+// Function 11083
+// Public source: std::__2::numpunct<char>::~numpunct() | match: exact
+// Initial table slot: 9122
+function fn_11083(a:int) { // func11083
+  free(fn_5920(a))
+}
+
+// Function 11084
+// Public source: std::__2::__function::__func<SkRasterPipeline::compile() const::$_1, std::__2::allocator<SkRasterPipeline::compile() const::$_1>, void (unsigned long, unsigned long, unsigned long, unsigned long)>::operator()(unsigned long&&, unsigned long&&, unsigned long&&, unsigned long&&) | src/core/SkRasterPipeline.cpp | match: likely
+// Initial table slot: 855
+function fn_11084(a:int, b:int_ptr, c:int_ptr, d:int_ptr, e:int_ptr) { // func11084
+  var i:long;
+  var f:int = g_a - 16;
+  g_a = f;
+  d = d[0];
+  b = b[0];
+  e = e[0];
+  c = c[0];
+  var g:int = a[2]:int;
+  var h:int = a[1]:int;
+  f[2]:long@4 = (i = a[3]:long@4);
+  a = a[5]:int;
+  f[0]:long = i;
+  call_indirect(b, c, b + d, c + e, g, f, a, h);
+  g_a = f + 16;
+}
+
+// Function 11085
+// Public source: std::__2::numpunct<wchar_t>::do_falsename() const | match: exact
+// Initial table slot: 9134
+function fn_11085(a:int, b:int) { // func11085
+  fn_1813(a, 901028)
+}
+
+// Function 11086
+// Public source: std::__2::numpunct<wchar_t>::do_truename() const | match: exact
+// Initial table slot: 9133
+function fn_11086(a:int, b:int) { // func11086
+  fn_1813(a, 901008)
+}
+
+// Function 11087
+// Public source: std::__2::numpunct<wchar_t>::do_grouping() const | match: exact
+// Initial table slot: 9132
+function fn_11087(a:int, b:int) { // func11087
+  fn_2687(a, b + 16)
+}
+
+// Function 11088
+// Public source: std::__2::numpunct<wchar_t>::~numpunct() | match: exact
+// Initial table slot: 9129
+function fn_11088(a:int) { // func11088
+  free(fn_5921(a))
+}
+
+// Function 11089
+// Public source: std::__2::__time_get_c_storage<char>::__X() const | match: exact
+// Initial table slot: 9257
+function fn_11089(a:int):int { // func11089
+  if (eqz(1872245[0]:ubyte)) { 1872245[0]:byte = 1 }
+  return 1853160;
+}
+
+// Function 11090
+// Public source: std::__2::__time_get_c_storage<char>::__x() const | match: exact
+// Initial table slot: 9256
+function fn_11090(a:int):int { // func11090
+  if (eqz(1872229[0]:ubyte)) { 1872229[0]:byte = 1 }
+  return 1853148;
+}
+
+// Function 11091
+// Initial table slot: 9255
+function fn_11091(a:int):int { // func11091
+  if (eqz(1872308[0]:ubyte)) {
+    fn_2142(1872296, 46230);
+    1872308[0]:byte = 1;
+  }
+  return 1872296;
+}
+
+// Function 11092
+// Public source: std::__2::__time_get_c_storage<char>::__c() const | match: likely
+// Initial table slot: 9254
+function fn_11092(a:int):int { // func11092
+  if (eqz(1872276[0]:ubyte)) {
+    fn_2142(1872264, 70653);
+    1872276[0]:byte = 1;
+  }
+  return 1872264;
+}
+
+// Function 11093
+// Public source: std::__2::__function::__func<SkRasterPipeline::compile() const::$_1, std::__2::allocator<SkRasterPipeline::compile() const::$_1>, void (unsigned long, unsigned long, unsigned long, unsigned long)>::__clone(std::__2::__function::__base<void (unsigned long, unsigned long, unsigned long, unsigned long)>*) const | src/core/SkRasterPipeline.cpp | match: likely
+// Initial table slot: 852
+function fn_11093(a:int, b:int) { // func11093
+  b[0]:int = 912476;
+  b[1]:simd@4 = a[1]:simd@4;
+  b[5]:int = a[5]:int;
+}
+
+// Function 11094
+// Public source: std::__2::__time_get_c_storage<char>::__am_pm() const | match: exact
+// Initial table slot: 9253
+function fn_11094(a:int):int { // func11094
+  if (1872220[0]:ubyte) { return 1872216[0]:int }
+  if (eqz(1873320[0]:ubyte)) { 1873320[0]:byte = 1 }
+  fn_424(1873296, 76099);
+  fn_424(1873308, 75994);
+  1872220[0]:byte = 1;
+  1872216[0]:int = 1873296;
+  return 1873296;
+}
+
+// Function 11095
+// Public source: std::__2::__time_get_c_storage<char>::__months() const | match: exact
+// Initial table slot: 9252
+function fn_11095(a:int):int { // func11095
+  if (1872204[0]:ubyte) { return 1872200[0]:int }
+  if (eqz(1872976[0]:ubyte)) { 1872976[0]:byte = 1 }
+  fn_424(1872688, 25002);
+  fn_424(1872700, 24993);
+  fn_424(1872712, 55743);
+  fn_424(1872724, 51834);
+  fn_424(1872736, 25531);
+  fn_424(1872748, 60301);
+  fn_424(1872760, 25071);
+  fn_424(1872772, 28807);
+  fn_424(1872784, 42456);
+  fn_424(1872796, 42334);
+  fn_424(1872808, 42447);
+  fn_424(1872820, 42466);
+  fn_424(1872832, 49766);
+  fn_424(1872844, 69298);
+  fn_424(1872856, 42704);
+  fn_424(1872868, 38450);
+  fn_424(1872880, 25531);
+  fn_424(1872892, 46925);
+  fn_424(1872904, 50579);
+  fn_424(1872916, 57058);
+  fn_424(1872928, 45558);
+  fn_424(1872940, 31933);
+  fn_424(1872952, 27338);
+  fn_424(1872964, 68983);
+  1872204[0]:byte = 1;
+  1872200[0]:int = 1872688;
+  return 1872688;
+}
+
+// Function 11096
+// Public source: std::__2::__time_get_c_storage<char>::__weeks() const | match: exact
+// Initial table slot: 9251
+function fn_11096(a:int):int { // func11096
+  if (1872188[0]:ubyte) { return 1872184[0]:int }
+  if (eqz(1872504[0]:ubyte)) { 1872504[0]:byte = 1 }
+  fn_424(1872336, 25506);
+  fn_424(1872348, 25513);
+  fn_424(1872360, 25479);
+  fn_424(1872372, 25487);
+  fn_424(1872384, 25470);
+  fn_424(1872396, 25520);
+  fn_424(1872408, 25497);
+  fn_424(1872420, 46921);
+  fn_424(1872432, 49162);
+  fn_424(1872444, 58653);
+  fn_424(1872456, 66476);
+  fn_424(1872468, 27529);
+  fn_424(1872480, 53970);
+  fn_424(1872492, 32210);
+  1872188[0]:byte = 1;
+  1872184[0]:int = 1872336;
+  return 1872336;
+}
+
+// Function 11097
+// Initial table slot: 9273
+function fn_11097(a:int):int { // func11097
+  if (eqz(1872260[0]:ubyte)) {
+    fn_1813(1872248, 901088);
+    1872260[0]:byte = 1;
+  }
+  return 1872248;
+}
+
+// Function 11098
+// Initial table slot: 9272
+function fn_11098(a:int):int { // func11098
+  if (eqz(1872244[0]:ubyte)) {
+    fn_1813(1872232, 901052);
+    1872244[0]:byte = 1;
+  }
+  return 1872232;
+}
+
+// Function 11099
+// Initial table slot: 9271
+function fn_11099(a:int):int { // func11099
+  if (eqz(1872324[0]:ubyte)) {
+    fn_1813(1872312, 901208);
+    1872324[0]:byte = 1;
+  }
+  return 1872312;
+}
+

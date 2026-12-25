@@ -1,0 +1,22 @@
+// Function 11367
+// Exports: th = pencil_path_make_from_op
+function pencil_path_make_from_op(firstPath:{ a:int, b:short }, secondPath:int, operation:int):int { // func11367
+  var d:ubyte_ptr = g_a - 16;
+  g_a = d;
+  var e:{ a:int, b:ushort } = d + 4;
+  via_path_make_from_op_1648(e, firstPath, secondPath, operation);
+  operation = 0;
+  if (d[12] != 1) goto B_a;
+  firstPath = allocate_or_abort_207(8);
+  secondPath = e.a;
+  e.a = 0;
+  firstPath.a = secondPath;
+  firstPath.b = e.b;
+  operation = firstPath;
+  if (d[12] != 1) goto B_a;
+  fn_217(e);
+  label B_a:
+  g_a = d + 16;
+  return operation;
+}
+

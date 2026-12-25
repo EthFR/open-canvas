@@ -1,0 +1,30 @@
+// Function 11568
+// Exports: _d = pencil_font_make
+function pencil_font_make(a:{ a:int, b:int }, b:float):int { // func11568
+  var d:int;
+  var c:int_ptr = g_a - 16;
+  g_a = c;
+  var e:int = allocate_or_abort_207(20);
+  if (a) {
+    d = a.b;
+    if (d <= 0) goto B_b;
+    a.b = d + 1;
+  }
+  c[3] = a;
+  let t0 = via_font_make_1538(e, c + 12, b);
+  if (eqz(a = c[3])) goto B_d;
+  if ((d = a.b) <= 0) goto B_a;
+  a.b = d - 1;
+  if (d != 1) goto B_d;
+  call_indirect(a, a.a[2]:int);
+  label B_d:
+  g_a = c + 16;
+  return t0;
+  label B_b:
+  fn_479();
+  unreachable;
+  label B_a:
+  fn_407();
+  return unreachable;
+}
+

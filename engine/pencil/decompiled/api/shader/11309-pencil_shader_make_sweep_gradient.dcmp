@@ -1,0 +1,54 @@
+// Function 11309
+// Exports: Ji = pencil_shader_make_sweep_gradient
+function pencil_shader_make_sweep_gradient(a:float, b:float, c:int_ptr, d:int, e:int, f:int, g:int, h:float, i:float, j:int):int { // func11309
+  var m:long;
+  var l:int;
+  var k:int = g_a - 112;
+  g_a = k;
+  if (d >= 0) {
+    if (eqz(c)) {
+      if (eqz(d)) goto B_c;
+      fn_631();
+      unreachable;
+    }
+    if (d >= 268435455) goto B_a;
+    label B_c:
+    k[105]:short@1 = 0;
+    k[25]:int = f;
+    k[24]:int = 0;
+    k[104]:byte = j & 1;
+    k[10]:long = (m = i64_extend_i32_u(d) << 32L) | i64_extend_i32_u(c);
+    k[11]:long = select_if(m | i64_extend_i32_u(e), 0L, e);
+    k[8]:long = 69784829952L;
+    k[3]:simd = V128;
+    k[2]:simd = V128;
+    k[6]:float = b;
+    k[5]:float = a;
+    if (g) {
+      a = g[8]:float;
+      k[2]:simd = g[0]:simd@4;
+      var n:simd = g[4]:simd@4;
+      k[17]:int = 128;
+      k[16]:float = a;
+      k[3]:simd = n;
+      l = k + 32;
+    }
+    k[1]:long = k[5]:long@4;
+    via_shader_make_sweep_gradient_2579(k + 28, k + 8, h, i, k + 80, l);
+    let t0 = k[7]:int;
+    if (eqz(c = k[24]:int)) goto B_f;
+    c[0] = (e = c[0]) - 1;
+    if (e != 1) goto B_f;
+    c[0] = 1;
+    free(c);
+    label B_f:
+    g_a = k + 112;
+    return t0;
+  }
+  fn_1062();
+  unreachable;
+  label B_a:
+  fn_613();
+  return unreachable;
+}
+

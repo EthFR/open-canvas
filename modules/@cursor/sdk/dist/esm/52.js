@@ -1,0 +1,272 @@
+export const __webpack_esm_id__ = 52;
+export const __webpack_esm_ids__ = [52];
+export const __webpack_esm_modules__ = {
+  "./src/agent/store/sqlite-local-agent-store.ts"(t, e, n) {
+    n.d(e, { SqliteLocalAgentStore: () => g });
+    var r = n("../agent-kv/dist/serde.js"),
+      o = n("../context/dist/core.js"),
+      a = n("./src/agent/store/local-agent-record-conversion.ts"),
+      s = n("./src/agent/store/follow-up-claims.ts"),
+      i = n("./src/agent/store/local-agent-store.ts"),
+      c = n("./src/agent/store/sdk-state-root.ts");
+    function l(t) {
+      return {
+        runId: t.runId,
+        seq: t.seq,
+        offset: t.offset,
+        eventType: t.eventType,
+        payload: t.payload ?? null,
+        payloadRef: t.payloadRef ?? null,
+        idempotencyKey: t.idempotencyKey ?? null,
+        createdAt: t.createdAt.getTime(),
+      };
+    }
+    async function d(t) {
+      return (await t.listAllAgentRecords()).map((t) => t.agentId);
+    }
+    async function u(t, e) {
+      return (await t.runStore.listAllRunRecords([e])).map((t) => t.runId);
+    }
+    class g {
+      static async open(t) {
+        const e = t.stateRoot ?? (0, c.V)(t.workspaceRef),
+          { createDefaultLocalAgentStores: r } = await n
+            .e(19)
+            .then(n.bind(n, "../cursor-sdk-local-runtime/dist/run-store/default-local-agent-stores.js")),
+          o = await r({ stateRoot: e, workspaceRef: t.workspaceRef }),
+          a = o.store,
+          s = o.eventStore,
+          i = o.checkpointStore;
+        if (
+          "object" != typeof (l = a) ||
+          null === l ||
+          !("upsertAgentRecord" in l) ||
+          "function" != typeof l.upsertAgentRecord ||
+          !("listAllAgentRecords" in l) ||
+          "function" != typeof l.listAllAgentRecords
+        )
+          throw new Error("SqliteLocalAgentStore requires SqliteAgentRunStore from local runtime");
+        var l;
+        if (
+          !(function (t) {
+            return (
+              "object" == typeof t &&
+              null !== t &&
+              "appendRunEvent" in t &&
+              "function" == typeof t.appendRunEvent
+            );
+          })(s)
+        )
+          throw new Error("SqliteLocalAgentStore requires SqliteRunEventStore from local runtime");
+        if (
+          !(function (t) {
+            return (
+              "object" == typeof t &&
+              null !== t &&
+              "listCheckpointBlobIds" in t &&
+              "function" == typeof t.listCheckpointBlobIds &&
+              "getBlobStore" in t &&
+              "function" == typeof t.getBlobStore
+            );
+          })(i)
+        )
+          throw new Error("SqliteLocalAgentStore requires LocalAgentCheckpointStore from local runtime");
+        return new g({
+          stateRoot: e,
+          workspaceRef: t.workspaceRef,
+          runStore: a,
+          checkpointStore: i,
+          eventStore: s,
+        });
+      }
+      constructor(t) {
+        var e, n;
+        ((this.stateRoot = t.stateRoot),
+          (this.workspaceRef = t.workspaceRef),
+          (this.deps = {
+            runStore: t.runStore,
+            checkpointStore: t.checkpointStore,
+            eventStore: t.eventStore,
+          }),
+          (this.agents =
+            ((e = this.deps),
+            {
+              get: async ({ agentId: t }) => {
+                const n = await e.runStore.getAgent(t);
+                return n ? (0, a.EB)(n) : null;
+              },
+              create: async ({ agent: t }) => {
+                if (await e.runStore.getAgent(t.agentId))
+                  throw new Error(`Agent ${t.agentId} already exists`);
+                await e.runStore.upsertAgentRecord((0, a.UY)(t));
+                const n = await e.runStore.getAgent(t.agentId);
+                if (!n) throw new Error(`Failed to create agent ${t.agentId}`);
+                return (0, a.EB)(n);
+              },
+              update: async ({ agent: t }) => {
+                if (!(await e.runStore.getAgent(t.agentId)))
+                  throw new Error(`Agent ${t.agentId} not found`);
+                await e.runStore.upsertAgentRecord((0, a.UY)(t));
+                const n = await e.runStore.getAgent(t.agentId);
+                if (!n) throw new Error(`Failed to update agent ${t.agentId}`);
+                return (0, a.EB)(n);
+              },
+              delete: async ({ filter: t }) => {
+                const n = (await e.runStore.listAllAgentRecords())
+                  .map(a.EB)
+                  .filter((e) => (0, i.HL)(e, t));
+                if (0 === n.length) throw new Error("No agents matched delete filter");
+                for (const t of n) {
+                  const n = await u(e, t.agentId);
+                  for (const t of n) await e.eventStore.deleteRunEvents({ runId: t });
+                  (await e.checkpointStore.deleteAgent(t.agentId),
+                    await e.runStore.deleteAgent(t.agentId));
+                }
+              },
+              list: async (t) => {
+                const n = (await e.runStore.listAllAgentRecords()).map(a.EB);
+                return (0, i.tg)(n, t?.filter);
+              },
+            })),
+          (this.checkpoints = (function (t) {
+            const e = (0, o.q6)();
+            return {
+              get: async ({ agentId: n, blobId: o }) => {
+                const a = (0, r.aD)(o);
+                return t.checkpointStore.hasAgent(n)
+                  ? t.checkpointStore.withBlobStore(n, async (t) => {
+                      const n = await t.getBlob(e, a);
+                      return n
+                        ? (function (t) {
+                            const e = new Uint8Array(t.length);
+                            return (e.set(t), e);
+                          })(n)
+                        : null;
+                    })
+                  : null;
+              },
+              create: ({ agentId: n, blobId: o, data: a }) =>
+                t.checkpointStore.withBlobStore(n, async (t) => {
+                  if (await t.getBlob(e, (0, r.aD)(o)))
+                    throw new Error(`Checkpoint blob ${o} already exists for agent ${n}`);
+                  await t.setBlob(e, (0, r.aD)(o), a);
+                }),
+              update: ({ agentId: n, blobId: o, data: a }) =>
+                t.checkpointStore.withBlobStore(n, async (t) => {
+                  if (!(await t.getBlob(e, (0, r.aD)(o))))
+                    throw new Error(`Checkpoint blob ${o} not found for agent ${n}`);
+                  await t.setBlob(e, (0, r.aD)(o), a);
+                }),
+              delete: async (e) => {
+                const n =
+                    e.filter.agentIds && e.filter.agentIds.length > 0
+                      ? e.filter.agentIds
+                      : await d(t.runStore),
+                  r = e.filter.blobIds;
+                for (const e of n)
+                  r?.length
+                    ? await t.checkpointStore.withBlobStore(e, async (t) => {
+                        for (const e of r) await t.deleteBlob(e);
+                      })
+                    : await t.checkpointStore.deleteAgent(e);
+              },
+              list: async (e) => {
+                const n = e?.filter,
+                  r = n?.agentIds && n.agentIds.length > 0 ? n.agentIds : await d(t.runStore),
+                  o = [];
+                for (const e of r) {
+                  const r = await t.checkpointStore.listCheckpointBlobIds(e);
+                  for (const t of r) (0, i.S$)({ agentId: e, blobId: t }, n) && o.push(t);
+                }
+                return (0, i.Jg)(o, n);
+              },
+            };
+          })(this.deps)),
+          (this.runs = (function (t) {
+            return {
+              get: async ({ agentId: e, runId: n }) => {
+                const r = await t.runStore.getRun(e, n);
+                return r ? (0, a.xu)(r) : null;
+              },
+              create: async ({ run: e }) => {
+                if (await t.runStore.getRun(e.agentId, e.runId))
+                  throw new Error(`Run ${e.runId} already exists for agent ${e.agentId}`);
+                await t.runStore.upsertRunRecord((0, a.R)(e));
+                const n = await t.runStore.getRun(e.agentId, e.runId);
+                if (!n) throw new Error(`Failed to create run ${e.runId} for agent ${e.agentId}`);
+                return (0, a.xu)(n);
+              },
+              update: async ({ run: e }) => {
+                if (!(await t.runStore.getRun(e.agentId, e.runId)))
+                  throw new Error(`Run ${e.runId} not found for agent ${e.agentId}`);
+                await t.runStore.upsertRunRecord((0, a.R)(e));
+                const n = await t.runStore.getRun(e.agentId, e.runId);
+                if (!n) throw new Error(`Failed to update run ${e.runId} for agent ${e.agentId}`);
+                return (0, a.xu)(n);
+              },
+              delete: async (e) => {
+                const n = e.filter,
+                  r = n?.agentIds && n.agentIds.length > 0 ? n.agentIds : void 0,
+                  o = (await t.runStore.listAllRunRecords(r)).map(a.xu).filter((t) => (0, i.hA)(t, n));
+                if (0 !== o.length) {
+                  for (const e of o) await t.eventStore.deleteRunEvents({ runId: e.runId });
+                  await t.runStore.deleteRunRecordsByKeys(
+                    o.map((t) => ({ agentId: t.agentId, runId: t.runId })),
+                  );
+                }
+              },
+              list: async (e) => {
+                const n = e?.filter,
+                  r = (await t.runStore.listAllRunRecords(n?.agentIds))
+                    .map(a.xu)
+                    .filter((t) => (0, i.hA)(t, n));
+                return (0, i.f1)(r, n);
+              },
+            };
+          })(this.deps)),
+          (this.runEvents =
+            ((n = t.eventStore),
+            {
+              append: async (t) =>
+                l(
+                  await n.appendRunEvent({
+                    runId: t.runId,
+                    eventType: t.eventType,
+                    payload: t.payload,
+                    payloadRef: t.payloadRef,
+                    idempotencyKey: t.idempotencyKey,
+                  }),
+                ),
+              list: async (t) => {
+                const e = await n.listRunEvents({
+                  runId: t.runId,
+                  afterOffset: t.afterOffset ?? void 0,
+                  limit: t.limit,
+                });
+                return {
+                  items: e.events.map(l),
+                  ...(void 0 !== e.nextOffset ? { nextOffset: e.nextOffset } : {}),
+                };
+              },
+              delete: async (t) => {
+                const e = t.filter.runIds ?? [];
+                for (const t of e) await n.deleteRunEvents({ runId: t });
+              },
+            })));
+        const c = async (...e) => (0, a.xu)(await t.runStore.createFollowUpRun(...e)),
+          { runs: g, agents: f } = this;
+        Reflect.set(this, s.Y, (t) => (t.runs === g && t.agents === f ? c : void 0));
+      }
+      retainAgent(t) {
+        return this.deps.checkpointStore.retainAgent(t);
+      }
+      async dispose() {
+        await Promise.all([
+          this.deps.runStore.dispose(),
+          this.deps.eventStore.dispose(),
+          this.deps.checkpointStore.dispose(),
+        ]);
+      }
+    }
+  },
+};

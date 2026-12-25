@@ -1,0 +1,27 @@
+// Function 11363
+// Exports: xh = pencil_path_make_oval
+function pencil_path_make_oval(bounds:int, direction:int, startIndex:int):int { // func11363
+  var d:simd_ptr = g_a - 16;
+  g_a = d;
+  var e:{ a:int, b:short } = allocate_or_abort_207(8);
+  d[0] = bounds[0]:simd@4;
+  bounds = g_a - 16;
+  g_a = bounds;
+  fn_2118(bounds + 12, d, direction & 255, startIndex & 3);
+  if (bounds[3]:int) goto B_a;
+  startIndex = fn_729();
+  if (startIndex) { AtomicRmw(startIndex, 1) }
+  direction = bounds[3]:int;
+  bounds[3]:int = startIndex;
+  if (eqz(direction)) goto B_a;
+  if (AtomicRmw(direction, -1) != 1) goto B_a;
+  free(fn_566(direction));
+  label B_a:
+  direction = bounds[3]:int;
+  e.b = 0;
+  e.a = direction;
+  g_a = bounds + 16;
+  g_a = d + 16;
+  return e;
+}
+

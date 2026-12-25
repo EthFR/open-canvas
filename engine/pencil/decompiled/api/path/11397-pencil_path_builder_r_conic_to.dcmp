@@ -1,0 +1,29 @@
+// Function 11397
+// Exports: Vh = pencil_path_builder_r_conic_to
+function pencil_path_builder_r_conic_to(builder:int_ptr, deltaX1:float, deltaY1:float, deltaX2:float, deltaY2:float, weight:float) { // func11397
+  var g:int = g_a - 32;
+  g_a = g;
+  g[7]:float = deltaY1;
+  g[6]:float = deltaX1;
+  g[5]:float = deltaY2;
+  g[4]:float = deltaX2;
+  g[1]:long = g[6]:long@4;
+  g[0]:long = g[4]:long@4;
+  var h:int = g_a - 32;
+  g_a = h;
+  fn_398(builder);
+  var i:int = builder[65];
+  if (eqz(i)) { unreachable }
+  i = builder[64] + (i << 3);
+  deltaY1 = (i - 4)[0]:float;
+  h[6]:float = (deltaX1 = (i - 8)[0]:float) + g[2]:float;
+  h[7]:float = deltaY1 + g[3]:float;
+  h[4]:float = deltaX1 + g[0]:float;
+  h[5]:float = deltaY1 + g[1]:float;
+  h[1]:long = h[6]:long@4;
+  h[0]:long = h[4]:long@4;
+  fn_607(builder, h + 8, h, weight);
+  g_a = h + 32;
+  g_a = g + 32;
+}
+

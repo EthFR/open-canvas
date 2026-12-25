@@ -1,0 +1,93 @@
+// Function 11547
+// Exports: Re = pencil_image_filter_get_output_bounds
+function pencil_image_filter_get_output_bounds(a:int_ptr, b:int, c:int, d:simd_ptr@4) { // func11547
+  var g:float;
+  var p:simd;
+  var e:int = g_a - 80;
+  g_a = e;
+  e[4]:simd =
+    i32x4_trunc_sat_f32x4_s(
+      SimdLaneOp(
+        SimdLaneOp(
+          SimdLaneOp(
+            f32x4_splat(
+              select_if(
+                g = 
+                  select_if(g = floor(b[0]:float), 2147483520.0f, g < 2147483520.0f),
+                -2147483520.0f,
+                g > -2147483520.0f)),
+            select_if(
+              g = 
+                select_if(g = floor(b[1]:float), 2147483520.0f, g < 2147483520.0f),
+              -2147483520.0f,
+              g > -2147483520.0f)),
+          select_if(
+            g = select_if(g = ceil(b[2]:float), 2147483520.0f, g < 2147483520.0f),
+            -2147483520.0f,
+            g > -2147483520.0f)),
+        select_if(
+          g = select_if(g = ceil(b[3]:float), 2147483520.0f, g < 2147483520.0f),
+          -2147483520.0f,
+          g > -2147483520.0f)));
+  e[6]:long = 908668[0]:long@4;
+  e[2]:simd = 908652[0]:simd@4;
+  e[1]:simd = d_tsc[25]:simd@4;
+  if (c) {
+    g = c[8]:float;
+    e[1]:simd = c[0]:simd@4;
+    p = c[4]:simd@4;
+    e[13]:int = 128;
+    e[12]:float = g;
+    e[2]:simd = p;
+  }
+  b = g_a - 320;
+  g_a = b;
+  g = e[4]:float;
+  var h:float = e[7]:float;
+  var i:float = e[10]:float;
+  var j:float = e[5]:float;
+  var k:float = e[8]:float;
+  var l:float = e[11]:float;
+  var m:float = e[6]:float;
+  var n:float = e[9]:float;
+  var o:float = e[12]:float;
+  b[22]:simd@8 = 361856[0]:simd@4;
+  b[20]:simd@8 = 361840[0]:simd@4;
+  b[18]:simd@8 = 361824[0]:simd@4;
+  b[63]:float = o;
+  b[62]:int = 0;
+  b[61]:float = n;
+  b[60]:float = m;
+  b[28]:simd@8 = V128;
+  b[55]:float = l;
+  b[54]:int = 0;
+  b[53]:float = k;
+  b[52]:float = j;
+  b[51]:float = i;
+  b[50]:int = 0;
+  b[49]:float = h;
+  b[48]:float = g;
+  b[16]:simd@8 = 361808[0]:simd@4;
+  b[38]:simd@8 = 361856[0]:simd@4;
+  b[36]:simd@8 = 361840[0]:simd@4;
+  b[34]:simd@8 = 361824[0]:simd@4;
+  b[32]:simd@8 = 361808[0]:simd@4;
+  p = (e - -64)[0]:simd@4;
+  c = b - -64;
+  c[0]:byte = 1;
+  b[6]:simd@8 = p;
+  var f:int = (a[0])[14]:int;
+  b[10]:int = c[0]:int;
+  b[3]:simd@8 = p;
+  call_indirect(b + 72, a, b + 128, b + 24, f);
+  if (b[88]:ubyte == 1) {
+    e[0]:simd@4 = b[18]:simd@4;
+    goto B_b;
+  }
+  e[0]:simd@4 = V128;
+  label B_b:
+  g_a = b + 320;
+  d[0] = e[0]:simd;
+  g_a = e + 80;
+}
+

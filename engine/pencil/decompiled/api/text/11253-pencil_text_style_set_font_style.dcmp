@@ -1,0 +1,9 @@
+// Function 11253
+// Exports: Kj = pencil_text_style_set_font_style
+function pencil_text_style_set_font_style(textStyle:int_ptr, weight:int, width:int, slant:int) { // func11253
+  textStyle[5] =
+    (select_if(9, textStyle = select_if(1, width, width <= 1), textStyle >= 9) << 16 |
+     select_if(1000, textStyle = select_if(weight, 0, weight > 0), textStyle >= 1000)) |
+    select_if(2, textStyle = slant & 255, textStyle >= 2) << 24
+}
+

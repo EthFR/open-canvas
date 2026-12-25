@@ -1,0 +1,45 @@
+// Function 11314
+// Exports: Oi = pencil_shader_make_blend
+function pencil_shader_make_blend(a:{ a:int, b:int }, b:int_ptr, c:int_ptr):int { // func11314
+  var d:int_ptr = g_a - 16;
+  g_a = d;
+  if (b) {
+    var e:int = b[1];
+    if (e <= 0) goto B_b;
+    b[1] = e + 1;
+  }
+  d[2] = b;
+  if (c) {
+    b = c[1];
+    if (b <= 0) goto B_b;
+    c[1] = b + 1;
+  }
+  d[1] = c;
+  via_shader_make_blend_1495(d + 12, a, d + 8, d + 4);
+  a = d[1];
+  if (eqz(a)) goto B_e;
+  b = a.b;
+  if (b <= 0) goto B_a;
+  a.b = b - 1;
+  if (b != 1) goto B_e;
+  call_indirect(a, a.a[2]:int);
+  label B_e:
+  a = d[2];
+  if (eqz(a)) goto B_f;
+  b = a.b;
+  if (b <= 0) goto B_a;
+  a.b = b - 1;
+  if (b != 1) goto B_f;
+  call_indirect(a, a.a[2]:int);
+  label B_f:
+  let t0 = d[3];
+  g_a = d + 16;
+  return t0;
+  label B_b:
+  fn_479();
+  unreachable;
+  label B_a:
+  fn_407();
+  return unreachable;
+}
+

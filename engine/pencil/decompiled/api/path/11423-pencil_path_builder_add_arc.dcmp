@@ -1,0 +1,30 @@
+// Function 11423
+// Exports: bh = pencil_path_builder_add_arc
+function pencil_path_builder_add_arc(builder:int, bounds:simd_ptr@4, startAngle:float, sweepAngle:float) { // func11423
+  var e:int = g_a - 16;
+  g_a = e;
+  e[0]:simd = bounds[0];
+  if (sweepAngle == 0.0f) goto B_a;
+  if (eqz(e[0]:float < e[2]:float)) goto B_a;
+  if (eqz(e[1]:float < e[3]:float)) goto B_a;
+  if (eqz(abs(sweepAngle) >= 360.0f)) goto B_b;
+  var f:float = startAngle / 90.0f;
+  if (
+    eqz(abs(f - (f = f32_demote_f64(floor(f64_promote_f32(f) + 0.5)))) <=
+        0.000244f)) goto B_b;
+  fn_2074(
+    builder,
+    e,
+    eqz(sweepAngle > 0.0f),
+    i32_trunc_sat_f32_u(
+      select_if(
+        (startAngle = (startAngle = f + 1.0f) - trunc(startAngle * 0.25f) * 4.0f copysign startAngle) + 4.0f,
+        startAngle,
+        startAngle < 0.0f)));
+  goto B_a;
+  label B_b:
+  fn_1046(builder, e, startAngle, sweepAngle, 1);
+  label B_a:
+  g_a = e + 16;
+}
+

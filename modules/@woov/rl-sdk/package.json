@@ -1,0 +1,66 @@
+{
+  "name": "@woov/rl-sdk",
+  "version": "2.0.0",
+  "description": "A typed client for Woov's Admin API: score turns, have Woov's teacher correct a conversation inside your product and approve or reject each variant, search conversations and upload datasets.",
+  "homepage": "https://woov.ai/docs/rl-sdk",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/woov-ai/rl-sdk.git"
+  },
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "release": {
+    "branches": [
+      "main"
+    ],
+    "plugins": [
+      "@semantic-release/commit-analyzer",
+      "@semantic-release/release-notes-generator",
+      [
+        "@semantic-release/npm",
+        {
+          "npmPublish": false
+        }
+      ],
+      "./scripts/stage-release.js",
+      "@semantic-release/github"
+    ]
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "^1.3.0",
+    "@google/genai": "^2.31.0",
+    "@types/node": "^22.20.5",
+    "openai": "^7.45.0",
+    "semantic-release": "^25.0.9",
+    "tsup": "~8.5.1",
+    "typescript": "~5.9.3",
+    "vitest": "^4.1.12",
+    "yaml": "^2.9.1"
+  }
+}

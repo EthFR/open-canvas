@@ -1,0 +1,69 @@
+// Function 11300
+// Exports: Wi = pencil_gr_context_free_gpu_resources
+function pencil_gr_context_free_gpu_resources(gr_context:int_ptr) { // func11300
+  var e:int;
+  var c:int_ptr;
+  var f:int;
+  var h:int = g_a - 16;
+  g_a = h;
+  if (call_indirect(gr_context, (gr_context[0])[8]:int)) goto B_a;
+  via_gr_context_free_gpu_resources_6208(h + 14, gr_context);
+  if (call_indirect(gr_context, (gr_context[0])[8]:int)) goto B_a;
+  var b:int_ptr = gr_context[23];
+  if (b) { fn_1419(b) }
+  fn_2795(gr_context[22]);
+  via_gr_context_free_gpu_resources_6418(gr_context[14]);
+  var d:int_ptr = gr_context[9];
+  b = d[20];
+  if (b > 0) {
+    loop L_f {
+      if (b > d[20]) goto B_d;
+      e = b - 1;
+      f = e << 2;
+      c = (f + d[19])[0]:int;
+      if (eqz(call_indirect(c, (c[0])[5]:int))) {
+        var g:int = d[20];
+        c = g - 1;
+        if (b != g) { (f + (g = d[19]))[0]:int@1 = (g + (c << 2))[0]:int@1 }
+        d[20] = c;
+      }
+      let t0 = b > 1;
+      b = e;
+      if (t0) continue L_f;
+    }
+  }
+  e = d[11];
+  d[11] = 0;
+  if (e) {
+    c = e[9]:int;
+    if (c) {
+      b = e[8]:int;
+      f = b + (c << 2);
+      loop L_k {
+        c = b[0];
+        if (eqz(c)) goto B_l;
+        if (AtomicRmw(c, -1) != 1) goto B_l;
+        call_indirect(c, (c[0])[2]:int);
+        label B_l:
+        b = b + 4;
+        if (b < f) continue L_k;
+      }
+    }
+    if (e[40]:ubyte & 1) { free_if_nonzero_208(e[8]:int) }
+    free(e);
+  }
+  b = d[12];
+  d[12] = 0;
+  if (eqz(b)) goto B_n;
+  if (AtomicRmw(b, -1) != 1) goto B_n;
+  call_indirect(b, (b[0])[2]:int);
+  label B_n:
+  goto B_c;
+  label B_d:
+  unreachable;
+  label B_c:
+  fn_3705(gr_context[16], 0, 0);
+  label B_a:
+  g_a = h + 16;
+}
+

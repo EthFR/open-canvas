@@ -1,0 +1,64 @@
+// Function 11268
+// Exports: Uj = pencil_text_style_add_shadow
+function pencil_text_style_add_shadow(textStyle:int_ptr, red:float, green:float, blue:float, alpha:float, offsetX:float, offsetY:float, blurRadius:float) { // func11268
+  var k:int;
+  var l:int;
+  var n:int;
+  var o:int;
+  var i:int = g_a + -64;
+  g_a = i;
+  i[9]:float = alpha;
+  i[8]:float = blue;
+  i[7]:float = green;
+  i[6]:float = red;
+  var j:int = fn_853(i + 24);
+  i[5]:float = offsetY;
+  i[4]:float = offsetX;
+  i[1]:long = i[4]:long@4;
+  i[10]:int = j;
+  var p:long = i[2]:long@4;
+  i[7]:double = f64_promote_f32(blurRadius);
+  i[11]:long@4 = p;
+  j = textStyle[53];
+  if (j < (k = textStyle[54])) {
+    var q:simd = i[5]:simd@8;
+    j[2]:long = i[7]:long;
+    j[0]:simd@8 = q;
+    l = j + 24;
+    goto B_c;
+  }
+  l = j - (j = textStyle[52]);
+  var m:int = l / 24 + 1;
+  if (m >= 178956971) goto B_b;
+  k = 
+    l +
+    (o = 
+       if (m = select_if(178956970,
+                         select_if(n = (k = (k - j) / 24) << 1, m, m < n),
+                         k >= 89478485)) {
+         if (m >= 178956971) goto B_a;
+         allocate_or_abort_207(m * 24);
+       } else {
+         0
+       });
+  k[2]:long = i[7]:long;
+  k[0]:simd@8 = i[5]:simd@8;
+  n = k + l / -24 * 24;
+  if (l) { memory_copy(n, j, l) }
+  textStyle[54] = o + m * 24;
+  textStyle[53] = (l = k + 24);
+  textStyle[52] = n;
+  if (eqz(j)) goto B_c;
+  free(j);
+  label B_c:
+  textStyle[53] = l;
+  g_a = i - -64;
+  return ;
+  label B_b:
+  fn_1823();
+  unreachable;
+  label B_a:
+  fn_1822();
+  unreachable;
+}
+

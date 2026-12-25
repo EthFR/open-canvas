@@ -1,0 +1,24 @@
+// Function 11344
+// Public source: portable::lowp::matrix_2x3(SkRasterPipelineStage*, unsigned long, unsigned long, unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8]) | src/core/SkOpts.cpp | match: exact
+// Initial table slot: 814
+function fn_11344(a:int_ptr, b:int, c:int, d:simd, e:simd, f:simd, g:simd, h:simd, i:simd, j:simd, k:simd) { // func11344
+  var l:simd;
+  var m:simd;
+  var n:simd;
+  call_indirect(
+    a + 8,
+    b,
+    c,
+    (d f32x4_mul (l = LoadSplat(b = a[1]))) f32x4_add
+    ((m = LoadSplat(b)) f32x4_add (f f32x4_mul (n = LoadSplat(b)))),
+    (e f32x4_mul l) f32x4_add (m f32x4_add (g f32x4_mul n)),
+    (d f32x4_mul (d = LoadSplat(b))) f32x4_add
+    ((l = LoadSplat(b)) f32x4_add (f f32x4_mul (f = LoadSplat(b)))),
+    (e f32x4_mul d) f32x4_add (l f32x4_add (g f32x4_mul f)),
+    h,
+    i,
+    j,
+    k,
+    a[2]);
+}
+

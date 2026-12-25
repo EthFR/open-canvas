@@ -1,0 +1,17 @@
+// Function 11628
+// Public source: SkCanvas::drawCircle(float, float, float, SkPaint const&) | src/core/SkCanvas.cpp | match: exact
+// Exports: cd = pencil_canvas_draw_circle
+function pencil_canvas_draw_circle(canvas:int_ptr, cx:float, cy:float, radius:float, paint:int) { // func11628
+  var g:float;
+  var h:float;
+  var f:{ a:float, b:float, c:float, d:float } = g_a - 16;
+  g_a = f;
+  f.d =
+    select_if(g = cy + (radius = select_if(0.0f, radius, radius < 0.0f)), cy = cy - radius, cy < g);
+  f.c = select_if(h = cx + radius, cx = cx - radius, cx < h);
+  f.b = select_if(g, cy, cy > g);
+  f.a = select_if(h, cx, cx > h);
+  call_indirect(canvas, f, paint, (canvas[0])[27]:int);
+  g_a = f + 16;
+}
+

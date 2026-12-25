@@ -1,0 +1,93 @@
+// Function 11413
+// Exports: Zh = pencil_path_builder_arc_to_tangent
+function pencil_path_builder_arc_to_tangent(builder:int_ptr, x1:float, y1:float, x2:float, y2:float, radius:float) { // func11413
+  var j:int_ptr;
+  var l:double;
+  var k:double;
+  var n:double;
+  var o:double;
+  var m:double;
+  var h:int = g_a - 32;
+  g_a = h;
+  h[7]:float = y1;
+  h[6]:float = x1;
+  h[5]:float = y2;
+  h[4]:float = x2;
+  h[1]:long = h[6]:long@4;
+  h[0]:long = h[4]:long@4;
+  var g:int = g_a + -64;
+  g_a = g;
+  fn_398(builder);
+  if (radius == 0.0f) {
+    g[6]:long = h[2]:long@4;
+    fn_398(builder);
+    fn_281(builder + 256, g + 48);
+    g[40]:byte = 1;
+    fn_333(builder + 300, g + 40);
+    builder[99] = builder[99] | 1;
+    goto B_c;
+  }
+  var i:int = builder[65];
+  if (eqz(i)) goto B_b;
+  y1 = h[2]:float;
+  m = 
+    f64_promote_f32(y1 - ((i = (j = builder + 256)[0] + (i << 3)) - 8)[0]:float);
+  m = 
+    m /
+    (k = 
+       sqrt(m * m +
+            (l = f64_promote_f32((x1 = h[3]:float) - (i - 4)[0]:float)) * l));
+  if ((i64_reinterpret_f64(m) & 9223372036854775807L) >
+      9218868437227405311L) goto B_f;
+  l = l / k;
+  if ((i64_reinterpret_f64(l) & 9223372036854775807L) >=
+      9218868437227405312L) goto B_f;
+  k = f64_promote_f32(h[0]:float - y1);
+  k = k / (o = sqrt(k * k + (n = f64_promote_f32(h[1]:float - x1)) * n));
+  if ((i64_reinterpret_f64(k) & 9223372036854775807L) >
+      9218868437227405311L) goto B_f;
+  n = n / o;
+  if ((i64_reinterpret_f64(n) & 9223372036854775807L) >=
+      9218868437227405312L) goto B_f;
+  o = m * n - l * k;
+  if (eqz(abs(f32_demote_f64(o)) <= 0.000244f)) goto B_e;
+  label B_f:
+  g[6]:long = h[2]:long@4;
+  fn_398(builder);
+  fn_281(j, g + 48);
+  g[40]:byte = 1;
+  fn_333(builder + 300, g + 40);
+  builder[99] = builder[99] | 1;
+  goto B_c;
+  label B_e:
+  g[11]:float = f32_demote_f64(n);
+  g[10]:float = f32_demote_f64(k);
+  fn_636(
+    g + 40,
+    x2 = 
+      abs(
+        f32_demote_f64((1.0 - (k = m * k + l * n)) * f64_promote_f32(radius) / o)));
+  g[13]:float =
+    f32_demote_f64(f64_promote_f32(x1) - l * (l = f64_promote_f32(x2)));
+  g[12]:float = f32_demote_f64(f64_promote_f32(y1) - m * l);
+  fn_398(builder);
+  fn_281(j, g + 48);
+  g[63]:byte = 1;
+  fn_333(builder + 300, g + 63);
+  builder[99] = builder[99] | 1;
+  var p:long = h[2]:long@4;
+  g[7]:float = x1 + g[11]:float;
+  g[6]:float = g[10]:float + f32_reinterpret_i32(i32_wrap_i64(p));
+  g[4]:long = p;
+  g[2]:long = p;
+  g[1]:long = g[6]:long@4;
+  fn_607(builder, g + 16, g + 8, sqrt(f32_demote_f64(k * 0.5 + 0.5)));
+  label B_c:
+  g_a = g - -64;
+  goto B_a;
+  label B_b:
+  unreachable;
+  label B_a:
+  g_a = h + 32;
+}
+

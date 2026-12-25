@@ -1,0 +1,28 @@
+// Function 11261
+// Public source: portable::lowp::repeat_x_1(SkRasterPipelineStage*, unsigned long, unsigned long, unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8]) | src/core/SkOpts.cpp | match: exact
+// Initial table slot: 822
+function fn_11261(a:int_ptr, b:int, c:int, d:simd, e:simd, f:simd, g:simd, h:simd, i:simd, j:simd, k:simd) { // func11261
+  var l:simd;
+  call_indirect(
+    a + 8,
+    b,
+    c,
+    V128 f32x4_pmin
+    (V128 f32x4_pmax
+     (d f32x4_sub
+      ((l = f32x4_convert_i32x4_s(i32x4_trunc_sat_f32x4_s(d))) f32x4_sub
+       v128_bitselect(V128, V128, d f32x4_lt l)))),
+    V128 f32x4_pmin
+    (V128 f32x4_pmax
+     (e f32x4_sub
+      ((d = f32x4_convert_i32x4_s(i32x4_trunc_sat_f32x4_s(e))) f32x4_sub
+       v128_bitselect(V128, V128, e f32x4_lt d)))),
+    f,
+    g,
+    h,
+    i,
+    j,
+    k,
+    a[2]);
+}
+

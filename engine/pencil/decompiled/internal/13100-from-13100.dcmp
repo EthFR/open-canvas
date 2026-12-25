@@ -1,0 +1,200 @@
+// Function 13100
+// Initial table slot: 7266
+function fn_13100(a:{ a:byte, b:byte, c:byte }, b:ubyte_ptr) { // func13100
+  a.a = 1;
+  a.b = b[208];
+  a.c = b[209];
+}
+
+// Function 13101
+// Public source: portable::sub_2_floats(SkRasterPipelineStage*, unsigned long, unsigned long, std::byte*, float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4]) | src/core/SkOpts.cpp | match: exact
+// Initial table slot: 582
+function fn_13101(a:int_ptr, b:int, c:int, d:int, e:simd, f:simd, g:simd, h:simd, i:simd, j:simd, k:simd, l:simd) { // func13101
+  var m:{ a:simd, b:simd, c:simd, d:simd } = a[1];
+  m.a = m.a f32x4_sub m.c;
+  m.b = m.b f32x4_sub m.d;
+  call_indirect(a + 8, b, c, d, e, f, g, h, i, j, k, l, a[2]);
+}
+
+// Function 13102
+// Public source: (anonymous namespace)::SDFTSubRun::doFlatten(SkWriteBuffer&) const | src/text/gpu/SubRunContainer.cpp | match: exact
+// Initial table slot: 7263
+function fn_13102(a:int, b:int_ptr) { // func13102
+  var d:long;
+  var c:{ a:long, b:long } = g_a - 16;
+  g_a = c;
+  call_indirect(b, a[208]:ubyte, (b[0])[4]:int);
+  call_indirect(b, a[209]:ubyte, (b[0])[4]:int);
+  call_indirect(b, a[53]:float, (b[0])[5]:int);
+  call_indirect(b, a[54]:float, (b[0])[5]:int);
+  fn_3805(a + 80, b);
+  call_indirect(b, a[2]:int, (b[0])[7]:int);
+  call_indirect(b, a[12]:ubyte, (b[0])[4]:int);
+  call_indirect(b, a + 16, (b[0])[20]:int);
+  c.b = (d = a[9]:long);
+  a = (b[0])[17]:int;
+  c.a = d;
+  call_indirect(b, c, a);
+  g_a = c + 16;
+}
+
+// Function 13103
+// Public source: (anonymous namespace)::SDFTSubRun::canReuse(SkPaint const&, SkMatrix const&) const | src/text/gpu/SubRunContainer.cpp | match: exact
+// Initial table slot: 7260
+function fn_13103(a:float_ptr, b:int, c:int):int { // func13103
+  var d:float = fn_829(c);
+  return d > a[53] & d <= a[54];
+}
+
+// Function 13104
+// Public source: (anonymous namespace)::SDFTSubRun::unflattenSize() const | src/text/gpu/SubRunContainer.cpp | match: exact
+// Initial table slot: 7259
+function fn_13104(a:int_ptr):int { // func13104
+  return (a[51] << 2) + (a[19] << 3) + 352
+}
+
+// Function 13105
+// Initial table slot: 7258
+function fn_13105(a:int, b:int, c:long_ptr@4, d:int, e:int_ptr, f:int_ptr) { // func13105
+  b = g_a - 32;
+  g_a = b;
+  var g:long = c[0];
+  c = e[0];
+  e[0] = 0;
+  b[1]:int = c;
+  c = a[208]:ubyte;
+  b[1]:long = g;
+  b[6]:int = 0;
+  b[21]:byte = c;
+  b[20]:byte = 1;
+  b[4]:int = 2;
+  b[7]:int = a;
+  a = f[4];
+  if (a) {
+    call_indirect(a, b + 28, b + 8, d, b + 4, b + 16, (a[0]:int)[6]:int);
+    a = b[1]:int;
+    if (eqz(a)) goto B_b;
+    if (AtomicRmw(a, -1) != 1) goto B_b;
+    call_indirect(a, (a[0]:int)[2]:int);
+    label B_b:
+    g_a = b + 32;
+    return ;
+  }
+  fn_237();
+  unreachable;
+}
+
+// Function 13106
+// Public source: (anonymous namespace)::DirectMaskSubRun::deviceRectAndNeedsTransform(SkMatrix const&) const | src/text/gpu/SubRunContainer.cpp | match: exact
+// Initial table slot: 7254
+function fn_13106(a:int, b:int, c:int) { // func13106
+  var d:int = g_a - 32;
+  g_a = d;
+  fn_2798(d + 12, b + 8, c);
+  a[0]:byte = d[12]:ubyte ^ 1;
+  a[1]:simd@4 = d[4]:simd@4;
+  g_a = d + 32;
+}
+
+// Function 13107
+// Public source: (anonymous namespace)::DirectMaskSubRun::canReuse(SkPaint const&, SkMatrix const&) const | src/text/gpu/SubRunContainer.cpp | match: exact
+// Initial table slot: 7248
+function fn_13107(a:int, b:ubyte_ptr, c:int):int { // func13107
+  b = g_a - 32;
+  g_a = b;
+  fn_2798(b + 12, a + 8, c);
+  let t0 = b[12];
+  g_a = b + 32;
+  return t0;
+}
+
+// Function 13108
+// Public source: (anonymous namespace)::DirectMaskSubRun::unflattenSize() const | src/text/gpu/SubRunContainer.cpp | match: exact
+// Initial table slot: 7247
+function fn_13108(a:int_ptr):int { // func13108
+  return (a[51] << 2) + (a[19] << 3) + 336
+}
+
+// Function 13109
+// Public source: portable::sub_float(SkRasterPipelineStage*, unsigned long, unsigned long, std::byte*, float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4]) | src/core/SkOpts.cpp | match: exact
+// Initial table slot: 581
+function fn_13109(a:int_ptr, b:int, c:int, d:int, e:simd, f:simd, g:simd, h:simd, i:simd, j:simd, k:simd, l:simd) { // func13109
+  var m:{ a:simd, b:simd } = a[1];
+  m.a = m.a f32x4_sub m.b;
+  call_indirect(a + 8, b, c, d, e, f, g, h, i, j, k, l, a[2]);
+}
+
+// Function 13110
+// Public source: (anonymous namespace)::DirectMaskSubRun::draw(SkCanvas*, SkPoint, SkPaint const&, sk_sp<SkRefCnt>, std::__2::function<void (sktext::gpu::AtlasSubRun const*, SkPoint, SkPaint const&, sk_sp<SkRefCnt>, sktext::gpu::RendererData)> const&) const | src/text/gpu/SubRunContainer.cpp | match: likely
+// Initial table slot: 7246
+function fn_13110(a:int_ptr, b:int, c:long_ptr@4, d:int, e:int_ptr, f:int_ptr) { // func13110
+  b = g_a - 32;
+  g_a = b;
+  var g:long = c[0];
+  c = e[0];
+  e[0] = 0;
+  b[1]:int = c;
+  e = a[2];
+  c = e == 1;
+  b[1]:long = g;
+  b[6]:int = e;
+  b[21]:byte = c;
+  b[20]:byte = 0;
+  b[4]:int = 0;
+  b[7]:int = a;
+  a = f[4];
+  if (a) {
+    call_indirect(a, b + 28, b + 8, d, b + 4, b + 16, (a[0])[6]:int);
+    a = b[1]:int;
+    if (eqz(a)) goto B_b;
+    if (AtomicRmw(a, -1) != 1) goto B_b;
+    call_indirect(a, (a[0])[2]:int);
+    label B_b:
+    g_a = b + 32;
+    return ;
+  }
+  fn_237();
+  unreachable;
+}
+
+// Function 13111
+// Public source: sktext::gpu::SubRun::~SubRun() | src/text/gpu/SubRunContainer.cpp | match: exact
+// Initial table slot: 7241
+function fn_13111(a:{ a:int, b:int }):int { // func13111
+  var b:int_ptr = a.b;
+  a.b = 0;
+  a.a = 1838608;
+  if (b) { call_indirect(b, (b[0])[0]:int) }
+  return a;
+}
+
+// Function 13112
+// Public source: sktext::gpu::SDFMaskFilterImpl::getTypeName() const | src/text/gpu/SDFMaskFilter.cpp | match: exact
+// Initial table slot: 7235
+function fn_13112(a:int):int { // func13112
+  return 50970
+}
+
+// Function 13113
+// Initial table slot: 7234
+function fn_13113(a:int):int { // func13113
+  return 7232
+}
+
+// Function 13114
+// Public source: portable::sub_n_floats(SkRasterPipelineStage*, unsigned long, unsigned long, std::byte*, float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4], float vector[4]) | src/core/SkOpts.cpp | match: exact
+// Initial table slot: 580
+function fn_13114(a:int_ptr, b:int, c:int, d:int, e:simd, f:simd, g:simd, h:simd, i:simd, j:simd, k:simd, l:simd) { // func13114
+  var m:int;
+  var n:simd_ptr = d + (m = a[1])[0]:int;
+  var o:int = d + m[1]:int;
+  m = o;
+  loop L_a {
+    n[0] = n[0] f32x4_sub m[0]:simd;
+    m = m + 16;
+    n = n + 16;
+    if (n != o) continue L_a;
+  }
+  call_indirect(a + 8, b, c, d, e, f, g, h, i, j, k, l, a[2]);
+}
+

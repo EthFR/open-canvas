@@ -1,0 +1,20 @@
+  ;; Function 11501
+  ;; Public source: portable::lowp::clear(SkRasterPipelineStage*, unsigned long, unsigned long, unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8], unsigned short vector[8]) | src/core/SkOpts.cpp | match: exact
+  ;; Initial table slot: 799
+  (func $fn_11501 (type 14) (param i32 i32 i32 v128 v128 v128 v128 v128 v128 v128 v128)
+    local.get 0
+    i32.const 8
+    i32.add
+    local.get 1
+    local.get 2
+    v128.const i32x4 0x00000000 0x00000000 0x00000000 0x00000000
+    v128.const i32x4 0x00000000 0x00000000 0x00000000 0x00000000
+    v128.const i32x4 0x00000000 0x00000000 0x00000000 0x00000000
+    v128.const i32x4 0x00000000 0x00000000 0x00000000 0x00000000
+    local.get 7
+    local.get 8
+    local.get 9
+    local.get 10
+    local.get 0
+    i32.load offset=8
+    call_indirect (type 14))

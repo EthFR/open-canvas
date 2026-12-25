@@ -1,0 +1,54 @@
+// Function 11310
+// Exports: Ii = pencil_shader_make_radial_gradient
+function pencil_shader_make_radial_gradient(a:float, b:float, c:float, d:int_ptr, e:int, f:int, g:int, h:int, i:int):int { // func11310
+  var l:long;
+  var k:int;
+  var j:int = g_a - 112;
+  g_a = j;
+  if (e >= 0) {
+    if (eqz(d)) {
+      if (eqz(e)) goto B_c;
+      fn_631();
+      unreachable;
+    }
+    if (e >= 268435455) goto B_a;
+    label B_c:
+    j[105]:short@1 = 0;
+    j[25]:int = g;
+    j[24]:int = 0;
+    j[104]:byte = i & 1;
+    j[10]:long = (l = i64_extend_i32_u(e) << 32L) | i64_extend_i32_u(d);
+    j[11]:long = select_if(l | i64_extend_i32_u(f), 0L, f);
+    j[8]:long = 69784829952L;
+    j[3]:simd = V128;
+    j[2]:simd = V128;
+    j[6]:float = b;
+    j[5]:float = a;
+    if (h) {
+      a = h[8]:float;
+      j[2]:simd = h[0]:simd@4;
+      var m:simd = h[4]:simd@4;
+      j[17]:int = 128;
+      j[16]:float = a;
+      j[3]:simd = m;
+      k = j + 32;
+    }
+    j[1]:long = j[5]:long@4;
+    fn_2578(j + 28, j + 8, c, j + 80, k);
+    let t0 = j[7]:int;
+    if (eqz(d = j[24]:int)) goto B_f;
+    d[0] = (f = d[0]) - 1;
+    if (f != 1) goto B_f;
+    d[0] = 1;
+    free(d);
+    label B_f:
+    g_a = j + 112;
+    return t0;
+  }
+  fn_1062();
+  unreachable;
+  label B_a:
+  fn_613();
+  return unreachable;
+}
+

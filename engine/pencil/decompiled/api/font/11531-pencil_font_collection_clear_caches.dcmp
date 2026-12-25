@@ -1,0 +1,122 @@
+// Function 11531
+// Exports: We = pencil_font_collection_clear_caches
+function pencil_font_collection_clear_caches(font_collection:int) { // func11531
+  var e:int;
+  var m:int;
+  var g:int;
+  var f:int_ptr;
+  var o:int_ptr;
+  var p:int_ptr;
+  var h:int_ptr;
+  fn_5080(font_collection + 56);
+  var d:int_ptr = font_collection[2]:int;
+  if (AtomicRmw(d, 1) <= 0) { fn_253(d) }
+  var c:int = font_collection[2]:int;
+  c[3]:long@4 = 0L;
+  var b:int_ptr = c[5]:int;
+  c[5]:int = 0;
+  if (b) {
+    f = b - 4;
+    c = f[0];
+    if (c) {
+      c = b + c * 68;
+      loop L_d {
+        e = c - 68;
+        if (e[0]:int) {
+          fn_1943(c + -64);
+          e[0]:int = 0;
+        }
+        c = e;
+        if (c != b) continue L_d;
+      }
+    }
+    free(f);
+  }
+  if (AtomicRmw(d, 1) < 0) { fn_255(d, 1) }
+  c = font_collection[3]:int;
+  if (AtomicRmw(c, 1) <= 0) { fn_253(c) }
+  e = font_collection[3]:int;
+  e[3]:long@4 = 0L;
+  b = e[5]:int;
+  e[5]:int = 0;
+  if (b) { via_font_collection_clear_caches_3090(b) }
+  if (AtomicRmw(c, 1) < 0) { fn_255(c, 1) }
+  font_collection = font_collection[4]:int;
+  if (AtomicRmw(font_collection, 1) <= 0) { fn_253(font_collection) }
+  fn_4586(font_collection + 12);
+  if (AtomicRmw(font_collection, 1) < 0) { fn_255(font_collection, 1) }
+  e = g_a - 16;
+  g_a = e;
+  via_font_collection_clear_caches_4592(e + 8);
+  c = e[2]:int;
+  c[1]:long@4 = 0L;
+  b = c[3]:int;
+  c[3]:int = 0;
+  if (b) {
+    h = b - 4;
+    d = h[0];
+    if (eqz(d)) goto B_m;
+    font_collection = b + (d << 3);
+    d = d - 1 & 536870911;
+    if (d >= 3) {
+      var i:int = font_collection - 32;
+      var j:int = font_collection - 24;
+      var k:int = font_collection - 16;
+      var l:int = font_collection - 8;
+      font_collection = font_collection - ((g = (m = d + 1) & 1073741820) << 3);
+      d = 0;
+      loop L_o {
+        var n:int_ptr = i - (f = d << 3);
+        var q:simd = 
+          SimdLoadLane(
+            n,
+            SimdLoadLane(o = j - f, SimdLoadLane(p = k - f, LoadZero(f = l - f)))) i32x4_ne
+          V128;
+        if (SimdLaneOp(q) & 1) { f[0] = 0 }
+        if (SimdLaneOp(q) & 1) { p[0] = 0 }
+        if (SimdLaneOp(q) & 1) { o[0] = 0 }
+        if (SimdLaneOp(q) & 1) { n[0] = 0 }
+        d = d + 4;
+        if (d != g) continue L_o;
+      }
+      if (g == m) goto B_m;
+    }
+    loop L_t {
+      font_collection = font_collection - 8;
+      if (font_collection[0]:int) { font_collection[0]:int = 0 }
+      if (font_collection != b) continue L_t;
+    }
+    label B_m:
+    free(h);
+  }
+  font_collection = c[4]:int;
+  if (font_collection) {
+    loop L_w {
+      b = font_collection[3]:int;
+      d = font_collection[2]:int;
+      if (d) {
+        d[3] = b;
+        goto B_x;
+      }
+      c[4]:int = b;
+      label B_x:
+      if (b) {
+        b[2] = d;
+        goto B_z;
+      }
+      c[5]:int = d;
+      label B_z:
+      font_collection[3]:int = 0;
+      b = font_collection[1]:int;
+      font_collection[1]:long@4 = 0L;
+      if (b) { via_font_collection_clear_caches_951(b) }
+      free(font_collection);
+      font_collection = c[4]:int;
+      if (font_collection) continue L_w;
+    }
+  }
+  font_collection = e[3]:int;
+  if (AtomicRmw(font_collection, 1) < 0) { fn_255(font_collection, 1) }
+  g_a = e + 16;
+}
+

@@ -1,0 +1,153 @@
+// Function 11319
+// Exports: Ei = pencil_runtime_effect_make_shader
+function pencil_runtime_effect_make_shader(a:{ a:int, b:int, c:int, d:int }, b:int, c:{ a:int, b:int }, d:int, e:int, f:int):int { // func11319
+  var i:int;
+  var l:long;
+  var k:int;
+  var j:int;
+  var g:int = g_a - 144;
+  g_a = g;
+  if (eqz(b)) goto B_a;
+  if (c <= 0) goto B_a;
+  fn_395(g - -64, b, c);
+  k = g[16]:int;
+  label B_a:
+  g[32]:long@4 = 34359738368L;
+  g[31]:int = g + 108;
+  if (e >= 0) {
+    b = 0;
+    if (e) {
+      var h:int = g + 124;
+      if (e >= 5) {
+        if (e >= 1073741824) {
+          fn_230();
+          b = g[32]:int;
+        }
+        g[9]:long = 1073741823L;
+        g[16]:int = 4;
+        fn_220(g + 136, g - -64, b + e, 1.0);
+        g[5]:long = g[34]:long@4;
+        via_runtime_effect_make_shader_3669(h, g + 40);
+      }
+      loop L_k {
+        c = d[i]:int;
+        if (c) {
+          b = c.b;
+          if (b <= 0) goto B_f;
+          c.b = b + 1;
+          b = g[32]:int;
+          if (b < g[33]:int >> 1) {
+            (g[31]:int)[b]:int = c;
+            goto B_l;
+          }
+          if (b >= 1073741823) {
+            fn_230();
+            b = g[32]:int;
+          }
+          g[9]:long = 1073741823L;
+          g[16]:int = 4;
+          fn_220(g + 136, g - -64, b + 1, 1.5);
+          (g[34]:int)[g[32]:int]:int = c;
+          g[8]:long = (l = g[17]:long);
+          g[4]:long = l;
+          via_runtime_effect_make_shader_3669(h, g + 32);
+          goto B_m;
+        }
+        b = g[32]:int;
+        if (b < g[33]:int >> 1) {
+          (g[31]:int)[b]:int = 0;
+          goto B_l;
+        }
+        if (b >= 1073741823) {
+          fn_230();
+          b = g[32]:int;
+        }
+        g[9]:long = 1073741823L;
+        g[16]:int = 4;
+        fn_220(g + 136, g - -64, b + 1, 1.5);
+        (g[34]:int)[g[32]:int]:int = 0;
+        g[8]:long = (l = g[17]:long);
+        g[3]:long = l;
+        via_runtime_effect_make_shader_3669(h, g + 24);
+        label B_m:
+        b = g[32]:int;
+        label B_l:
+        g[32]:int = (b = b + 1);
+        i = i + 1;
+        if (i != e) continue L_k;
+      }
+    }
+    g[12]:long = 69784829952L;
+    g[5]:simd = V128;
+    g[4]:simd = V128;
+    if (f) {
+      var m:float = f[8]:float;
+      g[4]:simd = f[0]:simd@4;
+      var n:simd = f[4]:simd@4;
+      g[25]:int = 128;
+      g[24]:float = m;
+      g[5]:simd = n;
+      j = g - -64;
+    }
+    g[15]:int = k;
+    if (b < 0) goto B_e;
+    g[14]:int = b;
+    g[13]:int = (c = g[31]:int);
+    if (eqz(c)) {
+      if (eqz(b)) goto B_t;
+      fn_631();
+      unreachable;
+    }
+    if (b >= 1073741823) goto B_d;
+    label B_t:
+    g[2]:long = g[13]:long@4;
+    fn_2524(g + 136, a, g + 60, g + 16, j);
+    a = g[15]:int;
+    if (eqz(a)) goto B_v;
+    a.a = (b = a.a) - 1;
+    if (b != 1) goto B_v;
+    a.a = 1;
+    b = a.b;
+    if (b) { call_indirect(a.d, a.c, b) }
+    free(a);
+    label B_v:
+    let t0 = g[34]:int;
+    if (a = g[32]:int) {
+      if (eqz(c = g[31]:int)) goto B_c;
+      e = c + (a << 2);
+      loop L_y {
+        if (eqz(a = c.a)) goto B_z;
+        if ((b = a.b) <= 0) goto B_b;
+        a.b = b - 1;
+        if (b != 1) goto B_z;
+        call_indirect(a, a.a[2]:int);
+        label B_z:
+        if ((c = c + 4) < e) continue L_y;
+      }
+    }
+    if (g[132]:ubyte & 1) { free_if_nonzero_208(g[31]:int) }
+    g_a = g + 144;
+    return t0;
+  }
+  fn_6025();
+  unreachable;
+  label B_f:
+  fn_479();
+  unreachable;
+  label B_e:
+  fn_1062();
+  unreachable;
+  label B_d:
+  fn_613();
+  unreachable;
+  label B_c:
+  g[2]:int = 106830;
+  g[1]:int = 407;
+  g[0]:int = 55937;
+  fn_231(125774, g);
+  unreachable;
+  label B_b:
+  fn_407();
+  return unreachable;
+}
+

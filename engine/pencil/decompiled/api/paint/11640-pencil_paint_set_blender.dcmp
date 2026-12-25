@@ -1,0 +1,30 @@
+// Function 11640
+// Exports: Zc = pencil_paint_set_blender
+function pencil_paint_set_blender(paint:{ a:int, b:int }, blender:int_ptr) { // func11640
+  var c:int_ptr = g_a - 16;
+  g_a = c;
+  if (blender) {
+    var d:int = blender[1];
+    if (d <= 0) goto B_b;
+    blender[1] = d + 1;
+  }
+  c[3] = blender;
+  fn_1499(paint, c + 12);
+  paint = c[3];
+  if (eqz(paint)) goto B_d;
+  blender = paint.b;
+  if (blender <= 0) goto B_a;
+  paint.b = blender - 1;
+  if (blender != 1) goto B_d;
+  call_indirect(paint, paint.a[2]:int);
+  label B_d:
+  g_a = c + 16;
+  return ;
+  label B_b:
+  fn_479();
+  unreachable;
+  label B_a:
+  fn_407();
+  unreachable;
+}
+

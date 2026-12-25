@@ -1,0 +1,47 @@
+// Function 1177
+// Indirect dispatch signature inferred from the function type
+// Exports: db = indirect_call_iidiiii
+function indirect_call_iidiiii(tableIndex:int, arg1:int, arg2:double, arg3:int, arg4:int, arg5:int, arg6:int):int { // func1177
+  var h:int;
+  if (g_b == 2) {
+    g_c[0]:int = g_c[0]:int - 32;
+    arg6 = g_c[0]:int;
+    tableIndex = arg6[0]:int;
+    arg1 = arg6[1]:int;
+    arg2 = arg6[2]:double@4;
+    arg3 = arg6[4]:int;
+    arg4 = arg6[5]:int;
+    arg5 = arg6[6]:int;
+    arg6 = arg6[7]:int;
+  }
+  h = {
+        if (eqz(g_b) |
+            eqz(if (g_b == 2) {
+                  g_c[0]:int = g_c[0]:int - 4;
+                  (g_c[0]:int)[0]:int;
+                } else {
+                  h
+                })) {
+          call_indirect(arg1, arg2, arg3, arg4, arg5, arg6, tableIndex);
+          let t0 = 0;
+          if (g_b == 1) goto B_b;
+          tableIndex = t0;
+        }
+        if (eqz(g_b)) { return tableIndex }
+        unreachable;
+        label B_b:
+      }
+  (g_c[0]:int)[0]:int = h;
+  g_c[0]:int = g_c[0]:int + 4;
+  h = g_c[0]:int;
+  h[0]:int = tableIndex;
+  h[1]:int = arg1;
+  h[2]:double@4 = arg2;
+  h[4]:int = arg3;
+  h[5]:int = arg4;
+  h[6]:int = arg5;
+  h[7]:int = arg6;
+  g_c[0]:int = g_c[0]:int + 32;
+  return 0;
+}
+

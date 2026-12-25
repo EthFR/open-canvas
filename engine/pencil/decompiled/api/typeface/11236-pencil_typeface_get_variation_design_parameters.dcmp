@@ -1,0 +1,79 @@
+// Function 11236
+// Exports: ck = pencil_typeface_get_variation_design_parameters
+function pencil_typeface_get_variation_design_parameters(a:{ a:int, b:float, c:float, d:float, e:float }, b:int, c:int):int { // func11236
+  var j:long;
+  var e:{ a:int, b:float, c:float, d:float, e:ushort }
+  var i:int;
+  var f:int = g_a - 16;
+  g_a = f;
+  if (b <= 0) {
+    b = 0;
+    goto B_b;
+  }
+  var g:int = 
+    allocate_or_abort_207(select_if(-1,
+                     e = i32_wrap_i64(j = i64_extend_i32_u(b) * 20L),
+                     i32_wrap_i64(j >> 32L)));
+  var d:int = g;
+  e = e - 20;
+  var h:int = e / 20 + 1 & 7;
+  if (h) {
+    loop L_e {
+      d[8]:short = 0;
+      d[0]:simd@4 = V128;
+      d = d + 20;
+      i = i + 1;
+      if (i != h) continue L_e;
+    }
+  }
+  if (e >= 140) {
+    e = g + b * 20;
+    loop L_g {
+      d[8]:short = 0;
+      d[0]:simd@4 = V128;
+      d[5]:simd@4 = V128;
+      d[18]:short = 0;
+      d[10]:simd@4 = V128;
+      d[28]:short = 0;
+      d[15]:simd@4 = V128;
+      d[38]:short = 0;
+      d[20]:simd@4 = V128;
+      d[48]:short = 0;
+      d[58]:short = 0;
+      d[25]:simd@4 = V128;
+      d[30]:simd@4 = V128;
+      d[68]:short = 0;
+      d[35]:simd@4 = V128;
+      d[78]:short = 0;
+      d = d + 160;
+      if (d != e) continue L_g;
+    }
+  }
+  f[2]:int = g;
+  f[3]:int = b;
+  if (b >= 214748364) goto B_a;
+  f[0]:long = f[2]:long@4;
+  a = fn_5497(a, f);
+  b = select_if(a, b, a < b);
+  if (a > 0) {
+    d = 0;
+    loop L_i {
+      a = c + (e = d * 20);
+      a.a = (e = e + g).a;
+      a.b = e.b;
+      a.c = e.c;
+      a.d = e.d;
+      a.e = select_if(1.0f, 0.0f, e.e & 1);
+      d = d + 1;
+      if (d != b) continue L_i;
+    }
+  }
+  free(g);
+  label B_b:
+  g_a = f + 16;
+  return b;
+  label B_a:
+  fn_613();
+  return unreachable;
+}
+

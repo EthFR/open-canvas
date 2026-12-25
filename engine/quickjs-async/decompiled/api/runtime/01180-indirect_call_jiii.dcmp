@@ -1,0 +1,45 @@
+// Function 1180
+// Indirect dispatch signature inferred from the function type
+// Exports: ab = indirect_call_jiii
+function indirect_call_jiii(tableIndex:int, arg1:int, arg2:int, arg3:int):long { // func1180
+  var f:int;
+  var g:long;
+  var e:int;
+  if (g_b == 2) {
+    g_c[0]:int = g_c[0]:int - 24;
+    e = g_c[0]:int;
+    tableIndex = e[0]:int;
+    arg2 = e[2]:int;
+    arg3 = e[3]:int;
+    g = e[4]:long@4;
+    arg1 = e[1]:int;
+  }
+  e = {
+        if (eqz(g_b) |
+            eqz(if (g_b == 2) {
+                  g_c[0]:int = g_c[0]:int - 4;
+                  (g_c[0]:int)[0]:int;
+                } else {
+                  f
+                })) {
+          call_indirect(arg1, arg2, arg3, tableIndex);
+          let t0 = 0;
+          if (g_b == 1) goto B_b;
+          g = t0;
+        }
+        if (eqz(g_b)) { return g }
+        unreachable;
+        label B_b:
+      }
+  (g_c[0]:int)[0]:int = e;
+  g_c[0]:int = g_c[0]:int + 4;
+  e = g_c[0]:int;
+  e[0]:int = tableIndex;
+  e[1]:int = arg1;
+  e[2]:int = arg2;
+  e[3]:int = arg3;
+  e[4]:long@4 = g;
+  g_c[0]:int = g_c[0]:int + 24;
+  return 0L;
+}
+

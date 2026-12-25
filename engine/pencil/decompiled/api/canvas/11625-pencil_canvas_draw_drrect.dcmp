@@ -1,0 +1,27 @@
+// Function 11625
+// Exports: Dd = pencil_canvas_draw_drrect
+function pencil_canvas_draw_drrect(canvas:int, outerRect:simd_ptr@4, innerRect:simd_ptr@4, paint:int) { // func11625
+  var f:int;
+  var e:int = g_a - 160;
+  g_a = e;
+  e[0]:simd = outerRect[4];
+  e[1]:simd = outerRect[8];
+  e[7]:simd@8 = V128;
+  e[9]:simd@8 = V128;
+  e[11]:simd@8 = V128;
+  e[26]:int = 0;
+  e[8]:simd = outerRect[0];
+  outerRect = e + 56;
+  fn_982(outerRect, f = e + 128, e);
+  e[8]:simd = innerRect[4];
+  e[9]:simd = innerRect[8];
+  e[0]:simd@8 = V128;
+  e[2]:simd@8 = V128;
+  e[4]:simd@8 = V128;
+  e[12]:int = 0;
+  e[7]:simd = innerRect[0];
+  fn_982(e, e + 112, f);
+  fn_3297(canvas, outerRect, e, paint);
+  g_a = e + 160;
+}
+

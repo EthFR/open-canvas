@@ -1,0 +1,36 @@
+// Function 1179
+// Indirect dispatch signature inferred from the function type
+// Exports: bb = indirect_call_vii
+function indirect_call_vii(tableIndex:int, arg1:int, arg2:{ a:int, b:int, c:int }) { // func1179
+  var d:{ a:int, b:int, c:int }
+  if (g_b == 2) {
+    g_c[0]:int = g_c[0]:int - 12;
+    arg2 = g_c[0]:int;
+    tableIndex = arg2.a;
+    arg1 = arg2.b;
+    arg2 = arg2.c;
+  }
+  d = {
+        if (eqz(g_b) |
+            eqz(if (g_b == 2) {
+                  g_c[0]:int = g_c[0]:int - 4;
+                  (g_c[0]:int)[0]:int;
+                } else {
+                  d
+                })) {
+          call_indirect(arg1, arg2, tableIndex);
+          0;
+          if (g_b == 1) goto B_b;
+        }
+        return ;
+        label B_b:
+      }
+  (g_c[0]:int)[0]:int = d;
+  g_c[0]:int = g_c[0]:int + 4;
+  d = g_c[0]:int;
+  d.a = tableIndex;
+  d.b = arg1;
+  d.c = arg2;
+  g_c[0]:int = g_c[0]:int + 12;
+}
+

@@ -1,0 +1,41 @@
+// Function 11527
+// Exports: Ue = pencil_font_collection_set_dynamic_font_manager
+function pencil_font_collection_set_dynamic_font_manager(font_collection:int_ptr, dynamic_font_manager:{ a:int, b:int }) { // func11527
+  var d:int;
+  var c:int_ptr = g_a - 16;
+  g_a = c;
+  if (dynamic_font_manager) {
+    d = dynamic_font_manager.b;
+    if (d <= 0) goto B_b;
+    dynamic_font_manager.b = d + 1;
+  }
+  c[3] = dynamic_font_manager;
+  d = c[3];
+  if (d != font_collection[8]) {
+    c[3] = 0;
+    dynamic_font_manager = font_collection[8];
+    font_collection[8] = d;
+    if (eqz(dynamic_font_manager)) goto B_e;
+    if (AtomicRmw(dynamic_font_manager, -1) != 1) goto B_e;
+    call_indirect(dynamic_font_manager, dynamic_font_manager.a[2]:int);
+    label B_e:
+    fn_3089(font_collection);
+  }
+  font_collection = c[3];
+  if (eqz(font_collection)) goto B_f;
+  dynamic_font_manager = font_collection[1];
+  if (dynamic_font_manager <= 0) goto B_a;
+  font_collection[1] = dynamic_font_manager - 1;
+  if (dynamic_font_manager != 1) goto B_f;
+  call_indirect(font_collection, (font_collection[0])[2]:int);
+  label B_f:
+  g_a = c + 16;
+  return ;
+  label B_b:
+  fn_479();
+  unreachable;
+  label B_a:
+  fn_407();
+  unreachable;
+}
+
