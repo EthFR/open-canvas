@@ -2158,6 +2158,17 @@ function cTt(arg1) {
 }
 
 var lTt = 10;
+function pagesCssGuide() {
+  return [
+    `- The interactive page preview turns each top-level frame on a document page into an HTML page. The frame name is the page title.`,
+    `- \`Pages()\` in execute lists the document pages. Add a page with \`Insert("root", { type: "page", name: "Page 2" })\`.`,
+    `- Every node can carry interactive CSS in \`metadata\`: \`Update(id, { metadata: { type: "canvas-css", css: "[data-name=\"Button\"]:hover { transform: scale(1.05); }", class: "oc-hover-lift", goto: "Contact" } })\`.`,
+    `- \`metadata.css\` is added to the HTML page as written. Use \`[data-name="Name"]\` selectors, pseudo-classes like \`:hover\`, transitions and \`@keyframes\`.`,
+    `- \`metadata.class\` (optional) picks one built-in animation class: oc-hover-lift, oc-hover-glow, oc-press, oc-fade-in, oc-slide-up, oc-pop-in, oc-pulse, oc-float, oc-spin.`,
+    `- \`metadata.goto\` (optional) is the name of a top-level frame. Clicking the element in the HTML page preview opens that frame's page.`,
+    `- Keep \`metadata.type\` as "canvas-css". The CSS & Animation section in the inspector edits the same fields.`,
+  ];
+}
 function uTt(arg1) {
   return fTt(
     `# Editor State`,
@@ -2170,6 +2181,10 @@ function uTt(arg1) {
       {
         title: `Canvas Editor`,
         lines: pTt(arg1),
+      },
+      {
+        title: `Pages & CSS`,
+        lines: pagesCssGuide(),
       },
       {
         title: `Browser Sidebar`,
@@ -2195,6 +2210,10 @@ function dTt(arg1) {
       {
         title: `Canvas Editor`,
         lines: mTt(arg1),
+      },
+      {
+        title: `Pages & CSS`,
+        lines: pagesCssGuide(),
       },
       {
         title: `Browser Sidebar`,
