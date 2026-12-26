@@ -113,6 +113,15 @@ Move(cardId,pos.parentId)
 Update(cardId,{x:pos.x,y:pos.y})
 ```
 
+### Interactions and CSS classes
+
+- The live HTML page preview turns each top-level frame on the active page into an HTML page, named after the frame.
+- Add hover effects, transitions, keyframe animations and page links to any node with `metadata`: `Update(id, { metadata: { type: "canvas-css", css: "[data-id=\"abc\"]:hover { transform: scale(1.05); }", class: "oc-hover-lift", goto: "Contact" } })`.
+- `metadata.css` is added to the preview as written. Select elements with `[data-name="Name"]`, `[data-id="id"]` or `[data-type="text"]`.
+- `metadata.class` picks one built-in animation class: `oc-hover-lift`, `oc-hover-glow`, `oc-press`, `oc-fade-in`, `oc-slide-up`, `oc-pop-in`, `oc-pulse`, `oc-float`, `oc-spin`.
+- `metadata.goto` is the name of a top-level frame. Clicking the node in the preview opens that frame's page.
+- Read [interactions.md](./interactions.md) for all fields, effects and examples.
+
 ### Paths
 
 `Get` arguments are recognized by type, so unused ones are simply omitted: `Get(screen, visit)`, `Get(visit)`, `Get(id, {depth: 1})` all work. There is deliberately no visitor-less whole-document read - it would dump the entire serialized document.

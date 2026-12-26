@@ -26,6 +26,7 @@ export interface Entity extends Position {
   flipY?: BooleanOrVariable;
   /** absolute: out of the parent's layout, placed by x/y from the parent's top-left corner, padding ignored. Default "auto". */
   layoutPosition?: "auto" | "absolute";
+  /** Interactive HTML preview fields. type: "canvas-css" with optional css (raw CSS), class (built-in animation class id) and goto (top-level frame name to open on click). See interactions.md. */
   metadata?: { type: string; [key: string]: any };
   /** Degrees CCW around the unrotated box's top-left corner, x/y. Layouts place the rotated bounding box. Default 0. */
   rotation?: NumberOrVariable;

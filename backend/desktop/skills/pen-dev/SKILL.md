@@ -36,6 +36,7 @@ pen.dev is an infinite canvas design tool with nested object hierarchy.
 | `web-app` | Designing the working interface of a tool or app, including websites where people make, edit or explore something. | [web-app.md](./guide/web-app.md) |
 | `make-website-responsive` | Reflow a fixed website or HTML export for desktop, tablet, and mobile. | [make-website-responsive.md](./guide/make-website-responsive.md) |
 | `add-stacked-animations` | Add staggered entrances and scroll reveals to a website. | [add-stacked-animations.md](./guide/add-stacked-animations.md) |
+| `interactions` | Add page links, hover effects, animations and built-in CSS classes to canvas nodes for the HTML page preview. | [interactions.md](./interactions.md) |
 
 ## General instructions
 
@@ -67,6 +68,7 @@ pen.dev is an infinite canvas design tool with nested object hierarchy.
 - Use the canvas as part of your thinking. You don't need to preplan every little detail. Iteratively design using the document.
 
 - Use the pen.dev schema and the layout rules in [execute.md](./execute.md) when editing canvas nodes. Use HTML and CSS in the website source when making a site responsive or animating it.
+- When the user asks for interactions, hover effects, animations, transitions, clickable page links, or the HTML page preview, read [interactions.md](./interactions.md). Put them in the node `metadata` as `type: "canvas-css"` with `css`, `class` and `goto`.
 
 ### Style
 
