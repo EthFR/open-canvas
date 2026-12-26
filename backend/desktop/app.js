@@ -70,6 +70,7 @@ const desktop_app_host_1 = require("./desktop-app-host");
 const desktop_mcp_adapter_1 = require("./desktop-mcp-adapter");
 const desktop_resource_device_1 = require("./desktop-resource-device");
 const desktop_tabs_1 = require("./desktop-tabs");
+const discord_presence_1 = require("./discord-presence");
 const dialog_messages_1 = require("./dialog-messages");
 const file_dialog_1 = require("./file-dialog");
 const file_reference_1 = require("./file-reference");
@@ -108,6 +109,7 @@ class PenApp {
         this.didCleanup = false;
         this.popouts = new Set();
         this.closedTabs = [];
+        this.discordPresence = new discord_presence_1.DiscordPresence(logger_1.logger);
         this.cloudCopies = new cloud_copies_1.CloudCopies((change) => this.ipcDeviceManager.notifyAll("cloud-copy:changed", change));
         this.cloudRecents = new cloud_recents_1.CloudRecents(() => {
             try {
@@ -176,6 +178,7 @@ class PenApp {
             popOut: (tab) => this.popOut(tab),
             newTab: () => this.handleNewChat(),
             newDesign: () => this.handleCreateNewFile(),
+            presenceChanged: (info) => this.updatePresence(info),
         });
         this.dashboard = new dashboard_1.Dashboard({
             ipcDeviceManager: this.ipcDeviceManager,
@@ -233,7 +236,11 @@ class PenApp {
         this.registerAppIPC(homeIPC);
         (0, updater_1.handleUpdaterNotifications)(homeIPC);
     }
+    updatePresence(info) {
+        this.discordPresence?.setState((0, discord_presence_1.presenceActivity)(info));
+    }
     async cleanup() {
+        this.discordPresence?.stop();
         this.previewQueue.dispose();
         await this.ipcDeviceManager.stopAllAgents();
         this.ipcDeviceManager.stopMCPTransport();
@@ -377,6 +384,8 @@ class PenApp {
         });
     }
     async initialize(args) {
+        this.discordPresence?.start();
+        this.updatePresence(this.appWindow.getPresenceInfo());
         this.cloudCopies.sweep();
         await this.agentAuthStore.initialize({ logger: logger_1.logger });
         (0, config_1.migrateDesktopConfig)();
@@ -1014,6 +1023,13 @@ class PenApp {
                 logger_1.logger.error("Failed to open a chat from the history", e);
                 Sentry.captureException(e);
             });
+        });
+        ipc.on("agent-activity", (activity) => {
+            device.agentActivity = {
+                running: !!activity?.running,
+                waiting: !!activity?.waiting,
+            };
+            this.updatePresence(this.appWindow.getPresenceInfo());
         });
         ipc.on("initialized", () => {
             this.agentConfigManager.notify();

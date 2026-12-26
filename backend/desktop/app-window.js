@@ -871,6 +871,20 @@ class AppWindow {
             titlebar: this.active ? (_b = this.active.loaded) === null || _b === void 0 ? void 0 : _b.titlebar : this.homeTitlebar,
         };
     }
+    getPresenceInfo() {
+        var _a;
+        const tab = this.active;
+        if (!tab) {
+            return { kind: "home" };
+        }
+        const info = this.tabInfo(tab);
+        const isChat = (0, shared_1.chatDocumentId)(tab.id) != null;
+        return {
+            kind: isChat ? "chat" : "design",
+            name: (info === null || info === void 0 ? void 0 : info.name) || tab.name || undefined,
+            activity: (_a = tab.loaded) === null || _a === void 0 ? void 0 : _a.device.agentActivity,
+        };
+    }
     pushState() {
         var _a;
         if (this.window.isDestroyed()) {
@@ -878,6 +892,9 @@ class AppWindow {
         }
         this.updateTitle();
         const state = this.getState();
+        if (!this.isPopout()) {
+            this.deps.presenceChanged?.(this.getPresenceInfo());
+        }
         // NOTE: The tab bar view takes presses even where it is transparent, so a
         // page that covers the whole window hides it.
         this.tabBar.setVisible(((_a = state.titlebar) === null || _a === void 0 ? void 0 : _a.cover) !== shared_1.DesktopTitlebarCover.Hidden);

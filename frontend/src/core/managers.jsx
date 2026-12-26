@@ -1423,7 +1423,43 @@ var aTt = class extends Qe.default {
   }
   emitChange({ historyChanged: value = true } = {}) {
     this.snapshot = this.buildSnapshot(value);
+    this.notifyAgentActivity();
     this.changeQueued || ((this.changeQueued = true), queueMicrotask(this.flushChange));
+  }
+  notifyAgentActivity() {
+    let running = false,
+      waiting = false;
+    for (let item of this.conversations.values()) {
+      if (!item.isRunning) continue;
+      running = true;
+      let last = item.messages?.[item.messages.length - 1];
+      if (!last) continue;
+      if (last.permissionRequest) {
+        waiting = true;
+        break;
+      }
+      let tool = last.toolUse;
+      if (tool && last.status === `streaming`) {
+        let name = mn(tool.name)?.toLowerCase(),
+          input = tool.input;
+        if (
+          (name === `askuserquestion` || name === `ask_user_question`) &&
+          input &&
+          typeof input == `object` &&
+          (`questions` in input || `question` in input || `title` in input)
+        ) {
+          waiting = true;
+          break;
+        }
+      }
+    }
+    let key = `${running}:${waiting}`;
+    if (key === this.agentActivityKey) return;
+    this.agentActivityKey = key;
+    this.ipc?.notify(`agent-activity`, {
+      running,
+      waiting,
+    });
   }
   registerIPCHandlers(arg1) {
     let handleAction = ({ conversationId, event }) => {
