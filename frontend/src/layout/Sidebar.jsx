@@ -5,6 +5,8 @@ import {
   ChatPanel,
   ComponentBrowser,
   ComponentIcon,
+  FilesPanel,
+  FolderIcon,
   IIn,
   KCn,
   LayersIcon,
@@ -168,6 +170,11 @@ var HJ = defineMessages({
   libraries: {
     id: `sidebar.tabs.libraries`,
     defaultMessage: `Libraries`,
+  },
+  files: {
+    id: `sidebar.tabs.files`,
+    defaultMessage: `Files`,
+    description: `Sidebar tab that shows the workspace files`,
   },
 });
 function Zir(arg1) {
@@ -338,6 +345,11 @@ function Sidebar({
               <LibraryIcon className="size-[15px]" />
             ),
           },
+          {
+            value: `Files`,
+            label: intl.formatMessage(HJ.files),
+            icon: <FolderIcon className="size-[15px]" />,
+          },
         ]}
       />
       <div className="h-full flex flex-col flex-grow-1 overflow-hidden">
@@ -376,6 +388,8 @@ function Sidebar({
                   </div>
                 </div>
               </jsxRuntime.Fragment>
+            ) : value3 === `Files` ? (
+              <FilesPanel />
             ) : (
               <jsxRuntime.Fragment>
                 <PanelSection

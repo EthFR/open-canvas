@@ -188,6 +188,7 @@ export * from "./chat/Conversation.jsx";
 export * from "./chat/ChatPanel.jsx";
 export * from "./documents/Libraries.jsx";
 export * from "./documents/Slides.jsx";
+export * from "./files/FilesPanel.jsx";
 export * from "./layout/Sidebar.jsx";
 export * from "./layout/Toolbar.jsx";
 export * from "./properties/VariablesPanel.jsx";

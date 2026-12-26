@@ -75,6 +75,7 @@ const dialog_messages_1 = require("./dialog-messages");
 const file_dialog_1 = require("./file-dialog");
 const file_reference_1 = require("./file-reference");
 const file_storage_1 = require("./file-storage");
+const files_panel_1 = require("./files-panel");
 const git_refs_1 = require("./git-refs");
 const ide_1 = require("./ide");
 const ipc_electron_1 = require("./ipc-electron");
@@ -883,6 +884,63 @@ class PenApp {
         };
         ipc.handle("git-switch-ref", (ref) => changeGitBranch((folder) => (0, git_refs_1.switchGitRef)(folder, ref)));
         ipc.handle("git-create-branch", ({ name }) => changeGitBranch((folder) => (0, git_refs_1.createGitBranch)(folder, name)));
+        const filesPanelFolder = () => device.getAgentWorkspace().folder;
+        ipc.handle("files-panel-list", async ({ path: relativePath } = {}) => {
+            const folder = filesPanelFolder();
+            if (folder == null) {
+                return { folder: null, name: "", entries: [] };
+            }
+            return (0, files_panel_1.listFolder)(folder, relativePath);
+        });
+        ipc.handle("files-panel-read", async ({ path: relativePath }) => {
+            const folder = filesPanelFolder();
+            if (folder == null) {
+                throw new Error("No workspace folder is open.");
+            }
+            return (0, files_panel_1.readTextFile)(folder, relativePath);
+        });
+        ipc.handle("files-panel-write", async ({ path: relativePath, content }) => {
+            const folder = filesPanelFolder();
+            if (folder == null) {
+                throw new Error("No workspace folder is open.");
+            }
+            await (0, files_panel_1.writeTextFile)(folder, relativePath, content);
+            return true;
+        });
+        ipc.handle("files-panel-create", async ({ dir, name, kind }) => {
+            const folder = filesPanelFolder();
+            if (folder == null) {
+                throw new Error("No workspace folder is open.");
+            }
+            return (0, files_panel_1.createEntry)(folder, dir, name, kind === "folder" ? "folder" : "file");
+        });
+        ipc.handle("files-panel-rename", async ({ path: relativePath, name }) => {
+            const folder = filesPanelFolder();
+            if (folder == null) {
+                throw new Error("No workspace folder is open.");
+            }
+            return (0, files_panel_1.renameEntry)(folder, relativePath, name);
+        });
+        ipc.handle("files-panel-delete", async ({ path: relativePath }) => {
+            const folder = filesPanelFolder();
+            if (folder == null) {
+                throw new Error("No workspace folder is open.");
+            }
+            await (0, files_panel_1.removeEntry)(folder, relativePath);
+            return true;
+        });
+        ipc.on("files-panel-reveal", ({ path: relativePath } = {}) => {
+            const folder = filesPanelFolder();
+            if (folder == null) {
+                return;
+            }
+            try {
+                (0, files_panel_1.revealEntry)(folder, relativePath);
+            }
+            catch (error) {
+                logger_1.logger.warn("Failed to reveal workspace file", error);
+            }
+        });
         ipc.handle("workspace-files-search", async ({ query, refresh, }) => {
             const { folder } = device.getAgentWorkspace();
             if (folder == null) {
