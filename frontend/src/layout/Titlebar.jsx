@@ -2,7 +2,9 @@ import {
   $I,
   Button,
   DesktopTabBar,
+  Di,
   DownloadIcon,
+  FolderPlusIcon,
   FormattedMessage,
   GlobeIcon,
   IpcSingleton,
@@ -34,6 +36,7 @@ import {
   g_t,
   jsxRuntime,
   kL,
+  mF,
   oC,
   pa,
   platform,
@@ -334,6 +337,48 @@ var o3r = defineMessages({
     description: `Shown after the document name when it has unsaved changes`,
   },
 });
+function SetWorkspaceButton() {
+  let intl = useIntl(),
+    workspace = mF(),
+    folder = workspace.folder,
+    name = folder ? folder.split(/[\\/]/).filter(Boolean).pop() ?? folder : void 0,
+    label = name ?? intl.formatMessage({
+      id: `titlebar.workspace.setButton`,
+      defaultMessage: `Set workspace`,
+    }),
+    tooltip = folder
+      ? intl.formatMessage({
+          id: `titlebar.workspace.changeButtonTooltip`,
+          defaultMessage: `Workspace folder: {folder}. Click to change.`,
+        }, { folder })
+      : intl.formatMessage({
+          id: `titlebar.workspace.setButtonTooltip`,
+          defaultMessage: `Set the workspace folder for agents and files`,
+        });
+  return (
+    <Tooltip side="bottom" content={tooltip}>
+      <button
+        type="button"
+        aria-label={label}
+        className={classNames(
+          `mx-2 flex h-7 max-w-40 shrink-0 items-center gap-1.5 rounded-md px-2 text-xs font-medium no-drag transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring`,
+          folder
+            ? `text-foreground/80 hover:bg-foreground/5 hover:text-foreground`
+            : `bg-blue-500 text-white hover:bg-blue-600`,
+        )}
+        onClick={() =>
+          IpcSingleton.getIPC().notify(`change-workspace-folder`, {
+            kind: Di.Choose,
+          })
+        }
+      >
+        <FolderPlusIcon className="size-3.5 shrink-0" />
+        <span className="truncate">{label}</span>
+      </button>
+    </Tooltip>
+  );
+}
+
 function Titlebar({
   chatManager,
   previewPage,
@@ -383,6 +428,7 @@ function Titlebar({
             className={`[&_img]:h-[15px] mr-[9px] @max-[500px]/titlebar:[&_img]:w-3.5 @max-[500px]/titlebar:[&_img]:object-cover @max-[500px]/titlebar:[&_img]:object-left`}
             atIslandEdge
           />
+          {platform.isElectron && <SetWorkspaceButton />}
           {navigationControls && (
             <div className="relative z-10 flex shrink-0 items-center gap-1">{navigationControls}</div>
           )}

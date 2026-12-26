@@ -348,6 +348,11 @@ function FilesPanel() {
     });
   };
 
+  let chooseWorkspace = () => {
+    // WorkspaceFolderChangeKind.Choose = 2
+    iPC.notify(`change-workspace-folder`, { kind: 2 });
+  };
+
   let dirty = openFile != null && openFile.content !== openFile.saved;
 
   return (
@@ -368,6 +373,17 @@ function FilesPanel() {
         <span className="min-w-0 flex-1 truncate text-[12px] font-medium" title={openFile ? openFile.path : folder ?? ``}>
           {openFile ? baseName(openFile.path) : folderName || `Files`}
         </span>
+        {!openFile && !folder && (
+          <button
+            type="button"
+            className="flex h-6 items-center gap-1 rounded-md bg-blue-500 px-2 text-[11px] font-medium text-white hover:bg-blue-600"
+            title="Set the workspace folder for agents and files"
+            onClick={chooseWorkspace}
+          >
+            <FolderPlusIcon className="size-3" />
+            Set workspace
+          </button>
+        )}
         {openFile ? (
           <button
             type="button"
@@ -454,9 +470,19 @@ function FilesPanel() {
           {renderEntries(``, 0)}
         </div>
       ) : (
-        <div className="p-3 text-[12px] leading-relaxed text-muted-foreground">
-          This tab has no workspace folder. Open a file on disk or pick a workspace folder to see
-          its files here.
+        <div className="flex flex-col items-start gap-3 p-3 text-[12px] leading-relaxed text-muted-foreground">
+          <span>
+            This tab has no workspace folder. Open a file on disk or pick a workspace folder to see
+            its files here.
+          </span>
+          <button
+            type="button"
+            className="flex h-7 items-center gap-1.5 rounded-md bg-blue-500 px-3 text-[12px] font-medium text-white hover:bg-blue-600"
+            onClick={chooseWorkspace}
+          >
+            <FolderPlusIcon className="size-3.5" />
+            Set workspace
+          </button>
         </div>
       )}
       <DialogDescriptionSlot
