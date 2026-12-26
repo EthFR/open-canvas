@@ -432,6 +432,8 @@ function SelectionNodesDialog({ open, onOpenChange, reference, updateAttributes,
         known.add(path);
         list.push({ path, label, icon, node, checked });
       };
+    // List only the elements this chip holds. The canvas selection can differ
+    // from an older chip in the draft, so do not add it here.
     for (let item of reference.nodes ?? []) {
       let node = sceneManager.scenegraph.getNodeByPath(item.path);
       add(
@@ -441,9 +443,6 @@ function SelectionNodesDialog({ open, onOpenChange, reference, updateAttributes,
         node && !node.destroyed ? node : undefined,
         true,
       );
-    }
-    for (let node of sceneManager.selectionManager.selectedNodes) {
-      add(node.path, node.properties?.resolved?.name ?? node.type, node.type, node, true);
     }
     setRows(list);
   }, [open]);
