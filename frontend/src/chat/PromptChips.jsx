@@ -2,6 +2,7 @@ import {
   CircleIcon,
   CodeXmlIcon,
   CuboidIcon,
+  DialogDescriptionSlot,
   ExternalLinkIcon,
   FileIcon,
   FormattedMessage,
@@ -15,6 +16,10 @@ import {
   MenuPortal,
   MenuPositioner,
   MenuRoot,
+  ModalContent,
+  ModalFooter,
+  ModalHeader,
+  ModalTitle,
   N5n,
   NE,
   NodeViewWrapper,
@@ -374,13 +379,223 @@ function ReferenceChip({ reference, className }) {
   );
 }
 
-function SelectedNodeChip({ node, selected }) {
+function NodeThumbnail({ node }) {
+  let [state, setState] = React.useState(node?.thumbnail),
+    [src, setSrc] = React.useState(``);
+  React.useEffect(() => {
+    if (!node || node.destroyed) return;
+    if (node.thumbnail) {
+      setState(node.thumbnail);
+      return;
+    }
+    let cancelled = false;
+    node.getThumbnail().then((value) => {
+      !cancelled && value && setState(value);
+    }).catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [node]);
+  React.useEffect(() => {
+    if (!state?.blob) {
+      setSrc(``);
+      return;
+    }
+    let url = URL.createObjectURL(state.blob);
+    setSrc(url);
+    return () => URL.revokeObjectURL(url);
+  }, [state]);
+  return src ? (
+    <img
+      src={src}
+      alt=""
+      draggable={false}
+      className="h-16 w-16 flex-shrink-0 rounded border border-border bg-zinc-100 object-contain dark:bg-zinc-900"
+    />
+  ) : (
+    <div className="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded border border-border bg-zinc-100 text-[10px] text-muted-foreground dark:bg-zinc-900">
+      No preview
+    </div>
+  );
+}
+
+function SelectionNodesDialog({ open, onOpenChange, reference, updateAttributes, sceneManager }) {
+  let [rows, setRows] = React.useState([]),
+    rowsRef = React.useRef(rows);
+  rowsRef.current = rows;
+  React.useEffect(() => {
+    if (!open) return;
+    let list = [],
+      known = new Set(),
+      add = (path, label, icon, node, checked) => {
+        if (!path || known.has(path)) return;
+        known.add(path);
+        list.push({ path, label, icon, node, checked });
+      };
+    for (let item of reference.nodes ?? []) {
+      let node = sceneManager.scenegraph.getNodeByPath(item.path);
+      add(
+        item.path,
+        item.label ?? node?.properties?.resolved?.name ?? node?.type ?? `Layer`,
+        item.icon ?? node?.type,
+        node && !node.destroyed ? node : undefined,
+        true,
+      );
+    }
+    for (let node of sceneManager.selectionManager.selectedNodes) {
+      add(node.path, node.properties?.resolved?.name ?? node.type, node.type, node, true);
+    }
+    setRows(list);
+  }, [open]);
+  React.useEffect(() => {
+    if (!open) return;
+    let handleSelection = () => {
+      setRows((prev) => {
+        let known = new Set(prev.map((row) => row.path)),
+          next = [...prev];
+        for (let node of sceneManager.selectionManager.selectedNodes)
+          if (!known.has(node.path)) {
+            known.add(node.path);
+            next.push({
+              path: node.path,
+              label: node.properties?.resolved?.name ?? node.type,
+              icon: node.type,
+              node,
+              checked: true,
+            });
+          }
+        return next.length === prev.length ? prev : next;
+      });
+    };
+    sceneManager.eventEmitter.on(`selectionChange`, handleSelection);
+    return () => sceneManager.eventEmitter.off(`selectionChange`, handleSelection);
+  }, [open, sceneManager]);
+  let toggle = (path) => {
+    let current = rowsRef.current,
+      target = current.find((row) => row.path === path),
+      checkedCount = current.filter((row) => row.checked).length;
+    if (!target || (target.checked && checkedCount <= 1)) return;
+    let next = current.map((row) => (row.path === path ? { ...row, checked: !row.checked } : row)),
+      checked = next.filter((row) => row.checked);
+    setRows(next);
+    updateAttributes?.({
+      reference: {
+        type: `nodes`,
+        nodes: checked.map((row) => ({
+          path: row.path,
+          ...(row.label ? { label: row.label } : {}),
+          ...(row.icon != null ? { icon: row.icon } : {}),
+        })),
+      },
+    });
+    let nodes = checked.map((row) => row.node).filter((node) => node && !node.destroyed);
+    nodes.length > 0 && sceneManager.selectionManager.setSelection(new Set(nodes));
+  };
+  return (
+    <DialogDescriptionSlot
+      open={open}
+      onOpenChange={(value) => {
+        onOpenChange(value);
+      }}
+    >
+      {open && (
+        <ModalContent className="!max-w-[min(460px,calc(100vw-16px))] gap-3 p-4">
+          <ModalHeader className="text-left">
+            <ModalTitle className="text-base">
+              <FormattedMessage
+                id="agent.input.selectionDialog.title"
+                defaultMessage="Selected elements"
+              />
+            </ModalTitle>
+          </ModalHeader>
+          <div className="flex max-h-[min(420px,60vh)] flex-col gap-1 overflow-y-auto">
+            {rows.map((row) => (
+              <button
+                type="button"
+                key={row.path}
+                className={classNames(
+                  `flex w-full items-center gap-3 rounded-md border p-2 text-left transition-colors hover:bg-control`,
+                  row.checked
+                    ? `border-blue-400 bg-blue-50/50 dark:border-blue-500 dark:bg-blue-500/10`
+                    : `border-border opacity-60`,
+                )}
+                onClick={() => toggle(row.path)}
+              >
+                <input
+                  type="checkbox"
+                  checked={row.checked}
+                  readOnly
+                  tabIndex={-1}
+                  className="h-4 w-4 flex-shrink-0 accent-blue-500"
+                />
+                <NodeThumbnail node={row.node} />
+                <div className="min-w-0 flex-1">
+                  <div className="truncate text-[13px] font-medium">{row.label}</div>
+                  <div className="truncate text-[11px] text-muted-foreground">{row.node?.type ?? row.icon ?? ``}</div>
+                </div>
+              </button>
+            ))}
+          </div>
+          <ModalFooter className="flex-row items-center justify-between gap-2">
+            <span className="text-[11px] text-muted-foreground">
+              <FormattedMessage
+                id="agent.input.selectionDialog.hint"
+                defaultMessage="Click an element to add or remove it. Select more on the canvas to add them."
+              />
+            </span>
+          </ModalFooter>
+        </ModalContent>
+      )}
+    </DialogDescriptionSlot>
+  );
+}
+
+function SelectedNodeChip({ node, selected, updateAttributes }) {
+  let sceneManager = useOptionalSceneManager(),
+    reference = node.attrs.reference,
+    [open, setOpen] = React.useState(false),
+    canOpen = reference.type === `nodes` && reference.nodes.length > 1;
+  let chip = (
+    <ReferenceChip
+      reference={reference}
+      className={classNames(
+        selected && `border-blue-400 dark:border-blue-500`,
+        canOpen && `cursor-pointer hover:border-blue-400 dark:hover:border-blue-500`,
+      )}
+    />
+  );
   return (
     <NodeViewWrapper as="span" className="mx-0.5">
-      <ReferenceChip
-        reference={node.attrs.reference}
-        className={classNames(selected && `border-blue-400 dark:border-blue-500`)}
-      />
+      {canOpen ? (
+        <span
+          role="button"
+          tabIndex={0}
+          title="Show selected elements"
+          onClick={(event) => {
+            event.preventDefault();
+            setOpen(true);
+          }}
+          onKeyDown={(event) => {
+            if (event.key === `Enter` || event.key === ` `) {
+              event.preventDefault();
+              setOpen(true);
+            }
+          }}
+        >
+          {chip}
+        </span>
+      ) : (
+        chip
+      )}
+      {canOpen && sceneManager && (
+        <SelectionNodesDialog
+          open={open}
+          onOpenChange={setOpen}
+          reference={reference}
+          updateAttributes={updateAttributes}
+          sceneManager={sceneManager}
+        />
+      )}
     </NodeViewWrapper>
   );
 }
