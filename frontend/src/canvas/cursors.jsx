@@ -2293,6 +2293,7 @@ var J0t = class {
       number = 0;
     !(this.sceneManager.stateManager.state instanceof RS) &&
       !(this.sceneManager.stateManager.state instanceof LS) &&
+      !this.sceneManager.editingSvg &&
       this.sceneManager.config.data.showPixelGrid &&
       zoom > 4 &&
       (number = d3(0, u3(zoom, 4, 5.5, 0, 1), 1));

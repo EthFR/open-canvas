@@ -1,3 +1,4 @@
+import { vectorOperation } from "../canvas/vector-agent.js";
 import {
   Aw,
   Bi,
@@ -417,6 +418,12 @@ var Zkt = class {
             `The variants node '${value3.path}' has no variants. Insert at least one variant into it in the same call, or delete it.`,
           ),
             (value.failed = true));
+      const batch = value.vectorBatch;
+      const changed = batch && batch.shapes !== batch.source.shapes;
+      if (changed && (this.sceneManager.vectorDraft !== batch.source || !batch.source.ready() || !batch.shapes.length)) {
+        value.failed = true;
+        value.errors.push("The vector is busy, empty or has changed. Read the drawing again before editing.");
+      }
       try {
         if (value.failed) {
           executeLogger.error(
@@ -453,6 +460,7 @@ var Zkt = class {
           this.sceneManager.scenegraph.commitBlock(value.block, {
             undo: true,
           });
+          if (changed) batch.source.apply(batch.shapes, batch.index);
           let result3 = this.collectStats(value);
           this.sceneManager.trackCreatedNodes(value.block.topLevelAddedNodes(), `agent`);
           return {
@@ -800,6 +808,18 @@ ${arg2}`;
         return context.newString(JSON.stringify(items));
       })
       .consume((arg12) => context.setProp(context.global, `__batchDesignPages`, arg12));
+    context
+      .newFunction("__batchDesignVector", (stack, ...args) => {
+        try {
+          arg1.opCount++;
+          const result = vectorOperation(this.sceneManager, arg1, ...args.map(arg => context.dump(arg)));
+          return context.newString(JSON.stringify(result));
+        } catch (error) {
+          handleAction(arg1, context.getString(stack), error);
+          return context.newString("null");
+        }
+      })
+      .consume(fn => context.setProp(context.global, "__batchDesignVector", fn));
     context
       .newFunction(`__batchDesignSelection`, () => {
         let items = [];
@@ -1918,6 +1938,12 @@ function aAt(arg1) {
   globalThis.SetVariables = function (variables, replace) { return __batchDesignV(new Error().stack, variables, replace); };
   globalThis.Pages = function () { return JSON.parse(__batchDesignPages()); };
   globalThis.Selection = function () { return JSON.parse(__batchDesignSelection()); };
+  globalThis.VectorRead = () => JSON.parse(__batchDesignVector(new Error().stack, "read"));
+  globalThis.VectorAdd = (id, type, attrs) => JSON.parse(__batchDesignVector(new Error().stack, "add", id, type, attrs));
+  globalThis.VectorUpdate = (id, index, attrs) => JSON.parse(__batchDesignVector(new Error().stack, "update", id, index, attrs));
+  globalThis.VectorDelete = (id, index) => JSON.parse(__batchDesignVector(new Error().stack, "delete", id, index));
+  globalThis.VectorSelect = (id, indices) => JSON.parse(__batchDesignVector(new Error().stack, "select", id, indices));
+  globalThis.VectorAction = (id, action, params) => JSON.parse(__batchDesignVector(new Error().stack, "action", id, action, params));
   globalThis.GetVariables = function () { return JSON.parse(__batchDesignGetVariables(new Error().stack)); };
   globalThis.Get = function (...args) {
     let target, options, fn;

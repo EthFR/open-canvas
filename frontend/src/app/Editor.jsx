@@ -1,4 +1,6 @@
 import { getPreviewPage, navigateChat, subscribePreviewPage } from "../../preview/navigation.js";
+import { SvgEditor } from "../canvas/SvgEditor.jsx";
+import { useSvgDraft } from "../canvas/svg-draft.js";
 import {
   $I,
   A_t,
@@ -367,6 +369,8 @@ function SidebarLayout(props) {
         )}
         {!props.hideToolsPanel && optionalSceneManager && (
           <Toolbar
+            editingSvg={props.editingSvg}
+            setToolbarHost={props.setToolbarHost}
             isReadonly={optionalSceneManager.scenegraph.isReadonly}
             onToggleDesignMode={props.onToggleDesignMode}
             userMenu={props.userMenu}
@@ -415,6 +419,10 @@ function EditorWorkspace(props) {
     intl = useIntl(),
     config = useConfig(),
     [sceneManager, setSceneManager] = React.useState(),
+    svgDraft = useSvgDraft(sceneManager),
+    [toolbarHost, setToolbarHost] = React.useState(null),
+    [vectorInspectorHost, setVectorInspectorHost] = React.useState(null),
+    editingSvg = svgDraft !== null,
     result = kL(sceneManager),
     [pencilEditor, setPencilEditor] = React.useState(),
     ref3 = React.useRef(pencilEditor);
@@ -1188,7 +1196,7 @@ function EditorWorkspace(props) {
   React.useEffect(() => {
     if (sceneManager == null) return;
     let handleAction = () => {
-      sceneManager.setInputBlocked(VP() !== void 0);
+      sceneManager.setInputBlocked(editingSvg || VP() !== void 0);
     };
     handleAction();
     let result14 = _nn(handleAction);
@@ -1196,7 +1204,7 @@ function EditorWorkspace(props) {
       result14();
       sceneManager.setInputBlocked(false);
     };
-  }, [sceneManager]);
+  }, [sceneManager, editingSvg]);
   React.useEffect(() => {
     if (!sceneManager) return;
     let handleAction = (arg1) => {
@@ -1838,7 +1846,19 @@ function EditorWorkspace(props) {
                         onPanelReady={setBrowserPanel}
                       />
                     )}
-                    <div className={classNames(`absolute inset-0 overflow-hidden`, value19 && `hidden`)}>
+                    {svgDraft && (
+                      <div className="absolute inset-0" style={{
+                        zIndex: 1,
+                        "--svg-sidebar-width": sidebarVisible
+                          ? `calc(min(${value13}px, var(--sidebar-max-width)) + 8px)` : "0px",
+                      }}>
+                        <SvgEditor key={svgDraft.draft.key} {...svgDraft}
+                          onOpenAgent={canShowAgent ? callback18 : undefined}
+                          toolbarHost={toolbarHost} inspectorHost={vectorInspectorHost} />
+                      </div>
+                    )}
+                    <div inert={editingSvg} style={{ zIndex: editingSvg ? 0 : undefined }}
+                      className={classNames(`absolute inset-0 overflow-hidden`, editingSvg && `svg-underlay`, value19 && `hidden`)}>
                       <PresentationProvider manager={sceneManager}>
                         <div
                           role="application"
@@ -1863,6 +1883,7 @@ function EditorWorkspace(props) {
                         isChatLifted && `z-[25] [contain:layout]`,
                       )}
                       style={{
+                        zIndex: editingSvg ? 2 : undefined,
                         "--sidebar-width": `min(${value13}px, var(--sidebar-max-width))`,
                         "--left-panel-width": sidebarVisible
                           ? `calc(var(--sidebar-width) + 8px)`
@@ -1891,6 +1912,8 @@ function EditorWorkspace(props) {
                       {value30 ?? ((homeVisible || (showTitlebar && !value19)) && titlebar)}
                       {pencilEditor && showEditorControls && (
                         <SidebarLayout
+                          editingSvg={editingSvg}
+                          setToolbarHost={setToolbarHost}
                           onToggleDesignMode={callback7}
                           onToggleLayerList={callback13}
                           sidebarVisible={sidebarVisible}
@@ -2054,6 +2077,7 @@ function EditorWorkspace(props) {
                           </div>
                           {sceneManager && showEditorControls && (
                             <Inspector
+                              vectorContentRef={editingSvg ? setVectorInspectorHost : undefined}
                               className={sidebarVisible ? `max-md:hidden` : void 0}
                               isCollapsed={isCollapsed}
                               setIsCollapsed={setIsCollapsed}

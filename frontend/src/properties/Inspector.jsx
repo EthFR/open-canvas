@@ -55,6 +55,15 @@ function InspectorContent(value) {
   let result = Ean(),
     result2 = $wn(),
     result3 = MTn();
+  if (value.vectorContentRef) {
+    return (
+      <InspectorLayout layout={0} className="svg-inspector">
+        <CardContent className="px-0">
+          <div ref={value.vectorContentRef} className="text-xxs" />
+        </CardContent>
+      </InspectorLayout>
+    );
+  }
   return result3 > 0 ? (
     <InspectorLayout layout={1} className={classNames(`w-70`, value.className)}>
       <FindPanel openRequest={result3} />

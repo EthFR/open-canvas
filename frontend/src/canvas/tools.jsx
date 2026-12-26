@@ -1,3 +1,4 @@
+import { svgTarget } from "./svg-draft.js";
 import {
   $mt,
   Bmt,
@@ -3092,6 +3093,13 @@ var FS = class {
       !(pointerDownNode == null || pointerDownNode.destroyed))
     ) {
       if (!arg1.shiftKey) {
+        // Alt retains the original drill-down and path point editor.
+        const vector = !arg1.altKey && !sceneManager.scenegraph.isReadonly && svgTarget(pointerDownNode);
+        if (vector) {
+          // Finish this canvas press before handing input to the SVG editor.
+          this.svgTarget = vector;
+          return;
+        }
         if (pointerDownNode instanceof TextNode) {
           sceneManager.textEditorManager.startTextEditing(new LXe(pointerDownNode, sceneManager));
           return;
@@ -3146,6 +3154,7 @@ var FS = class {
   }
   onPointerDown(arg1, arg2) {
     if (arg1.button !== 0 || !this.sceneManager.input) return;
+    this.svgTarget = undefined;
     this.doubleClicked = false;
     this.didMouseDown = true;
     this.isPointerDown = true;
@@ -3521,6 +3530,10 @@ var FS = class {
     this.isPointerDown = false;
     this.browserBodyPress = void 0;
     sceneManager.didDrag = false;
+    if (this.svgTarget) {
+      sceneManager.eventEmitter.emit(`openSvgEditor`, this.svgTarget);
+      this.svgTarget = undefined;
+    }
   }
   openBrowser(arg1, arg2) {
     let sceneManager = this.sceneManager;

@@ -1,3 +1,4 @@
+import { vectorInstructions } from "../canvas/vector-agent.js";
 import {
   A9,
   Aa,
@@ -1108,7 +1109,7 @@ var aTt = class extends Qe.default {
         conversationId: arg1,
         prompt: Swt(value.prompt),
         files: value.files,
-        userMessageExtension: kwt(void 0, this.config.data.surpriseMe),
+        userMessageExtension: vectorInstructions(this.sceneManager, kwt(void 0, this.config.data.surpriseMe)),
       });
     } catch (error) {
       managerLogger.error(`[ChatManager] Failed to steer:`, error);
@@ -1243,7 +1244,7 @@ var aTt = class extends Qe.default {
       subagent: arg5,
       agentMultiplier: arg6,
       parallelMode: arg12,
-      userMessageExtension: kwt(arg7, this.config.data.surpriseMe),
+      userMessageExtension: vectorInstructions(this.sceneManager, kwt(arg7, this.config.data.surpriseMe)),
       permissionMode: value5,
       computerUse: this.config.data.computerUse,
       effort: value4,

@@ -37,6 +37,7 @@ import {
   PenGlyph34,
   PenGlyph35,
   PenGlyph36,
+  FilePlusIcon,
   PenGlyph37,
   PenGlyph38,
   PenGlyph43,
@@ -337,13 +338,6 @@ var lar = [
         button: 0,
       },
       {
-        type: `icon`,
-        name: UJ.icon,
-        icon: PenGlyph36,
-        readonly: false,
-        button: 0,
-      },
-      {
         type: `script`,
         name: UJ.script,
         icon: CodeXmlIcon,
@@ -352,6 +346,16 @@ var lar = [
       },
     ],
     actions: [0, 1],
+  },
+  {
+    kind: 0,
+    tool: {
+      type: `icon`,
+      name: UJ.icon,
+      icon: PenGlyph36,
+      readonly: false,
+      button: 0,
+    },
   },
   {
     kind: 0,
@@ -435,30 +439,38 @@ function ToolIcon({ tool, active }) {
   }
 }
 
-function ToolButton({ tool, active, disabledReason, badgeCount }) {
+export function ToolButton({
+  tool, active, disabledReason, badgeCount, label, icon = tool?.icon,
+  onAction, disabled = false, shortcut = tool?.shortcut,
+}) {
   let intl = useIntl(),
     sceneManager = useSceneManager(),
-    icon = tool.icon;
+    title = label ?? intl.formatMessage(tool.name),
+    unavailable = disabled || disabledReason != null;
   return (
     <Tooltip
       side="right"
-      content={disabledReason ?? intl.formatMessage(tool.name)}
-      shortcut={disabledReason ? void 0 : tool.shortcut}
+      content={disabledReason ?? title}
+      shortcut={unavailable ? void 0 : shortcut}
     >
       <Button
         variant={active ? `outline` : `ghost`}
         size="icon"
+        onDoubleClick={tool?.type === `icon` ? () => {
+          sceneManager.setActiveTool(sceneManager.defaultTool);
+          sceneManager.eventEmitter.emit(`openSvgEditor`);
+        } : undefined}
         onClick={() => {
-          disabledReason ??
-            sceneManager.setActiveTool(tool.type, {
-              userInitiated: true,
-            });
+          if (unavailable) return;
+          if (onAction) onAction();
+          else sceneManager.setActiveTool(tool.type, { userInitiated: true });
         }}
-        aria-label={intl.formatMessage(tool.name)}
-        aria-disabled={disabledReason != null}
+        aria-label={title}
+        aria-disabled={unavailable}
+        aria-pressed={active}
         className={classNames(
           `relative w-7 h-7`,
-          disabledReason != null && `opacity-50 hover:bg-transparent`,
+          unavailable && `opacity-50 hover:bg-transparent`,
         )}
         tabIndex={-1}
       >
@@ -633,6 +645,8 @@ function ToolGroup({ name, tools, actions, activeTool, isReadonly }) {
 
 var Toolbar = ({
   isReadonly,
+  editingSvg,
+  setToolbarHost,
   onToggleDesignMode,
   sidebarButton,
   userMenu,
@@ -644,6 +658,22 @@ var Toolbar = ({
     result = $wn(),
     result2 = intl.formatMessage(cC.label),
     items = [];
+  const panelRef = React.useRef(null);
+  const setPanel = React.useCallback(element => {
+    panelRef.current = element;
+    setToolbarHost?.(element);
+  }, [setToolbarHost]);
+  const previousMode = React.useRef(editingSvg);
+  React.useLayoutEffect(() => {
+    if (previousMode.current === editingSvg) return;
+    previousMode.current = editingSvg;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const animation = panelRef.current?.animate(
+      [{ opacity: 0.5, transform: "translateY(4px)" }, { opacity: 1, transform: "translateY(0)" }],
+      { duration: 160, easing: "ease-out" },
+    );
+    return () => animation?.cancel();
+  }, [editingSvg]);
   for (let value of lar)
     switch (value.kind) {
       case 0:
@@ -694,11 +724,15 @@ var Toolbar = ({
         </div>
       )}
       <div
+        ref={setPanel}
         className={classNames(
           `tools-panel relative flex flex-col gap-1 bg-island rounded-island island-shine p-1 shadow-island pointer-events-auto`,
         )}
       >
+        <div style={{ display: editingSvg ? "none" : "contents" }}>
         {items}
+        {!isReadonly && <ToolButton label="New vector" icon={FilePlusIcon}
+          onAction={() => sceneManager.eventEmitter.emit("openSvgEditor")} />}
         <Tooltip
           side="right"
           content={intl.formatMessage({
@@ -813,6 +847,7 @@ var Toolbar = ({
           </Tooltip>
         ) : null}
         <BrowserTool activeTool={result} />
+        </div>
       </div>
       <div
         className={classNames(

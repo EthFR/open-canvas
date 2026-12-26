@@ -325,7 +325,7 @@ var SkiaRenderer = class {
     surfaceCanvas.concat(camera.worldTransform.toArray(this.matrixArrayScratch));
     this.sceneManager.renderBrowserShadow(this, surfaceCanvas);
     this.sceneManager.assetManager.beginFrame(this.sceneManager.assetManager.overlayConsumer);
-    this.sceneManager.render(this, surfaceCanvas);
+    if (!this.sceneManager.editingSvg) this.sceneManager.render(this, surfaceCanvas);
     this.sceneManager.assetManager.endFrame();
     this.sceneManager.assetManager.reconcileScreen(this.sceneManager.tileRenderer.visibleConsumers);
     let isPresenting = this.sceneManager.stateManager.isPresenting;
@@ -335,7 +335,7 @@ var SkiaRenderer = class {
       this.renderFlashes(),
       this.sceneManager.browserManager?.renderCaptureIndicators(this, surfaceCanvas));
     surfaceCanvas.restore();
-    isPresenting
+    isPresenting || this.sceneManager.editingSvg
       ? this.sceneManager.setCanvasTooltip(void 0)
       : (this.sceneManager.renderScreenspace(this, surfaceCanvas),
         this.sceneManager.agentCursors.render(this, surfaceCanvas, 0));

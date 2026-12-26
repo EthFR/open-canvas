@@ -2010,6 +2010,7 @@ async function T5t(arg1, arg2, arg3, value = `#000000`, arg5) {
   (options2.color == null || options2.color === `currentColor` || options2.color === `inherit`) &&
     (options2.color = value);
   let value2 = await C5t(arg1, arg2, result2, options2, new w6(), options);
+  if (value2?.type === `frame`) value2.metadata = { type: `svg` };
   return value2 == null || !x5t(value2, options2, new w6(), options) ? null : value2;
 }
 
