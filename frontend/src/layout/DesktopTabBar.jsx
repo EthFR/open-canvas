@@ -5,6 +5,8 @@ import {
   CheckIcon,
   ChevronRightIcon,
   CloudIcon,
+  Di,
+  FolderPlusIcon,
   GiftIcon,
   GlobeIcon,
   HouseIcon,
@@ -55,15 +57,62 @@ import {
   classNames,
   jsxRuntime,
   la,
+  mF,
   platform,
   qP,
   qxr,
   sa,
+  Tooltip,
   useAnalytics,
   useIntl,
   wi,
   zxr,
 } from "../runtime.js";
+
+function SetWorkspaceButton() {
+  let intl = useIntl(),
+    workspace = mF(),
+    folder = workspace.folder,
+    name = folder ? folder.split(/[\\/]/).filter(Boolean).pop() ?? folder : void 0,
+    label = name ?? intl.formatMessage({
+      id: `titlebar.workspace.setButton`,
+      defaultMessage: `Set workspace`,
+    }),
+    tooltip = folder
+      ? intl.formatMessage(
+          {
+            id: `titlebar.workspace.changeButtonTooltip`,
+            defaultMessage: `Workspace folder: {folder}. Click to change.`,
+          },
+          { folder },
+        )
+      : intl.formatMessage({
+          id: `titlebar.workspace.setButtonTooltip`,
+          defaultMessage: `Set the workspace folder for agents and files`,
+        });
+  return (
+    <Tooltip side="bottom" content={tooltip}>
+      <button
+        type="button"
+        aria-label={label}
+        className={classNames(
+          `no-drag ml-1 flex h-7 max-w-40 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-xs font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring`,
+          folder
+            ? `text-muted-foreground hover:bg-foreground/5 hover:text-foreground`
+            : `bg-blue-500 text-white hover:bg-blue-600`,
+        )}
+        onClick={() =>
+          IpcSingleton.getIPC().notify(`change-workspace-folder`, {
+            kind: Di.Choose,
+          })
+        }
+      >
+        <FolderPlusIcon className="size-3.5 shrink-0" />
+        <span className="truncate">{label}</span>
+      </button>
+    </Tooltip>
+  );
+}
 
 function ApplicationMenuItems({ items, onAction }) {
   let hasChecked = items.some((item) => item.checked !== void 0);
@@ -295,6 +344,7 @@ function DesktopTabBar({ state, browserLogo, browserActions }) {
               >
                 <PenLogo className={`[&_img]:h-[26px] @max-[900px]/titlebar:[&_img]:h-[22px]`} />
               </button>
+              {platform.isElectron && <SetWorkspaceButton />}
             </div>
           )}
           <div
