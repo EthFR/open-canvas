@@ -1,3 +1,4 @@
+import { ReviewSummary } from "./CanvasAgents.jsx";
 import {
   ActivityTurn,
   AgentName,
@@ -306,6 +307,7 @@ function Conversation({
           })}
         </div>
       </div>
+      {isVisible && <ReviewSummary conversation={conversation} />}
       {fullscreen && (
         <div
           aria-hidden

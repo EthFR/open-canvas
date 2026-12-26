@@ -1,7 +1,8 @@
-import { ToolButton } from "../layout/Toolbar.jsx";
+import { ToolButton, ToolRail } from "../layout/Toolbar.jsx";
 import {
   React,
   Button,
+  Tooltip,
   ScanIcon,
   PropertySelect,
   ColorInput,
@@ -123,7 +124,8 @@ function readDraft(source) {
       )
         attrs[key] = value;
     }
-    return { type: "path", attrs, ...(gradient ? { gradient } : {}) };
+    const layer = JSON.parse(path.getAttribute("data-layer") || "{}");
+    return { type: "path", attrs, ...layer, ...(gradient ? { gradient } : {}) };
   });
   return { x, y, width, height, shapes };
 }
@@ -193,12 +195,11 @@ export function SvgEditor({
   const [marquee, setMarquee] = React.useState(null);
   const [guides, setGuides] = React.useState(null);
   const [renaming, setRenaming] = React.useState(-1);
+  const [versionName,setVersionName] = React.useState("");
+  const [preview,setPreview] = React.useState(null);
   const [versions, setVersions] = React.useState(() => draft.versions ?? []);
   const [notice, setNotice] = React.useState("");
   const [presetOpen, setPresetOpen] = React.useState(false);
-  const [flyout, setFlyout] = React.useState(null);
-  const [flyoutPos, setFlyoutPos] = React.useState(null);
-  const lastTools = React.useRef({});
   const [saving, setSaving] = React.useState(false);
   const [error, setError] = React.useState("");
   const board = React.useRef(null),
@@ -219,26 +220,14 @@ export function SvgEditor({
     const next = [...new Set(nextIndices)].filter((i) => Number.isInteger(i) && i >= 0 && i < shapes.length);
     setIndices(next);
   }
-  function pickTool(id) {
-    const group = toolGroups.find((item) => item.tools.includes(id));
-    if (group) lastTools.current[group.id] = id;
-    choose(id);
-    setFlyout(null);
-  }
-  React.useEffect(() => {
-    if (!flyout) return;
-    const close = (event) => {
-      if (event.type === "keydown" && event.key !== "Escape") return;
-      if (event.type === "pointerdown" && event.target.closest?.(".svg-tool-group, .svg-flyout")) return;
-      setFlyout(null);
-    };
-    window.addEventListener("pointerdown", close, true);
-    window.addEventListener("keydown", close, true);
-    return () => {
-      window.removeEventListener("pointerdown", close, true);
-      window.removeEventListener("keydown", close, true);
-    };
-  }, [flyout]);
+  const pickTool = choose;
+  const railEntries = toolGroups.map(group => {
+    const tools = group.tools.map(id => {
+      const [, label, shortcut, icon] = toolInfo(id);
+      return { type: id, label, shortcut, icon, pick: pickTool };
+    });
+    return tools.length === 1 ? { tool: tools[0] } : { ...group, tools };
+  });
 
   const vector = useVectorTools({
     tool, choose, shapes, indices, index,
@@ -251,6 +240,7 @@ export function SvgEditor({
   React.useLayoutEffect(() => {
     const active = {
       id: agentId, width, height, shapes, indices, selected: indices, index, versions,
+      select: commitSelect,
       ready: () => !leaving && !saving && !drag.current && draft.session.active === draft,
       apply(next, nextIndex) {
         manager.vectorDraft = undefined;
@@ -287,7 +277,7 @@ export function SvgEditor({
   React.useLayoutEffect(() => {
     if (drag.current) return;
     draft.state = { past, future, shapes, indices, index };
-    draft.output = !draft.node || shapes !== doc.shapes ? writeDraft(doc, shapes) : undefined;
+    draft.output = !draft.node || shapes !== doc.shapes ? writeDraft(doc, shapes.map(s => s.hidden ? {...s, hidden:false} : s)) : undefined;
   }, [draft, doc, past, future, shapes, indices, index]);
 
   function commit(next, nextIndices = indices, before, label = "Edit shape") {
@@ -324,12 +314,6 @@ export function SvgEditor({
     if (position === 0) return timeline[0]?.before ?? { shapes: doc.shapes, indices: [] };
     return timeline[position - 1].after;
   }
-  function restoreVersion(position) {
-    if (position === past.length || position < 0 || position > timeline.length) return;
-    const target = stateAt(position);
-    commit(clone(target.shapes), target.indices ?? [], undefined, "Restore: " + (timeline[position]?.label ?? (position ? timeline[position - 1].label : "Opened drawing")));
-  }
-
   function patch(attrs) {
     const targets = indices.filter((i) => shapes[i] && !shapes[i].locked);
     if (!targets.length) return;
@@ -431,7 +415,7 @@ export function SvgEditor({
   function saveVersion() {
     const version = {
       id: crypto.randomUUID(),
-      name: "Version " + (versions.length + 1),
+      name: versionName.trim() || "Version " + (versions.length + 1),
       time: Date.now(),
       shapes: clone(shapes),
       indices: [...indices],
@@ -440,6 +424,7 @@ export function SvgEditor({
     draft.versions = next;
     draft.versionsDirty = true;
     setVersions(next);
+    setVersionName("");
     notify("Version saved");
   }
   function restoreSaved(version) {
@@ -744,6 +729,7 @@ export function SvgEditor({
 
   React.useEffect(() => {
     function keyboard(event) {
+      if (document.documentElement.dataset.movingTool || event.target.closest?.('[role="menu"]')) return;
       if (event.target.closest?.("input, textarea, [contenteditable=true]")) return;
       if (leaving || saving || drag.current) return;
       if (vector.key(event)) {
@@ -818,25 +804,28 @@ export function SvgEditor({
   }
   function action(title, Icon, click, disabled = false, active = false) {
     return (
-      <Button
-        variant="ghost"
-        size="icon"
-        className="svg-icon-action"
-        title={title}
-        aria-label={title}
-        aria-pressed={active || undefined}
-        onClick={click}
-        disabled={disabled}
-      >
-        <Icon className="size-3.5" />
-      </Button>
+      <Tooltip content={title}>
+        <Button
+          variant="ghost"
+          size="icon"
+          className="svg-icon-action"
+          aria-label={title}
+          aria-pressed={active || undefined}
+          onClick={click}
+          disabled={disabled}
+        >
+          <Icon className="size-3.5" />
+        </Button>
+      </Tooltip>
     );
   }
   function cmd(label, click, disabled = false, title) {
     return (
-      <PropertyButton className="svg-cmd" disabled={disabled} onClick={click} title={title ?? label}>
-        {label}
-      </PropertyButton>
+      <Tooltip content={title ?? label}>
+        <PropertyButton className="svg-cmd" disabled={disabled} onClick={click}>
+          {label}
+        </PropertyButton>
+      </Tooltip>
     );
   }
   function choice(label, value, options, change) {
@@ -907,68 +896,7 @@ export function SvgEditor({
         {toolbarHost &&
           Dh.createPortal(
             <React.Fragment>
-              {toolGroups.map((group) => {
-                const members = group.tools.map((id) => toolInfo(id)).filter(Boolean);
-                if (!members.length) return null;
-                const active = members.some(([id]) => id === tool);
-                const currentId = active ? tool : lastTools.current[group.id] ?? members[0][0];
-                const [, label, shortcut, icon] = toolInfo(currentId) ?? members[0];
-                return (
-                  <div className="svg-tool-group" key={group.id}>
-                    <ToolButton
-                      label={label}
-                      shortcut={shortcut}
-                      icon={icon}
-                      active={active}
-                      onAction={() => pickTool(currentId)}
-                    />
-                    {members.length > 1 && (
-                      <button
-                        type="button"
-                        className="svg-tool-more"
-                        title={group.label + " tools"}
-                        aria-label={group.label + " tools"}
-                        aria-haspopup="menu"
-                        aria-expanded={flyout === group.id}
-                        onClick={(event) => {
-                          if (flyout === group.id) {
-                            setFlyout(null);
-                            return;
-                          }
-                          const rect = event.currentTarget.getBoundingClientRect();
-                          setFlyoutPos({
-                            left: Math.min(rect.right + 10, window.innerWidth - 196),
-                            top: Math.max(8, Math.min(rect.top - 4, window.innerHeight - 236)),
-                          });
-                          setFlyout(group.id);
-                        }}
-                      >
-                        <ChevronDownIcon className="size-2" />
-                      </button>
-                    )}
-                    {flyout === group.id && flyoutPos && Dh.createPortal(
-                      <div className="svg-flyout" role="menu" aria-label={group.label + " tools"}
-                        style={{ left: flyoutPos.left, top: flyoutPos.top }}>
-                        {members.map(([id, name, key, Icon]) => (
-                          <button
-                            key={id}
-                            type="button"
-                            role="menuitemradio"
-                            aria-checked={tool === id}
-                            className={"svg-flyout-item" + (tool === id ? " is-active" : "")}
-                            onClick={() => pickTool(id)}
-                          >
-                            <Icon className="size-3.5 shrink-0" />
-                            <span className="min-w-0 flex-1 truncate text-left">{name}</span>
-                            <kbd>{key}</kbd>
-                          </button>
-                        ))}
-                      </div>,
-                      document.body,
-                    )}
-                  </div>
-                );
-              })}
+              <ToolRail mode="vector" entries={railEntries} activeTool={tool} />
               <ToolButton
                 label="Undo"
                 shortcut="Ctrl+Z"
@@ -1133,27 +1061,35 @@ export function SvgEditor({
                 </div>
                 <div className="svg-pills">
                   <div className="svg-pill" role="group" aria-label="Vectors">
-                    <button type="button" className="svg-pill-button" title="Previous vector"
-                      aria-label="Previous vector" disabled={!hasPrevious || saving}
-                      onClick={() => onNavigate(-1)}>
-                      <ChevronLeftIcon className="size-3.5" />
-                    </button>
-                    <button type="button" className="svg-pill-button" title="Next vector"
-                      aria-label="Next vector" disabled={!hasNext || saving}
-                      onClick={() => onNavigate(1)}>
-                      <ChevronRightIcon className="size-3.5" />
-                    </button>
+                    <Tooltip content="Previous vector">
+                      <button type="button" className="svg-pill-button"
+                        aria-label="Previous vector" disabled={!hasPrevious || saving}
+                        onClick={() => onNavigate(-1)}>
+                        <ChevronLeftIcon className="size-3.5" />
+                      </button>
+                    </Tooltip>
+                    <Tooltip content="Next vector">
+                      <button type="button" className="svg-pill-button"
+                        aria-label="Next vector" disabled={!hasNext || saving}
+                        onClick={() => onNavigate(1)}>
+                        <ChevronRightIcon className="size-3.5" />
+                      </button>
+                    </Tooltip>
                   </div>
                   <div className="svg-pill">
-                    <button type="button" className="svg-pill-button" title="New vector"
-                      aria-label="New vector" disabled={leaving || saving} onClick={onNew}>
-                      <PlusIcon className="size-3.5" />
-                    </button>
-                    <button type="button" className="svg-pill-button" title="Presets"
-                      aria-label="Presets" aria-expanded={presetOpen}
-                      onClick={() => setPresetOpen(!presetOpen)}>
-                      <ImagePlusIcon className="size-3.5" />
-                    </button>
+                    <Tooltip content="New vector">
+                      <button type="button" className="svg-pill-button"
+                        aria-label="New vector" disabled={leaving || saving} onClick={onNew}>
+                        <PlusIcon className="size-3.5" />
+                      </button>
+                    </Tooltip>
+                    <Tooltip content="Presets">
+                      <button type="button" className="svg-pill-button"
+                        aria-label="Presets" aria-expanded={presetOpen}
+                        onClick={() => setPresetOpen(!presetOpen)}>
+                        <ImagePlusIcon className="size-3.5" />
+                      </button>
+                    </Tooltip>
                   </div>
                 </div>
               </div>
@@ -1191,19 +1127,35 @@ export function SvgEditor({
                 <PropertyGroup>
                   <PropertyRow title={"Saved versions · " + versions.length}>
                     <div className="svg-inline">
-                      <PropertyButton className="svg-cmd" onClick={saveVersion} disabled={saving} title="Save a named version with the document">
-                        Save version
-                      </PropertyButton>
+                      <Tooltip content="Save a named version with the document">
+                        <PropertyButton className="svg-cmd" onClick={saveVersion} disabled={saving}>
+                          Save version
+                        </PropertyButton>
+                      </Tooltip>
                     </div>
                   </PropertyRow>
+                  <input className="w-full rounded-sm bg-control px-2 h-6 text-xxs" aria-label="Version name"
+                    placeholder={"Version " + (versions.length+1)} maxLength={80} value={versionName}
+                    onChange={e=>setVersionName(e.target.value)}
+                    onKeyDown={e=>{if(e.key==="Enter" && !saving)saveVersion()}}/>
+                  {preview && <div className="grid gap-1.5">
+                    <img alt="Version preview" style={{width:"100%",height:96,objectFit:"contain"}}
+                      src={"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(writeDraft(doc,preview.shapes))} />
+                    <PropertyRow title={preview.name}>
+                      <PropertyButton onClick={()=>setPreview(null)}>Close</PropertyButton>
+                      <PropertyButton disabled={saving} onClick={()=>{restoreSaved(preview);setPreview(null)}}>Restore</PropertyButton>
+                    </PropertyRow>
+                  </div>}
                   {versions.length === 0 && <p className="svg-empty">No saved versions yet. Save a version to keep it with the document.</p>}
                   <div className="svg-history">
                     {versions.slice().reverse().map((version) => (
-                      <PropertyButton key={version.id} className="min-w-0 justify-between"
-                        onClick={() => restoreSaved(version)} disabled={saving} title={"Restore " + version.name}>
-                        <span className="min-w-0 truncate">{version.name}</span>
-                        <time>{new Date(version.time).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</time>
-                      </PropertyButton>
+                      <Tooltip key={version.id} content={"Preview " + version.name}>
+                        <PropertyButton className="min-w-0 justify-between"
+                          onClick={() => setPreview(version)} disabled={saving}>
+                          <span className="min-w-0 truncate">{version.name}</span>
+                          <time>{new Date(version.time).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</time>
+                        </PropertyButton>
+                      </Tooltip>
                     ))}
                   </div>
                 </PropertyGroup>
@@ -1211,16 +1163,17 @@ export function SvgEditor({
                   <PropertyRow title={`History · ${past.length + future.length + 1}`} />
                   <div className="svg-history">
                     {timelineItems.map((edit, position) => (
-                      <PropertyButton key={position}
-                        className="min-w-0 justify-between"
-                        aria-current={position === past.length ? "step" : undefined}
-                        onClick={() => restoreVersion(position)} disabled={saving}
-                        title="Restore this step as a new edit">
-                        <span className="min-w-0 truncate">{edit.label}</span>
-                        {edit.time && <time>{new Date(edit.time).toLocaleTimeString([], {
-                          hour: "numeric", minute: "2-digit", second: "2-digit",
-                        })}</time>}
-                      </PropertyButton>
+                      <Tooltip key={position} content="Preview this step">
+                        <PropertyButton
+                          className="min-w-0 justify-between"
+                          aria-current={position === past.length ? "step" : undefined}
+                          onClick={() => setPreview({...stateAt(position),name:edit.label})} disabled={saving}>
+                          <span className="min-w-0 truncate">{edit.label}</span>
+                          {edit.time && <time>{new Date(edit.time).toLocaleTimeString([], {
+                            hour: "numeric", minute: "2-digit", second: "2-digit",
+                          })}</time>}
+                        </PropertyButton>
+                      </Tooltip>
                     )).reverse()}
                   </div>
                 </PropertyGroup>
@@ -1385,19 +1338,24 @@ export function SvgEditor({
                         onDoubleClick={() => setRenaming(i)}>
                         <Icon className="size-3.5 shrink-0" />
                         <span className="min-w-0 flex-1 truncate text-left">{display}</span>
-                        <span className="svg-swatch" style={{ background: shape.gradient ? "linear-gradient(90deg," + shape.gradient.stops.map(s => s.color).join(",") + ")" : color || "transparent" }}
-                          title={color || "No fill"} />
+                        <Tooltip content={color || "No fill"}>
+                          <span className="svg-swatch" style={{ background: shape.gradient ? "linear-gradient(90deg," + shape.gradient.stops.map(s => s.color).join(",") + ")" : color || "transparent" }} />
+                        </Tooltip>
                       </button>
-                      <button type="button" className="svg-layer-toggle" title={shape.locked ? "Unlock layer" : "Lock layer"}
-                        aria-label={shape.locked ? "Unlock layer" : "Lock layer"} aria-pressed={!!shape.locked}
-                        onClick={() => toggleShape(i, "locked")}>
-                        <LockIcon className="size-3" />
-                      </button>
-                      <button type="button" className="svg-layer-toggle" title={shape.hidden ? "Show layer" : "Hide layer"}
-                        aria-label={shape.hidden ? "Show layer" : "Hide layer"} aria-pressed={!!shape.hidden}
-                        onClick={() => toggleShape(i, "hidden")}>
-                        {shape.hidden ? <EyeOffIcon className="size-3" /> : <EyeIcon className="size-3" />}
-                      </button>
+                      <Tooltip content={shape.locked ? "Unlock layer" : "Lock layer"}>
+                        <button type="button" className="svg-layer-toggle"
+                          aria-label={shape.locked ? "Unlock layer" : "Lock layer"} aria-pressed={!!shape.locked}
+                          onClick={() => toggleShape(i, "locked")}>
+                          <LockIcon className="size-3" />
+                        </button>
+                      </Tooltip>
+                      <Tooltip content={shape.hidden ? "Show layer" : "Hide layer"}>
+                        <button type="button" className="svg-layer-toggle"
+                          aria-label={shape.hidden ? "Show layer" : "Hide layer"} aria-pressed={!!shape.hidden}
+                          onClick={() => toggleShape(i, "hidden")}>
+                          {shape.hidden ? <EyeOffIcon className="size-3" /> : <EyeIcon className="size-3" />}
+                        </button>
+                      </Tooltip>
                     </div>
                   );
                 }).reverse()}

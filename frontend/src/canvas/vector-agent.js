@@ -1,3 +1,4 @@
+import { serializeSvg } from "../../../engine/own/svg.mjs";
 import { vectorAction } from "./vector-actions.js";
 
 const geometry = new Map([
@@ -16,8 +17,8 @@ const actions = new Map([
 
 export function vectorInstructions(manager, extension) {
   const active = manager?.vectorDraft;
-  if (!active) return extension;
-  return [extension, `The user is editing vector draft "${active.id}". For edits to this drawing use these JavaScript helpers in execute. Print(VectorRead()) shows width, height, the selected layer indices and shapes in back-to-front order. Use VectorAdd("${active.id}", type, attrs), VectorUpdate("${active.id}", zeroBasedIndex, attrs), VectorDelete("${active.id}", zeroBasedIndex), VectorSelect("${active.id}", [zeroBasedIndex, ...]) and VectorAction("${active.id}", action, params). Geometry: rect x y width height, ellipse cx cy rx ry, line x1 y1 x2 y2, path d. Paint: fill and stroke as hex or "none", strokeWidth, opacity 0–1, strokeLinecap butt|round|square, strokeLinejoin miter|round|bevel, strokeDasharray as numbers, fillRule nonzero|evenodd. Update also accepts locked, hidden, name and group. Actions: rotate {degrees}, flipX, flipY, skew {degrees}, align {edge: left|right|top|bottom|centerX|centerY|distributeX|distributeY}, union, subtract, intersect, exclude, divide, group, ungroup, join, split, close, reverse, simplify {tolerance}, convert, outline, flatten. Align, boolean, group and divide actions use the selected layers. Combine edits in one call. The user applies drafts with Done. If the active ID changes, ask before editing another drawing.`]
+  if (!active) return [extension,"For editable design adjustments, you may call SuggestControl(nodeId,field,label,min,max) in execute with an existing numeric width, height, opacity (0–1), fontSize, gap, or rotation. Give each a short label and a safe range. This adds a control in Agent tools → Review."].filter(Boolean).join("\n");
+  return [extension, `The user is editing vector draft "${active.id}". For edits to this drawing use these JavaScript helpers in execute. Print(VectorRead()) shows width, height, the selected layer indices and shapes in back-to-front order. Use VectorAdd("${active.id}", type, attrs), VectorUpdate("${active.id}", zeroBasedIndex, attrs), VectorDelete("${active.id}", zeroBasedIndex), VectorSelect("${active.id}", [zeroBasedIndex, ...]) and VectorAction("${active.id}", action, params). VectorExport(id) returns SVG text. VectorRestore(id,versionId) restores a saved version. Geometry: rect x y width height, ellipse cx cy rx ry, line x1 y1 x2 y2, path d. Paint: fill and stroke as hex or "none", strokeWidth, opacity 0–1, strokeLinecap butt|round|square, strokeLinejoin miter|round|bevel, strokeDasharray as numbers, fillRule nonzero|evenodd. Update also accepts locked, hidden, name and group. Actions: rotate {degrees}, flipX, flipY, skew {degrees}, align {edge: left|right|top|bottom|centerX|centerY|distributeX|distributeY}, union, subtract, intersect, exclude, divide, group, ungroup, join, split, close, reverse, simplify {tolerance}, convert, outline, flatten. Align, boolean, group and divide actions use the selected layers. Combine edits in one call. The user applies drafts with Done. If the active ID changes, ask before editing another drawing.`]
     .filter(Boolean).join("\n\n");
 }
 
@@ -50,7 +51,7 @@ function checkedAttributes(type, patch, previous) {
       continue;
     } else if (key === "name" || key === "group") {
       if (typeof value !== "string" || value.length > 120) throw Error("Invalid " + key + ".");
-      if (value) attrs[key] = value; else delete attrs[key];
+      attrs[key] = value;
       continue;
     } else {
       if (!keys.includes(key) && key !== "strokeWidth" && key !== "opacity")
@@ -67,6 +68,16 @@ function checkedAttributes(type, patch, previous) {
   return attrs;
 }
 
+function updatedShape(source,attrs) {
+  const result = {...source,attrs};
+  for (const key of ["name","group","locked","hidden"]) {
+    if (Object.hasOwn(attrs,key)) {
+      result[key]=attrs[key];
+      delete attrs[key];
+    }
+  }
+  return result;
+}
 function selectionOf(batch) {
   return (batch.index ?? []).filter(i => Number.isInteger(i) && i >= 0 && i < batch.shapes.length);
 }
@@ -87,17 +98,27 @@ export function vectorOperation(manager, call, operation, id, target, attrs) {
       selected: selectionOf(batch), shapes: batch.shapes, versions: active.versions ?? [],
     };
   }
+  if (operation === "export") return serializeSvg(active, batch.shapes);
+  if (operation === "restore") {
+    const saved = active.versions.find(v=>v.id===target);
+    if (!saved || batch.shapes.some(s=>s.locked)) throw Error("Unknown version or locked layers.");
+    batch.shapes=structuredClone(saved.shapes);
+    batch.index=saved.indices;
+    return batch.index;
+  }
   const shapes = batch.shapes.slice();
   if (operation === "add") {
     const paint = target === "line" ? { fill: "none", stroke: "#18181b", strokeWidth: 1 }
       : { fill: "#18181b", stroke: "none" };
-    shapes.push({ type: target, attrs: checkedAttributes(target, attrs, paint) });
+    shapes.push(updatedShape({type:target}, checkedAttributes(target, attrs, paint)));
     batch.index = [shapes.length - 1];
   } else if (operation === "select") {
     const list = Array.isArray(target) ? target : [target];
     if (list.some(i => !Number.isInteger(i) || i < 0 || i >= shapes.length))
       throw Error("Invalid layer index.");
     batch.index = [...new Set(list)];
+    batch.selected = true;
+    return batch.index;
   } else if (operation === "action") {
     if (!actions.has(target)) throw Error("Unknown vector action: " + target);
     const result = vectorAction(shapes, selectionOf(batch), target, attrs ?? {});
@@ -107,14 +128,15 @@ export function vectorOperation(manager, call, operation, id, target, attrs) {
   } else {
     if (!Number.isInteger(target) || target < 0 || target >= shapes.length) throw Error("Invalid layer index.");
     const shape = shapes[target];
+    if (shape.locked && (operation !== "update" || attrs?.locked !== false || Object.keys(attrs).length !== 1)) throw Error("Unlock the layer before editing.");
     if (operation === "update") {
-      shapes[target] = { ...shape, attrs: checkedAttributes(shape.type, attrs, shape.attrs) };
+      shapes[target] = updatedShape(shape, checkedAttributes(shape.type, attrs, shape.attrs));
       if (attrs && "fill" in attrs) delete shapes[target].gradient;
     } else if (operation === "delete") {
       shapes.splice(target, 1);
     } else throw Error("Unknown vector operation.");
+    const kept = selectionOf(batch).filter(i => operation !== "delete" || i !== target).map(i => operation === "delete" && i > target ? i-1 : i);
     batch.shapes = shapes;
-    const kept = selectionOf(batch).filter(i => i < shapes.length);
     batch.index = kept.length ? kept : shapes.length ? [Math.min(target, shapes.length - 1)] : [];
   }
   batch.shapes = shapes;

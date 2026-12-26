@@ -1,13 +1,11 @@
 import {
   AlignmentButton,
   BH,
-  Button,
-  DialogDescriptionSlot,
   PropertySelect,
-  TabsContent,
-  TabsContentSlot,
-  TabsList,
-  TabsTrigger,
+  FieldLabel,
+  PlayIcon,
+  ToggleGroup,
+  ToolbarToggle,
   FormattedMessage,
   J,
   LH,
@@ -27,7 +25,6 @@ import {
   rw,
   useIntl,
   useProperty,
-  useModal,
   useSceneManager,
   wL,
   zH,
@@ -232,7 +229,7 @@ var bPn = {
   useAvailable() {
     let result = BH(),
       result2 = LH(J.metadata);
-    return result === 1 && result2 !== rw && result2.value != null;
+    return result === 1 && result2 !== rw && result2.value != null && result2.value.type !== "canvas-css";
   },
   Panel: MetadataSection,
 };
@@ -306,30 +303,30 @@ var xPn = [
 ];
 
 
-function PagePreviewDialog({ html }) {
-  let { closeModal } = useModal();
+export function PagePreviewDialog({ html }) {
+  const title = React.useRef(null);
   return (
-    <DialogDescriptionSlot
-      open
-      onOpenChange={(open) => {
-        open || closeModal();
+    <ModalContent
+      style={{ maxWidth: "min(1200px, calc(100vw - 32px))" }}
+      className="gap-3 p-4"
+      onOpenAutoFocus={event => {
+        event.preventDefault();
+        title.current?.focus();
       }}
     >
-      <ModalContent className="!max-w-[min(1200px,calc(100vw-32px))] w-full gap-3 p-3">
-        <ModalHeader className="flex items-center justify-between text-left">
-          <ModalTitle className="text-base">Interactive page preview</ModalTitle>
-          <Button type="button" variant="outline" className="h-7 text-xs" onClick={onClose}>
-            Close
-          </Button>
-        </ModalHeader>
-        <iframe
-          title="Interactive page preview"
-          srcDoc={html}
-          sandbox="allow-scripts"
-          className="h-[75vh] w-full rounded-lg border border-border bg-white"
-        />
-      </ModalContent>
-    </DialogDescriptionSlot>
+      <ModalHeader className="pr-8 text-left">
+        <ModalTitle ref={title} tabIndex={-1} className="text-base outline-none">
+          <FormattedMessage id="properties.css.previewTitle" defaultMessage="Interactive page preview" />
+        </ModalTitle>
+      </ModalHeader>
+      <iframe
+        title="Interactive page preview"
+        srcDoc={html}
+        sandbox="allow-scripts"
+        style={{ height: "min(75vh, calc(100vh - 100px))" }}
+        className="w-full rounded-lg border border-border bg-white"
+      />
+    </ModalContent>
   );
 }
 
@@ -353,7 +350,7 @@ function CssSection() {
     return Object.keys(base).length ? base : void 0;
   };
   let commit = () => {
-    value2(remap({}));
+    if (text !== (meta.css ?? "")) value2(remap({}));
   };
   let pickedClass = meta && typeof meta.class === "string" ? meta.class : ``;
   let pickedGoto = meta && typeof meta.goto === "string" ? meta.goto : ``;
@@ -376,7 +373,7 @@ function CssSection() {
       (node.children?.length ?? 0) > 0
     ) {
       let name = node.properties?.name ?? node.properties?.resolved?.name;
-      name && frameNames.push(name);
+      if (name && !frameNames.includes(name)) frameNames.push(name);
     }
   }
   pickedGoto && frameNames.includes(pickedGoto) === false && frameNames.push(pickedGoto);
@@ -384,7 +381,10 @@ function CssSection() {
     { value: `__none__`, label: noneLabel },
     ...frameNames.map((name) => ({ value: name, label: name })),
   ];
-  let triggerClass = `h-6 min-w-0 flex-auto rounded-sm px-2 py-0 text-xxs font-medium text-muted-foreground data-[state=active]:bg-accent data-[state=active]:text-foreground data-[state=active]:shadow-none`;
+  const presets = intl.formatMessage({ id: "properties.css.presets", defaultMessage: "Presets" });
+  const code = intl.formatMessage({ id: "properties.css.custom", defaultMessage: "Custom CSS" });
+  const effect = intl.formatMessage({ id: "properties.css.effect", defaultMessage: "Effect" });
+  const target = intl.formatMessage({ id: "properties.css.onClick", defaultMessage: "On click" });
   return (
     <PropertyGroup>
       <PropertyRow
@@ -394,71 +394,49 @@ function CssSection() {
           description: `Custom CSS for the selected element`,
         })}
       />
-      <TabsContentSlot defaultValue="class" value={tab} onValueChange={setTab} className="grid gap-1.5">
-        <TabsList className="grid h-7 w-full grid-cols-2 items-center justify-center gap-0.5 rounded-md border border-border bg-muted p-0.5">
-          <TabsTrigger value="class" className={triggerClass}>
-            <FormattedMessage id="properties.css.tabClass" defaultMessage="Class" />
-          </TabsTrigger>
-          <TabsTrigger value="code" className={triggerClass}>
-            <FormattedMessage id="properties.css.tabCode" defaultMessage="Code" />
-          </TabsTrigger>
-        </TabsList>
-        <TabsContent value="class" className="mt-0 grid gap-1.5 outline-none">
-          <PropertyRow
-            title={
-              <FormattedMessage id="properties.css.classLabel" defaultMessage="Class" />
-            }
-          >
+      <ToggleGroup>
+        <ToolbarToggle tooltip={presets} active={tab === "class"} onClick={() => setTab("class")}>
+          {presets}
+        </ToolbarToggle>
+        <ToolbarToggle tooltip={code} active={tab === "code"} onClick={() => setTab("code")}>
+          {code}
+        </ToolbarToggle>
+      </ToggleGroup>
+      {tab === "class" ? (
+        <div title={classInfo?.description}>
+          <FieldLabel label={effect}>
             <PropertySelect
-              aria-label={intl.formatMessage({
-                id: `properties.css.classAria`,
-                defaultMessage: `Element class`,
-              })}
-              className="h-6 w-[9.5rem] min-w-0"
-              value={pickedClass || `__none__`}
+              aria-label={effect}
+              className="w-full"
+              value={pickedClass || "__none__"}
               options={classOptions}
-              onChange={(next) => value2(remap({ class: next === `__none__` ? `` : next }))}
+              onChange={next => value2(remap({ class: next === "__none__" ? "" : next }))}
             />
-          </PropertyRow>
-          {classInfo && (
-            <div className="text-xxs leading-[1.4] text-muted-foreground">
-              {classInfo.description}
-            </div>
-          )}
-          {frameNames.length > 0 && (
-            <PropertyRow
-              title={
-                <FormattedMessage id="properties.css.goto" defaultMessage="Opens page" />
-              }
-            >
-              <PropertySelect
-                aria-label={intl.formatMessage({
-                  id: `properties.css.gotoAria`,
-                  defaultMessage: `Opens page`,
-                })}
-                className="h-6 w-[9.5rem] min-w-0"
-                value={pickedGoto || `__none__`}
-                options={pageOptions}
-                onChange={(next) => value2(remap({ goto: next === `__none__` ? `` : next }))}
-              />
-            </PropertyRow>
-          )}
-        </TabsContent>
-        <TabsContent value="code" className="mt-0 outline-none">
-          <textarea
-            value={text}
-            onChange={(event) => setText(event.target.value)}
-            onBlur={commit}
-            spellCheck={false}
-            rows={6}
-            placeholder={`[data-name="Button"]:hover { transform: scale(1.05); }`}
-            className="w-full resize-y rounded-md border border-border bg-background px-2 py-1.5 font-mono text-[11px] text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+          </FieldLabel>
+        </div>
+      ) : (
+        <textarea
+          aria-label={code}
+          value={text}
+          onChange={event => setText(event.target.value)}
+          onBlur={commit}
+          spellCheck={false}
+          rows={5}
+          placeholder={'[data-name="Button"]:hover {\n  opacity: 0.8;\n}'}
+          className="w-full min-w-0 resize-y rounded-sm bg-control px-2 py-1.5 font-mono text-xxs text-foreground outline-none focus-visible:focus-ring"
+        />
+      )}
+      {frameNames.length > 0 && (
+        <FieldLabel label={target}>
+          <PropertySelect
+            aria-label={target}
+            className="w-full"
+            value={pickedGoto || "__none__"}
+            options={pageOptions}
+            onChange={next => value2(remap({ goto: next === "__none__" ? "" : next }))}
           />
-          <div className="mt-1.5 text-xxs leading-[1.4] text-muted-foreground">
-            {`Use selectors like [data-name="Button"]:hover { ... }, transitions and @keyframes. Elements with metadata goto switch pages on click.`}
-          </div>
-        </TabsContent>
-      </TabsContentSlot>
+        </FieldLabel>
+      )}
       <PropertyButton
         className="w-full"
         onClick={() => {
@@ -466,7 +444,8 @@ function CssSection() {
           wL.emit(`openModal`, <PagePreviewDialog html={buildPagesHtml(sceneManager)} />);
         }}
       >
-        <FormattedMessage id="properties.css.preview" defaultMessage="Preview interactive page" />
+        <PlayIcon className="size-3" />
+        <FormattedMessage id="properties.css.previewPage" defaultMessage="Preview page" />
       </PropertyButton>
     </PropertyGroup>
   );

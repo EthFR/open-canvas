@@ -1,3 +1,4 @@
+import { layerInfo, validVersion } from "./vector-history.js";
 import { G6, K6, React, T5t, T6, W6, Xb, _x, w6 } from "../runtime.js";
 
 const vectorTypes = new Set(["path", "icon", "rectangle", "ellipse", "line", "polygon"]);
@@ -41,15 +42,15 @@ function paint(fills) {
 function createDraft(root, preset) {
   const ns = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(ns, "svg");
-  const width = Math.max(1, root?.localBounds().width ?? 64);
-  const height = Math.max(1, root?.localBounds().height ?? 64);
+  const width = Math.max(1, root?.localBounds().width ?? 24);
+  const height = Math.max(1, root?.localBounds().height ?? 24);
   svg.setAttribute("viewBox", [0, 0, width, height].join(" "));
   function visit(node, matrix, opacity) {
     const p = node.properties.resolved;
     if (node !== root) {
       matrix = matrix.clone().append(node.getLocalMatrix());
       opacity *= p.opacity ?? 1;
-      if (p.enabled === false || p.effects?.length || node.reusable || (node.prototype?.node && node.isUnique))
+      if ((p.enabled === false && !p.metadata?.vectorLayer?.hidden) || p.effects?.length || node.reusable || (node.prototype?.node && node.isUnique))
         throw Error("This SVG contains hidden layers, effects or nested components. Alt-double-click to edit a path directly.");
     }
     if (isContainer(node)) {
@@ -60,7 +61,10 @@ function createDraft(root, preset) {
     if (!d) throw Error("This vector has no editable outline.");
     const path = document.createElementNS(ns, "path");
     path.setAttribute("d", d);
-    path.setAttribute("fill", paint(p.fills));
+    const info = layerInfo(p.metadata?.vectorLayer);
+    if (p.enabled !== false) delete info.hidden;
+    if (Object.keys(info).length) path.setAttribute("data-layer", JSON.stringify(info));
+    path.setAttribute("fill", info.gradient ? info.gradient.stops[0].color : paint(p.fills));
     path.setAttribute("stroke", paint(p.strokeFills));
     path.setAttribute("stroke-width", p.strokeWidth?.length ? Math.max(...p.strokeWidth) : 1);
     path.setAttribute("stroke-linecap", K6[p.lineCap ?? K6.Butt].toLowerCase());
@@ -98,6 +102,7 @@ function createDraft(root, preset) {
     path.setAttribute("fill-rule", "evenodd");
     svg.append(path);
   }
+  if (!root) for (const path of svg.children) path.setAttribute("transform","scale(0.375)");
   return new XMLSerializer().serializeToString(svg);
 }
 
@@ -105,6 +110,16 @@ function applyDraft(fileManager, block, draft, frame) {
   const { node, page } = draft;
   const versions = draft.versions?.length ? { vectorVersions: draft.versions } : {};
   const metadataFor = source => ({ ...(source ?? {}), ...versions });
+  if (frame && draft.state?.shapes) {
+    if (frame.children.length !== draft.state.shapes.length)
+      throw Error("One or more layers could not be converted. The drawing has not been saved.");
+    frame.children.forEach((child,i)=>{
+      const info = layerInfo(draft.state.shapes[i]);
+      if (info.name) child.name=info.name;
+      if (info.hidden) child.enabled=false;
+      if (Object.keys(info).length) child.metadata={...child.metadata,vectorLayer:info};
+    });
+  }
   let result;
   if (!node) {
     if (!frame) throw Error("Could not insert the SVG.");
@@ -138,9 +153,8 @@ function applyDraft(fileManager, block, draft, frame) {
       strokeLinejoin: path.strokeLinejoin ?? "miter",
       strokeDash: path.strokeDash ?? [],
       fillRule: path.fillRule ?? "nonzero",
-      ...(draft.versions?.length
-        ? { metadata: metadataFor(node.properties.resolved.metadata) }
-        : {}),
+      enabled: path.enabled !== false,
+      metadata: { ...metadataFor(node.properties.resolved.metadata), vectorLayer: path.metadata?.vectorLayer ?? {} },
     });
   } else {
     const source = Xb(node, { resolveInstances: true });
@@ -202,13 +216,13 @@ function makeDraft(session, node, preset) {
   const initialSvg = createDraft(node, preset);
   const offset = session.drafts.filter(item => !item.node).length * 80;
   const matrix = node ? node.getWorldMatrix().clone() : {
-    a: 1, b: 0, c: 0, d: 1, tx: session.centerX - 32 + offset, ty: session.centerY - 32,
+    a: 1, b: 0, c: 0, d: 1, tx: session.centerX - 12 + offset, ty: session.centerY - 12,
   };
   const name = preset === "landscape" ? "Landscape" : undefined;
   const versions = node?.properties.resolved.metadata?.vectorVersions;
   const draft = {
     node, manager, page, matrix, initialSvg, session, name, key: session.drafts.length,
-    versions: Array.isArray(versions) ? versions : [], versionsDirty: false,
+    versions: Array.isArray(versions) ? versions.filter(validVersion) : [], versionsDirty: false,
   };
   session.drafts.push(draft);
   return draft;

@@ -39,6 +39,7 @@ export * from "./documents/import.jsx";
 export * from "./canvas/selection.jsx";
 export * from "./canvas/tools.jsx";
 export * from "./canvas/actions.jsx";
+export * from "./canvas/FrameConfirmDialog.jsx";
 export * from "./canvas/cursors.jsx";
 export * from "./canvas/scripts.jsx";
 export * from "./canvas/assets.jsx";

@@ -1,3 +1,4 @@
+import { useAgentScope } from "../chat/canvas-composer.jsx";
 import { getPreviewPage, navigateChat, subscribePreviewPage } from "../../preview/navigation.js";
 import { SvgEditor } from "../canvas/SvgEditor.jsx";
 import { useSvgDraft } from "../canvas/svg-draft.js";
@@ -1377,6 +1378,7 @@ function EditorWorkspace(props) {
     claimUpgradeDialog,
     showUpgradeDialog,
   ]);
+  useAgentScope(sceneManager, pencilEditor?.chatManager, sessionManager, currentWorkspace?.workspaceId ?? currentWorkspace?.id ?? organizationId, documentState?.fileURI?.toString());
   let ref7 = React.useRef(void 0),
     ref8 = React.useRef(void 0),
     callback18 = React.useCallback(

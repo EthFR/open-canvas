@@ -15,6 +15,7 @@ import {
   F$e,
   F3t,
   FHe,
+  FrameConfirmDialog,
   Gb,
   Gx,
   H6,
@@ -63,6 +64,7 @@ import {
   ha,
   j2,
   j4,
+  jsxRuntime,
   jw,
   lb,
   mx,
@@ -83,6 +85,7 @@ import {
   v2,
   vT,
   w6,
+  wL,
   wZe,
   wi,
   xZe,
@@ -6069,6 +6072,57 @@ var wC = class extends Gx {
     }
   }
 };
+var frameDeviceTools = [
+  {
+    id: `phone`,
+    name: `Mobile`,
+    label: `Mobile version`,
+    width: 390,
+    height: 844,
+    path: `M9 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z M11 18h2`,
+  },
+  {
+    id: `tablet`,
+    name: `Tablet`,
+    label: `Tablet version`,
+    width: 768,
+    height: 1024,
+    path: `M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z M11 18h2`,
+  },
+  {
+    id: `desktop`,
+    name: `Desktop`,
+    label: `Desktop version`,
+    width: 1440,
+    height: 900,
+    path: `M3 4h18v12H3z M8 20h8 M12 16v4`,
+  },
+];
+var framePlusIcon = `M12 5v14 M5 12h14`;
+var frameMoreIcon = `M5 12h.01 M12 12h.01 M19 12h.01`;
+var frameShowAllIcon = `M3 5h8v14H3z M13 5h8v14h-8z`;
+function frameNodeDeviceKind(arg1) {
+  let name = String(arg1?.properties?.resolved?.name ?? ``).toLowerCase();
+  if (/(mobile|phone|iphone|android|handset)/.test(name)) return `phone`;
+  if (/(tablet|ipad)/.test(name)) return `tablet`;
+  if (/(desktop|web|laptop|macbook|monitor|responsive)/.test(name)) return `desktop`;
+  let bounds = arg1?.localBounds?.(),
+    width = arg1?.properties?.resolved?.width ?? bounds?.width ?? 0;
+  if (width > 0 && width <= 520) return `phone`;
+  if (width > 0 && width <= 1024) return `tablet`;
+  return `desktop`;
+}
+function frameVersionNodes(arg1) {
+  if (O2(arg1)) return arg1.children.filter((item) => item.type === `frame`);
+  let parent = arg1?.parent;
+  if (parent && parent.schemaType === `variants`)
+    return parent.children.filter((item) => item.type === `frame`);
+  return [arg1];
+}
+function frameFindVersion(arg1, arg2) {
+  for (let value of frameVersionNodes(arg1)) if (frameNodeDeviceKind(value) === arg2) return value;
+}
+
 var B1t = class {
   constructor(arg1, arg2) {
     this.view = void 0;
@@ -6096,6 +6150,15 @@ var B1t = class {
     this.entryTransform = new w6();
     this.renderTransform = new w6();
     this.tempPoint = new C6(0, 0);
+    this.toolbar = void 0;
+    this.toolbarKey = ``;
+    this.toolbarTransform = new w6();
+    this.toolbarShown = false;
+    this.confirmView = void 0;
+    this.confirmKey = ``;
+    this.confirmTransform = new w6();
+    this.confirmShown = false;
+    this.pendingConfirm = void 0;
     this.node = arg1;
     this.sceneManager = arg2;
     this.browserNode = arg1.type === `browser` ? arg1 : void 0;
@@ -6151,6 +6214,7 @@ var B1t = class {
   }
   destroy() {
     this.sceneManager.closeCanvasMenu(this);
+    this.destroyFrameTools();
     this.view &&= (this.view.destroy(), void 0);
     this.notice?.destroy();
     this.notice = void 0;
@@ -6159,6 +6223,445 @@ var B1t = class {
     this.destroyEntry();
     this.icon = void 0;
     this.text = void 0;
+  }
+  destroyFrameTools() {
+    this.toolbar?.destroy();
+    this.toolbar = void 0;
+    this.toolbarKey = ``;
+    this.toolbarShown = false;
+    this.confirmView?.destroy();
+    this.confirmView = void 0;
+    this.confirmKey = ``;
+    this.confirmShown = false;
+    this.pendingConfirm = void 0;
+  }
+  getFrameToolState() {
+    let sceneManager = this.sceneManager,
+      node = this.node;
+    if (!node || node.type !== `frame` || node.parent !== sceneManager.activePage) return;
+    if (sceneManager.scenegraph.isReadonly || this.isTextHidden) return;
+    let selectedNodes = sceneManager.selectionManager.selectedNodes,
+      active = selectedNodes.has(node) || sceneManager.highlightedNode === node;
+    if (!active && O2(node))
+      for (let value of selectedNodes)
+        if (value.parent === node) {
+          active = true;
+          break;
+        }
+    if (!active) return;
+    let versions = frameVersionNodes(node),
+      current = O2(node) ? void 0 : node;
+    if (O2(node)) {
+      for (let value of selectedNodes) if (value.parent === node) current = value;
+    }
+    return {
+      versions,
+      current,
+      allShown:
+        versions.length > 1 &&
+        versions.every((version) => version.properties.resolved.enabled !== false),
+    };
+  }
+  getFrameLabelWidth() {
+    let width = this.icon ? vC + X_t : 0;
+    if (this.text)
+      try {
+        let paragraph = this.text.getParagraph(),
+          textWidth =
+            this.text instanceof wC
+              ? this.text.labelWidth
+              : Math.min(paragraph.getMaxWidth(), paragraph.getLongestLine());
+        width += Math.max(0, Math.ceil(textWidth));
+      } catch {
+        width += Math.max(0, Math.min(this.text.width ?? 0, 80));
+      }
+    return width;
+  }
+  buildFrameToolbar(arg1) {
+    let palette = S1t(this.sceneManager),
+      currentKind = arg1.current ? frameNodeDeviceKind(arg1.current) : ``,
+      makeButton = (options) => {
+        let active = options.active === true;
+        return new Wx({
+          width: 24,
+          height: 24,
+          layout: z6.Vertical,
+          alignItems: H6.Center,
+          justifyContent: V6.Center,
+          cornerRadius: 4,
+          backgroundColor: active ? palette.text : void 0,
+          hoverBackgroundColor: active ? palette.text : palette.hover,
+          cursor: `pointer`,
+          tooltip: {
+            label: options.label,
+          },
+          onPointerDown: (event) => {
+            event?.preventDefault?.();
+            event?.stopPropagation?.();
+            options.onPointerDown();
+          },
+          children: [
+            new Zx({
+              width: 14,
+              height: 14,
+              path: options.path,
+              pathBounds: CC,
+              outlineColor: active ? palette.fill : palette.text,
+              outlineWidth: 2,
+            }),
+          ],
+        });
+      },
+      buttons = [];
+    for (let device of frameDeviceTools)
+      buttons.push(
+        makeButton({
+          path: device.path,
+          label: device.label,
+          active: currentKind === device.id,
+          onPointerDown: () => this.onFrameDeviceTool(device.id),
+        }),
+      );
+    buttons.push(
+      makeButton({
+        path: framePlusIcon,
+        label: `Add variant`,
+        onPointerDown: () => this.onFrameAddVariantTool(),
+      }),
+    );
+    if (arg1.versions.length > 1)
+      buttons.push(
+        makeButton({
+          path: frameShowAllIcon,
+          label: arg1.allShown ? `Show one version` : `Show all versions`,
+          active: arg1.allShown,
+          onPointerDown: () => this.onFrameShowAllTool(),
+        }),
+      );
+    buttons.push(
+      makeButton({
+        path: frameMoreIcon,
+        label: `More frame tools`,
+        onPointerDown: () => this.onFrameMoreTools(),
+      }),
+    );
+    let bar = new Wx({
+      layout: z6.Horizontal,
+      alignItems: H6.Center,
+      childSpacing: 2,
+      padding: [2, 2, 2, 2],
+      cornerRadius: 6,
+      backgroundColor: palette.fill,
+      outlineColor: palette.border,
+      outlineWidth: 1,
+      shadow: {
+        offsetY: 2,
+        blur: 8,
+        color: `#00000026`,
+      },
+      children: buttons,
+    });
+    bar.performLayout();
+    return bar;
+  }
+  buildFrameConfirm(arg1) {
+    let renderer = this.sceneManager.skiaRenderer,
+      labelText = (text, color) =>
+        new Gx(renderer, {
+          renderAsPath: false,
+          fontSize: 11,
+          lineHeight: 14,
+          fontFamily: `Inter`,
+          fontWeight: 500,
+          color,
+          content: text,
+        }),
+      makeAction = (text, primary, run) =>
+        new Wx({
+          padding: [3, 8, 3, 8],
+          cornerRadius: 100,
+          backgroundColor: primary ? `#f4f4f5` : void 0,
+          hoverBackgroundColor: primary ? `#ffffff` : `#3f3f46`,
+          cursor: `pointer`,
+          onPointerDown: (event) => {
+            event?.preventDefault?.();
+            event?.stopPropagation?.();
+            run();
+          },
+          children: [labelText(text, primary ? `#18181b` : `#ffffff`)],
+        }),
+      chip = new Wx({
+        layout: z6.Horizontal,
+        alignItems: H6.Center,
+        childSpacing: 6,
+        padding: [4, 6, 4, 10],
+        cornerRadius: 100,
+        backgroundColor: `#18181b`,
+        outlineColor: `#3f3f46`,
+        outlineWidth: 1,
+        shadow: {
+          offsetY: 2,
+          blur: 8,
+          color: `#00000033`,
+        },
+        children: [
+          labelText(`This cannot be undone`, `#ffffff`),
+          makeAction(`Cancel`, false, () => this.cancelFrameConfirm()),
+          makeAction(
+            arg1.kind === `create` ? `Add` : arg1.kind === `all` ? `Show all` : `Show`,
+            true,
+            () => this.confirmFramePending(),
+          ),
+        ],
+      });
+    chip.performLayout();
+    return chip;
+  }
+  syncFrameTools() {
+    let state = this.getFrameToolState(),
+      visibleView = this.visibleView;
+    if (!state || !visibleView) {
+      this.toolbarShown = false;
+      this.confirmShown = false;
+      if (this.pendingConfirm) this.pendingConfirm = void 0;
+      return;
+    }
+    let pending = this.pendingConfirm,
+      key =
+        frameDeviceTools.map((item) => (frameFindVersion(this.node, item.id) ? `1` : `0`)).join(``) +
+        `|` + (state.current ? frameNodeDeviceKind(state.current) : ``) +
+        `|` + (state.allShown ? `1` : `0`) +
+        `|` + state.versions.length +
+        `|` + (pending ? pending.kind + (pending.device ?? ``) : ``);
+    if (!this.toolbar || this.toolbarKey !== key) {
+      this.toolbar?.destroy();
+      this.toolbar = this.buildFrameToolbar(state);
+      this.toolbarKey = key;
+    }
+    let confirmKey = pending ? `${pending.kind}:${pending.device}` : ``;
+    if (this.confirmKey !== confirmKey) {
+      this.confirmView?.destroy();
+      this.confirmView = pending ? this.buildFrameConfirm(pending) : void 0;
+      this.confirmKey = confirmKey;
+    }
+    let transform = this.renderTransform,
+      labelWidth = this.getFrameLabelWidth(),
+      toolbarX = labelWidth + 8,
+      toolbarY = -Z_t - this.toolbar.height,
+      confirmX = toolbarX,
+      confirmY = toolbarY - (this.confirmView ? this.confirmView.height + 6 : 0);
+    this.toolbarTransform.set(
+      transform.a,
+      transform.b,
+      transform.c,
+      transform.d,
+      transform.a * toolbarX + transform.c * toolbarY + transform.tx,
+      transform.b * toolbarX + transform.d * toolbarY + transform.ty,
+    );
+    this.confirmTransform.set(
+      transform.a,
+      transform.b,
+      transform.c,
+      transform.d,
+      transform.a * confirmX + transform.c * confirmY + transform.tx,
+      transform.b * confirmX + transform.d * confirmY + transform.ty,
+    );
+    this.toolbarShown = true;
+    this.confirmShown = this.confirmView != null;
+  }
+  onFrameDeviceTool(arg1) {
+    let node = this.node,
+      state = this.getFrameToolState(),
+      target = frameFindVersion(node, arg1);
+    if (target && state?.current === target) {
+      if (state.allShown) this.openFrameConfirm({ kind: `one`, target });
+      else this.showFrameVersion(target);
+      return;
+    }
+    this.openFrameConfirm(
+      target ? { kind: `show`, device: arg1, target } : { kind: `create`, device: arg1 },
+    );
+  }
+  openFrameConfirm(arg1) {
+    let node = this.node,
+      sceneManager = this.sceneManager;
+    if (!node || node.destroyed) return;
+    sceneManager.closeCanvasMenu(this);
+    this.pendingConfirm = void 0;
+    sceneManager.requestFrame();
+    let device = frameDeviceTools.find((item) => item.id === arg1.device),
+      title,
+      confirmLabel;
+    if (arg1.kind === `create`) {
+      title = `Add ${device?.name ?? `new`} version`;
+      confirmLabel = `Add`;
+    } else if (arg1.kind === `show`) {
+      title = `Show ${device?.name ?? `this`} version`;
+      confirmLabel = `Show`;
+    } else if (arg1.kind === `all`) {
+      title = `Show all versions`;
+      confirmLabel = `Show all`;
+    } else {
+      title = `Show one version`;
+      confirmLabel = `Show`;
+    }
+    wL.emit(
+      `openModal`,
+      jsxRuntime.jsx(FrameConfirmDialog, {
+        title,
+        confirmLabel,
+        onConfirm: () => this.runFrameConfirm(arg1),
+      }),
+    );
+  }
+  runFrameConfirm(arg1) {
+    let node = this.node;
+    if (!node || node.destroyed) return;
+    if (arg1.kind === `show` || arg1.kind === `one`) {
+      if (arg1.target && !arg1.target.destroyed) this.showFrameVersion(arg1.target);
+    } else if (arg1.kind === `all`) this.showAllFrameVersions();
+    else this.addFrameDeviceVersion(arg1.device);
+  }
+  cancelFrameConfirm() {
+    this.pendingConfirm = void 0;
+    this.sceneManager.requestFrame();
+  }
+  confirmFramePending() {
+    let pending = this.pendingConfirm;
+    this.pendingConfirm = void 0;
+    if (!pending) return;
+    this.runFrameConfirm(pending);
+  }
+  onFrameShowAllTool() {
+    let state = this.getFrameToolState();
+    if (!state || state.versions.length < 2) return;
+    this.openFrameConfirm(
+      state.allShown
+        ? { kind: `one`, target: state.current ?? state.versions[0] }
+        : { kind: `all` },
+    );
+  }
+  setFrameVersionsVisible(arg1, arg2) {
+    let sceneManager = this.sceneManager;
+    if (!arg1 || arg1.destroyed || sceneManager.scenegraph.isReadonly) return;
+    let versions = frameVersionNodes(arg1);
+    if (versions.length < 2) return;
+    let needs = versions.some(
+      (version) => (version.properties.resolved.enabled !== false) !== (arg2(version) !== false),
+    );
+    if (!needs) return;
+    let update = sceneManager.scenegraph.beginUpdate();
+    if (!update) return;
+    try {
+      for (let version of versions) {
+        let want = arg2(version) !== false;
+        if ((version.properties.resolved.enabled !== false) !== want)
+          update.update(version, {
+            enabled: want,
+          });
+      }
+      sceneManager.scenegraph.commitBlock(update, {
+        undo: true,
+      });
+    } catch (error) {
+      _x.error(error?.message ?? String(error));
+    }
+  }
+  showAllFrameVersions() {
+    let node = this.node;
+    if (!node || !O2(node) && node.parent?.schemaType !== `variants`) return;
+    this.setFrameVersionsVisible(node, () => true);
+    this.sceneManager.requestFrame();
+  }
+  showFrameVersion(arg1) {
+    let sceneManager = this.sceneManager;
+    if (!arg1 || arg1.destroyed) return;
+    this.setFrameVersionsVisible(arg1, (version) => version === arg1);
+    sceneManager.selectionManager.setSelection(new Set([arg1]));
+    sceneManager.camera.zoomToBounds(arg1.getWorldBounds(), 40, {
+      animate: true,
+      maxZoom: 1,
+    });
+    sceneManager.requestFrame();
+  }
+  addFrameDeviceVersion(arg1) {
+    let sceneManager = this.sceneManager,
+      node = this.node,
+      device = frameDeviceTools.find((item) => item.id === arg1);
+    if (!device || !node || sceneManager.scenegraph.isReadonly) return;
+    try {
+      let isContainer = O2(node);
+      if (!isContainer && node.parent?.schemaType !== `variants`) {
+        sceneManager.selectionManager.setSelection(new Set([node]));
+        if (!node.reusable && sceneManager.actions.getAvailability(ZS) === 2)
+          sceneManager.actions.run(ZS);
+        sceneManager.selectionManager.setSelection(new Set([node]));
+        if (sceneManager.actions.getAvailability(Tgt) === 2) sceneManager.actions.run(Tgt);
+      } else {
+        sceneManager.selectionManager.setSelection(new Set([node]));
+        if (sceneManager.actions.getAvailability(Egt) !== 2) return;
+        sceneManager.actions.run(Egt);
+      }
+      let created = sceneManager.selectionManager.getSingleSelectedNode();
+      if (!created || created === node || created.destroyed) return;
+      let update = sceneManager.scenegraph.beginUpdate();
+      if (update) {
+        update.update(created, {
+          width: device.width,
+          height: device.height,
+          name: device.name,
+        });
+        sceneManager.scenegraph.commitBlock(update, {
+          undo: true,
+        });
+      }
+      this.showFrameVersion(created);
+    } catch (error) {
+      _x.error(error?.message ?? String(error));
+    }
+  }
+  onFrameAddVariantTool() {
+    let sceneManager = this.sceneManager,
+      node = this.node;
+    if (!node || sceneManager.scenegraph.isReadonly) return;
+    sceneManager.selectionManager.setSelection(new Set([node]));
+    if (sceneManager.actions.getAvailability(Egt) === 2) {
+      sceneManager.actions.run(Egt);
+      return;
+    }
+    if (sceneManager.actions.getAvailability(Tgt) === 2) {
+      sceneManager.actions.run(Tgt);
+      return;
+    }
+    if (sceneManager.actions.getAvailability(ZS) === 2) {
+      sceneManager.actions.run(ZS);
+      sceneManager.selectionManager.setSelection(new Set([node]));
+      if (sceneManager.actions.getAvailability(Tgt) === 2) sceneManager.actions.run(Tgt);
+    }
+  }
+  onFrameMoreTools() {
+    let sceneManager = this.sceneManager,
+      node = this.node;
+    if (!node || sceneManager.scenegraph.isReadonly || !this.toolbar) return;
+    sceneManager.selectionManager.setSelection(new Set([node]));
+    let items = [];
+    hC(items, sceneManager, Egt);
+    hC(items, sceneManager, Tgt);
+    hC(items, sceneManager, ZS);
+    hC(items, sceneManager, QS);
+    if (items.length === 0) return;
+    let localX = this.toolbar.width - 16,
+      localY = this.toolbar.height,
+      transform = this.toolbarTransform,
+      point = {
+        x: transform.a * localX + transform.c * localY + transform.tx,
+        y: transform.b * localX + transform.d * localY + transform.ty,
+      };
+    sceneManager.setCanvasMenu({
+      owner: this,
+      anchor: Q4.MakeXYWH(point.x, point.y, 1, 1),
+      items,
+    });
   }
   onLocaleChanged() {
     this.destroyEntry();
@@ -6235,6 +6738,7 @@ var B1t = class {
       Math.round((result9.x - value * captionOutset) * pixelRatio) / pixelRatio,
       Math.round((result9.y - value2 * captionOutset) * pixelRatio) / pixelRatio,
     );
+    this.syncFrameTools();
     return this.renderTransform;
   }
   makeText(arg1, arg2) {
@@ -6633,6 +7137,18 @@ var B1t = class {
       arg2.translate(0, -this.viewOffset(visibleView)),
       visibleView.render(arg1, arg2, Ow.Canvas),
       arg2.restore());
+    this.toolbarShown &&
+      this.toolbar &&
+      (arg2.save(),
+      arg2.concat(this.toolbarTransform.toArray(arg1.matrixArrayScratch)),
+      this.toolbar.render(arg1, arg2, Ow.Canvas),
+      arg2.restore());
+    this.confirmShown &&
+      this.confirmView &&
+      (arg2.save(),
+      arg2.concat(this.confirmTransform.toArray(arg1.matrixArrayScratch)),
+      this.confirmView.render(arg1, arg2, Ow.Canvas),
+      arg2.restore());
   }
   handlePointerMove(arg1, arg2) {
     if (
@@ -6859,6 +7375,18 @@ var B1t = class {
   }
   handleActionsPointerDown(arg1, arg2, arg3) {
     let result = this.syncView();
+    if (this.confirmShown && this.confirmView) {
+      this.tempPoint.set(arg2, arg3);
+      this.confirmTransform.applyInverse(this.tempPoint, this.tempPoint);
+      if (this.confirmView.handleViewPointerDown(arg1, this.tempPoint.x, this.tempPoint.y))
+        return true;
+    }
+    if (this.toolbarShown && this.toolbar) {
+      this.tempPoint.set(arg2, arg3);
+      this.toolbarTransform.applyInverse(this.tempPoint, this.tempPoint);
+      if (this.toolbar.handleViewPointerDown(arg1, this.tempPoint.x, this.tempPoint.y))
+        return true;
+    }
     if (
       (this.notice &&
         (this.tempPoint.set(arg2, arg3),
@@ -6883,6 +7411,28 @@ var B1t = class {
   }
   handleActionsPointerMove(arg1, arg2) {
     let result = this.syncView();
+    if (this.toolbarShown && this.toolbar) {
+      this.tempPoint.set(arg1, arg2);
+      this.toolbarTransform.applyInverse(this.tempPoint, this.tempPoint);
+      let overToolbar =
+          this.tempPoint.x >= 0 &&
+          this.tempPoint.x <= this.toolbar.width &&
+          this.tempPoint.y >= 0 &&
+          this.tempPoint.y <= this.toolbar.height,
+        toolbarCursor = this.toolbar.handlePointerMove(this.tempPoint.x, this.tempPoint.y);
+      if (overToolbar) return toolbarCursor ?? `default`;
+    }
+    if (this.confirmShown && this.confirmView) {
+      this.tempPoint.set(arg1, arg2);
+      this.confirmTransform.applyInverse(this.tempPoint, this.tempPoint);
+      let overConfirm =
+          this.tempPoint.x >= 0 &&
+          this.tempPoint.x <= this.confirmView.width &&
+          this.tempPoint.y >= 0 &&
+          this.tempPoint.y <= this.confirmView.height,
+        confirmCursor = this.confirmView.handlePointerMove(this.tempPoint.x, this.tempPoint.y);
+      if (overConfirm) return confirmCursor ?? `default`;
+    }
     if (this.notice) {
       this.tempPoint.set(arg1, arg2);
       this.noticeTransform.applyInverse(this.tempPoint, this.tempPoint);
@@ -6905,6 +7455,8 @@ var B1t = class {
     return result2;
   }
   hoveredTooltip() {
+    if (this.toolbarShown && this.toolbar?.hoveredTooltipView)
+      return D2(this.toolbar.hoveredTooltipView, this.toolbarTransform);
     let visibleView = this.visibleView,
       hoveredTooltipView = visibleView?.hoveredTooltipView;
     return visibleView && hoveredTooltipView

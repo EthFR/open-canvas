@@ -1,3 +1,5 @@
+import { CanvasAgents } from "../chat/CanvasAgents.jsx";
+import { useToolLayout } from "./tool-layout.js";
 import {
   $I,
   $wn,
@@ -6,6 +8,7 @@ import {
   CheckIcon,
   ChevronDownIcon,
   CodeXmlIcon,
+  ContextMenu,
   ContextMenuIcon,
   Ean,
   EllipsisIcon,
@@ -503,15 +506,19 @@ function ToolItem({ tool, active }) {
   );
 }
 
-function CurrentTool({ tool }) {
+function CurrentTool({ tool, layout }) {
   let sceneManager = useSceneManager(),
     icon = tool.icon;
   return (
     <MenuRadioItem
+      data-member={tool.type}
+      style={{ touchAction: "none", cursor: "grab" }}
+      onPointerDownCapture={event => layout.start(event, tool.type)}
       className={uar}
       value={tool.type}
       closeOnClick
       onClick={() => {
+        if (tool.pick) return tool.pick(tool.type);
         sceneManager.setActiveTool(tool.type, {
           userInitiated: true,
         });
@@ -525,7 +532,7 @@ function CurrentTool({ tool }) {
       {jsxRuntime.jsx(icon, {
         className: `size-4`,
       })}
-      <FormattedMessage {...tool.name} />
+      {tool.label ?? <FormattedMessage {...tool.name} />}
       {tool.shortcut != null && (
         <span className="ml-auto pl-4 text-xxs tracking-widest text-muted-foreground">
           {tool.shortcut}
@@ -590,57 +597,72 @@ function ImportTool({ action }) {
   }
 }
 
-function ToolGroup({ name, tools, actions, activeTool, isReadonly }) {
-  let intl = useIntl(),
-    [state, setState] = React.useState(tools[0].type),
-    value,
-    value2,
-    value3,
-    items = [],
-    items2 = [];
-  for (let value5 of tools)
-    (!isReadonly || value5.readonly) &&
-      ((value ??= value5),
-      value5.type === state && (value2 = value5),
-      value5.type === activeTool && (value3 = value5),
-      items.push(<CurrentTool tool={value5} key={value5.type} />));
-  if (!isReadonly)
-    for (let value5 of actions) items2.push(<ImportTool action={value5} key={`action-${value5}`} />);
-  value3 != null && value3.type !== state && setState(value3.type);
-  let value4 = value3 ?? value2 ?? value;
-  return value4 == null ? null : (
-    <div className="flex flex-col items-center">
-      <ToolIcon tool={value4} active={value3 != null} />
-      {items.length + items2.length > 1 && (
-        <MenuRoot>
-          <MenuTrigger
-            render={
-              <Button
-                variant="ghost"
-                size="icon"
-                aria-label={intl.formatMessage(name)}
-                className="w-7 h-3 data-[popup-open]:bg-accent data-[popup-open]:text-accent-foreground"
-                tabIndex={-1}
-              />
-            }
-          >
-            <ChevronDownIcon className="w-3 h-3 transform scale-75 text-zinc-800 dark:text-zinc-100" />
-          </MenuTrigger>
-          <MenuPortal>
-            <MenuPositioner className="z-50 outline-none" side="right" align="start" sideOffset={10}>
-              <MenuPopup
-                className="bg-popover text-popover-foreground min-w-[8rem] origin-[var(--transform-origin)] rounded-md border p-1 shadow-lg outline-none transition-[scale,opacity] data-[starting-style]:scale-95 data-[starting-style]:opacity-0 data-[ending-style]:scale-95 data-[ending-style]:opacity-0"
-                finalFocus={false}
-              >
-                <MenuRadioGroup value={value4.type}>{items}</MenuRadioGroup>
-                {items2}
-              </MenuPopup>
-            </MenuPositioner>
-          </MenuPortal>
-        </MenuRoot>
-      )}
-    </div>
-  );
+export function ToolRail({ mode, entries, activeTool, isReadonly, hidden }) {
+  const intl = useIntl();
+  const all = new Map();
+  const defaults = entries.map(entry => {
+    const tools = entry.tools ?? [entry.tool];
+    for (const tool of tools) all.set(tool.type, tool);
+    return entry.tools
+      ? { id: entry.id ?? entry.name.id, group: true, label: entry.label ?? intl.formatMessage(entry.name),
+          tools: tools.map(tool => tool.type) }
+      : { id: entry.tool.type, tools: [entry.tool.type] };
+  });
+  const layout = useToolLayout(mode, defaults, isReadonly || hidden);
+  const last = React.useRef(new Map());
+  return layout.slots.map(slot => {
+    const group = slot.group && defaults.find(item => item.id === slot.id);
+    const members = slot.tools.map(id => all.get(id)).filter(tool => !isReadonly || tool.readonly);
+    const active = members.find(tool => tool.type === activeTool);
+    if (active) last.current.set(slot.id, active.type);
+    const current = active ?? members.find(tool => tool.type === last.current.get(slot.id)) ?? members[0];
+    if (!current && isReadonly) return null;
+    const actions = group && !isReadonly ? entries.find(entry => entry.name?.id === group.id)?.actions ?? [] : [];
+    const expandable = group && (!isReadonly || members.length > 1);
+    const face = current?.pick
+      ? <ToolButton label={current.label} icon={current.icon} shortcut={current.shortcut}
+          active={!!active} onAction={() => current.pick(current.type)} />
+      : current && <ToolIcon tool={current} active={!!active} />;
+    return (
+      <div key={slot.id} data-rail={mode} data-slot={slot.id} data-group={slot.group || undefined}
+        className="flex flex-col items-center">
+        {current && <ContextMenu disabled={!!isReadonly} items={layout.actions(slot, current?.type)} finalFocus={false}>
+          <div data-tool={current.type} style={{ touchAction: "none" }}
+            onPointerDownCapture={e => layout.start(e, current.type)}>
+            {face}
+          </div>
+        </ContextMenu>}
+        {expandable && (
+          <MenuRoot modal={false} open={layout.open === slot.id}
+            onOpenChange={open => layout.setOpen(old => open ? slot.id : old === slot.id ? null : old)}>
+            <Tooltip side="right" content={current ? group.label + (mode === "vector" ? " tools" : "") : group.label + " · Drag a tool here"}>
+              <MenuTrigger render={
+                <Button variant="ghost" size="icon" aria-label={group.label + (mode === "vector" ? " tools" : "")}
+                  className={classNames("w-7 data-[popup-open]:bg-accent data-[popup-open]:text-accent-foreground",
+                    current ? "h-3" : "h-7")} tabIndex={-1} />
+              }>
+                {current ? <ChevronDownIcon className="w-3 h-3 transform scale-75 text-zinc-800 dark:text-zinc-100" />
+                  : <EllipsisIcon className="w-4 h-4" />}
+              </MenuTrigger>
+            </Tooltip>
+            <MenuPortal>
+              <MenuPositioner className="z-50 outline-none" side="right" align="start" sideOffset={10}>
+                <MenuPopup data-tool-menu={mode} data-slot={slot.id}
+                  className="bg-popover text-popover-foreground min-w-[8rem] origin-[var(--transform-origin)] rounded-md border p-1 shadow-lg outline-none transition-[scale,opacity] data-[starting-style]:scale-95 data-[starting-style]:opacity-0 data-[ending-style]:scale-95 data-[ending-style]:opacity-0"
+                  finalFocus={false}>
+                  <MenuRadioGroup value={current?.type ?? ""}>
+                    {members.map(tool => <CurrentTool tool={tool} layout={layout} key={tool.type} />)}
+                  </MenuRadioGroup>
+                  {actions.map(action => <ImportTool key={action} action={action} />)}
+                  {!current && <MenuItem className={uar} onClick={() => layout.reset()}>Reset toolbar</MenuItem>}
+                </MenuPopup>
+              </MenuPositioner>
+            </MenuPortal>
+          </MenuRoot>
+        )}
+      </div>
+    );
+  });
 }
 
 var Toolbar = ({
@@ -656,8 +678,7 @@ var Toolbar = ({
   let intl = useIntl(),
     sceneManager = useSceneManager(),
     result = $wn(),
-    result2 = intl.formatMessage(cC.label),
-    items = [];
+    result2 = intl.formatMessage(cC.label);
   const panelRef = React.useRef(null);
   const setPanel = React.useCallback(element => {
     panelRef.current = element;
@@ -674,29 +695,6 @@ var Toolbar = ({
     );
     return () => animation?.cancel();
   }, [editingSvg]);
-  for (let value of lar)
-    switch (value.kind) {
-      case 0:
-        (!isReadonly || value.tool.readonly) &&
-          items.push(
-            <ToolIcon tool={value.tool} active={result === value.tool.type} key={value.tool.type} />,
-          );
-        break;
-      case 1:
-        items.push(
-          <ToolGroup
-            name={value.name}
-            tools={value.tools}
-            actions={value.actions}
-            activeTool={result}
-            isReadonly={isReadonly}
-            key={value.name.id}
-          />,
-        );
-        break;
-      default:
-        throw Error(`Unknown toolbar entry: ${value}`);
-    }
   function handleAction(arg1) {
     arg1.target instanceof Node && arg1.currentTarget.contains(arg1.target) && arg1.preventDefault();
   }
@@ -730,7 +728,8 @@ var Toolbar = ({
         )}
       >
         <div style={{ display: editingSvg ? "none" : "contents" }}>
-        {items}
+        <ToolRail mode="canvas" entries={lar.filter(entry => entry.tool?.button !== 1)} activeTool={result} isReadonly={isReadonly} hidden={editingSvg} />
+        {lar.filter(entry => entry.tool?.button === 1).map(({tool}) => <ToolIcon key={tool.type} tool={tool} active={result === tool.type} />)}
         {!isReadonly && <ToolButton label="New vector" icon={FilePlusIcon}
           onAction={() => sceneManager.eventEmitter.emit("openSvgEditor")} />}
         <Tooltip
@@ -854,6 +853,7 @@ var Toolbar = ({
           `tools-panel relative flex flex-col gap-1 bg-island rounded-island island-shine p-1 shadow-island pointer-events-auto`,
         )}
       >
+        {!editingSvg && <CanvasAgents />}
         <CommandPaletteTrigger />
       </div>
       {appName === `Cursor` && cursorMCPShouldHaveConnected && !connectedAgents.includes(`cursorIDE`) ? (

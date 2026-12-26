@@ -1,3 +1,4 @@
+import { reviewContext, validContext, recordChanges, suggest } from "../chat/agent-review.js";
 import { vectorOperation } from "../canvas/vector-agent.js";
 import {
   Aw,
@@ -344,6 +345,7 @@ var Zkt = class {
     let result2 = (async () => {
       let options = {
         id: arg1,
+        review: reviewContext(this.sceneManager, arg2, arg1),
         block: this.sceneManager.scenegraph.beginUpdate(),
         document: this.sceneManager.documentManager.document,
         validator: new cet(this.sceneManager),
@@ -418,9 +420,13 @@ var Zkt = class {
             `The variants node '${value3.path}' has no variants. Insert at least one variant into it in the same call, or delete it.`,
           ),
             (value.failed = true));
+      if (!validContext(this.sceneManager, value.review) || this.sceneManager.scenegraph.isReadonly) {
+        value.failed = true;
+        value.errors.push("The editor session changed or is now read-only.");
+      }
       const batch = value.vectorBatch;
       const changed = batch && batch.shapes !== batch.source.shapes;
-      if (changed && (this.sceneManager.vectorDraft !== batch.source || !batch.source.ready() || !batch.shapes.length)) {
+      if ((changed || batch?.selected) && (this.sceneManager.vectorDraft !== batch.source || !batch.source.ready() || !batch.shapes.length)) {
         value.failed = true;
         value.errors.push("The vector is busy, empty or has changed. Read the drawing again before editing.");
       }
@@ -460,7 +466,10 @@ var Zkt = class {
           this.sceneManager.scenegraph.commitBlock(value.block, {
             undo: true,
           });
+          try { recordChanges(this.sceneManager, value); }
+          catch (error) { executeLogger.error("Unable to capture agent changes", error); }
           if (changed) batch.source.apply(batch.shapes, batch.index);
+          else if (batch?.selected) batch.source.select(batch.index);
           let result3 = this.collectStats(value);
           this.sceneManager.trackCreatedNodes(value.block.topLevelAddedNodes(), `agent`);
           return {
@@ -617,6 +626,9 @@ ${arg2}`;
         arg12.failed = true;
       },
       options = {
+        Adjust: {
+          handler: (call,...args)=>suggest(this.sceneManager,call,...args),
+        },
         I: {
           handler: this.handleInsert.bind(this),
           returnsId: true,
@@ -645,12 +657,17 @@ ${arg2}`;
           handler: this.handlePrint.bind(this),
         },
       };
+    const checkWrite = () => {
+      if (arg1.review.run.critique || !validContext(this.sceneManager, arg1.review) || this.sceneManager.scenegraph.isReadonly)
+        throw Error("This run cannot edit the current canvas.");
+    };
     for (let [value, { handler: value2, returnsId: value3 }] of Object.entries(options))
       context
         .newFunction(`__batchDesign${value}`, (arg12, ...value4) => {
           arg1.opCount++;
           let result = Date.now();
           try {
+            if (value !== "P") checkWrite();
             let result2 = value2(arg1, ...value4.map((item) => context.dump(item)));
             this.sceneManager.scenegraph.components.resolveVariantInstances(arg1.block);
             return value3 ? context.newString(result2) : context.undefined;
@@ -667,6 +684,7 @@ ${arg2}`;
         arg1.opCount++;
         let result = Date.now();
         try {
+          checkWrite();
           let value = await this.handleGenerateImage(
             arg1,
             context.dump(arg2),
@@ -701,6 +719,7 @@ ${arg2}`;
         arg1.opCount++;
         let result = Date.now();
         try {
+          checkWrite();
           await this.handleExport(
             arg1,
             context.dump(arg2),
@@ -735,6 +754,7 @@ ${arg2}`;
         arg1.opCount++;
         let result = Date.now();
         try {
+          checkWrite();
           await this.handleWriteAsset(arg1, context.dump(arg2), context.dump(arg3));
         } catch (error) {
           handleAction(arg1, context.getString(arg12), error);
@@ -749,6 +769,7 @@ ${arg2}`;
         arg1.opCount++;
         let result = Date.now();
         try {
+          checkWrite();
           await this.handleEditAsset(arg1, context.dump(arg2), context.dump(arg3));
         } catch (error) {
           handleAction(arg1, context.getString(arg12), error);
@@ -812,6 +833,7 @@ ${arg2}`;
       .newFunction("__batchDesignVector", (stack, ...args) => {
         try {
           arg1.opCount++;
+          if (context.dump(args[0]) !== "read") checkWrite();
           const result = vectorOperation(this.sceneManager, arg1, ...args.map(arg => context.dump(arg)));
           return context.newString(JSON.stringify(result));
         } catch (error) {
@@ -1938,6 +1960,9 @@ function aAt(arg1) {
   globalThis.SetVariables = function (variables, replace) { return __batchDesignV(new Error().stack, variables, replace); };
   globalThis.Pages = function () { return JSON.parse(__batchDesignPages()); };
   globalThis.Selection = function () { return JSON.parse(__batchDesignSelection()); };
+  globalThis.SuggestControl = (id,field,label,min,max) => __batchDesignAdjust(new Error().stack,id,field,label,min,max);
+  globalThis.VectorExport = id => JSON.parse(__batchDesignVector(new Error().stack, "export", id));
+  globalThis.VectorRestore = (id, version) => JSON.parse(__batchDesignVector(new Error().stack,"restore",id,version));
   globalThis.VectorRead = () => JSON.parse(__batchDesignVector(new Error().stack, "read"));
   globalThis.VectorAdd = (id, type, attrs) => JSON.parse(__batchDesignVector(new Error().stack, "add", id, type, attrs));
   globalThis.VectorUpdate = (id, index, attrs) => JSON.parse(__batchDesignVector(new Error().stack, "update", id, index, attrs));

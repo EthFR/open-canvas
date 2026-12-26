@@ -1,3 +1,4 @@
+import { beginRun } from "../chat/agent-review.js";
 import { vectorInstructions } from "../canvas/vector-agent.js";
 import {
   A9,
@@ -1205,6 +1206,8 @@ var aTt = class extends Qe.default {
         let result2 = gn(value7);
         result2 != null && ((arg1.tempFilePaths ??= []), arg1.tempFilePaths.push(result2));
       }
+    this.sceneManager?.eventEmitter.emit("promptSent");
+    beginRun(this.sceneManager, arg2, String(arg3));
     arg1.isRunning = true;
     arg1.lastUpdatedAt = Date.now();
     this.runStats.set(arg2, {

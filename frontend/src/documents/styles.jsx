@@ -1,3 +1,4 @@
+import { rememberProperties } from "../chat/agent-review.js";
 import { ownEngineEnabled } from "../app/engine-mode.js";
 const ownScene = require("../../../engine/own/scene.mjs");
 import {
@@ -3842,6 +3843,7 @@ var C8t = class {
           arg1,
         ),
       );
+      rememberProperties(arg5.at(-1), options);
     }
     let result = [...arg3, ...arg4].filter(
       (item) => !(item in arg2) || arg1.properties[item] === arg2[item],

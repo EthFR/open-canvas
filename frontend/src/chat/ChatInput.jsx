@@ -1717,6 +1717,7 @@ var ChatComposer = (0, React.forwardRef)(function (
     ref,
     () => ({
       attachFiles: (arg1) => ref20.current(arg1),
+      attachSelection: () => callback5("nodes"),
       focus: () => ref3.current?.commands.focus(),
       focusNow: () => ref3.current?.view.focus(),
       blur: () => ref3.current?.commands.blur(),
@@ -1735,7 +1736,7 @@ var ChatComposer = (0, React.forwardRef)(function (
         ref17.current();
       },
     }),
-    [callback7, callback6, parallelAgentMultiplier, value4, value6],
+    [callback7, callback6, callback5, parallelAgentMultiplier, value4, value6],
   );
   let callback9 = React.useCallback(
     (arg1) => {

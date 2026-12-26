@@ -74,9 +74,10 @@ function Tooltip({
   disabled: o,
   className: s,
   arrowClassName: c,
+  triggerProps: tp,
   children: l
 }) {
-  return e == null || e === `` ? l : <TooltipRoot disabled={o} disableHoverablePopup><TooltipTrigger delay={a} render={l} onFocus={e => {
+  return e == null || e === `` ? l : <TooltipRoot disabled={o} disableHoverablePopup><TooltipTrigger delay={a} render={l} {...tp} onFocus={e => {
       e.preventBaseUIHandler();
     }} /><TooltipPortal><TooltipPositioner className="z-50" positionMethod="fixed" side={n} align={r} sideOffset={i} collisionBoundary={kNt} collisionPadding={8}><TooltipPopup className={classNames(ENt, t != null && `flex items-center gap-2.5`, s)}>{e}{t != null && <span className={ONt}>{sk(t)}</span>}<TooltipArrow className={classNames(DNt, c)} /></TooltipPopup></TooltipPositioner></TooltipPortal></TooltipRoot>;
 }

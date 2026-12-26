@@ -1,3 +1,4 @@
+import { PropertyButton as PromptAction, useSceneManager as usePromptManager } from "../runtime.js";
 import {
   $Dn,
   $On,
@@ -205,6 +206,7 @@ function InspectorSection({ section }) {
 }
 
 function InspectorHeader({ className, isCollapsed = false, setIsCollapsed, onToggleBrowserView }) {
+  const promptManager = usePromptManager();
   let result = IH(),
     result2 = $wn(),
     result3 = eTn(),

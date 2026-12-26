@@ -108,7 +108,7 @@ function elementHtml(node, origin, cssOut) {
 
 // Returns a full HTML document for the active page. Each top level frame is a
 // page; an element with metadata.goto="Page name" switches to that page on click.
-export function buildPagesHtml(manager) {
+export function buildPagesHtml(manager, startFrame) {
   const activePage = manager?.activePage;
   if (!activePage) {
     return `<!doctype html><html><body style="margin:0;background:#111;color:#eee;font:14px system-ui,sans-serif;padding:24px">No page is open.</body></html>`;
@@ -208,7 +208,7 @@ ${PAGE_CLASSES_CSS}`;
     var current = document.querySelector(".oc-page.oc-active");
     if (current) show(current.dataset.page);
   });
-  show(pages.length ? pages[0].dataset.page : "");
+  show(pages.length ? pages[${Math.max(0, pages.findIndex(page => page.node === startFrame))}].dataset.page : "");
 })();`;
   return `<!doctype html>
 <html>

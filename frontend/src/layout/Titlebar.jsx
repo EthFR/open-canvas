@@ -6,6 +6,7 @@ import {
   DownloadIcon,
   FolderPlusIcon,
   FormattedMessage,
+  GitHubBadge,
   GlobeIcon,
   IpcSingleton,
   Logger,
@@ -428,6 +429,7 @@ function Titlebar({
             className={`[&_img]:h-[15px] mr-[9px] @max-[500px]/titlebar:[&_img]:w-3.5 @max-[500px]/titlebar:[&_img]:object-cover @max-[500px]/titlebar:[&_img]:object-left`}
             atIslandEdge
           />
+          <GitHubBadge className="mr-[9px] @max-[500px]/titlebar:hidden" />
           {platform.isElectron && <SetWorkspaceButton />}
           {navigationControls && (
             <div className="relative z-10 flex shrink-0 items-center gap-1">{navigationControls}</div>

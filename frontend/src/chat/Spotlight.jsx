@@ -1,3 +1,4 @@
+import { useCanvasPrompt } from "./canvas-composer.jsx";
 import {
   AgentActivityIcon,
   AgentEntry,
@@ -283,6 +284,7 @@ function FloatingComposer({
         bottomOffset: 2 + (!(value16 && value17) && result3 ? 42 : 0),
       },
     );
+  const promptAnchor = useCanvasPrompt(optionalSceneManager, panelRef, value, inputProps?.activeConversationId, fullscreen);
   React.useLayoutEffect(() => {
     if (!value16) {
       ref2.current = void 0;
@@ -541,6 +543,7 @@ function FloatingComposer({
                   bottom: `calc(50% + ${value37}px - clamp(74px, 16vh, 112px) / 2)`,
                 }),
                 ...((value10 || value13) && Clr),
+                ...promptAnchor,
               }
         }
         className={classNames(

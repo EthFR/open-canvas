@@ -11,10 +11,13 @@ import {
   PropertyRow,
   PropertySelect,
   React,
+  SceneGraph,
+  T6,
   ToolbarChoice,
   Tooltip,
   VirtualGrid,
   d3,
+  lb,
   qEn,
   rw,
   uW,
@@ -272,12 +275,131 @@ function IconSection() {
   );
 }
 
+function addIconToElement(sceneManager, node, family, iconName) {
+  if (!node || node.destroyed || sceneManager.scenegraph.isReadonly) return;
+  let bounds = node.localBounds(),
+    size = 24,
+    width = bounds?.width ?? 0,
+    height = bounds?.height ?? 0,
+    x = (width - size) / 2,
+    y = (height - size) / 2,
+    parent = node;
+  if (node.type !== `frame`) {
+    parent = node.parent ?? sceneManager.activePage;
+    x += node.properties.resolved.x ?? 0;
+    y += node.properties.resolved.y ?? 0;
+  }
+  let update = sceneManager.scenegraph.beginUpdate();
+  if (!update) return;
+  let icon = sceneManager.scenegraph.createAndInsertNode(
+    update,
+    SceneGraph.createUniqueID(),
+    `icon`,
+    lb(`icon`, {
+      x,
+      y,
+      width: size,
+      height: size,
+      iconFontName: iconName,
+      iconFontFamily: family,
+      fills: [
+        {
+          type: T6.Color,
+          enabled: true,
+          color: `#18181b`,
+        },
+      ],
+    }),
+    parent,
+  );
+  sceneManager.trackCreatedNodes([icon], `inspector`);
+  sceneManager.scenegraph.commitBlock(update, {
+    undo: true,
+  });
+  sceneManager.selectionManager.selectNode(icon);
+}
+function useCanGiveElementIcon() {
+  let sceneManager = useSceneManager(),
+    [state, setState] = React.useState(false);
+  React.useEffect(() => {
+    let handleAction = () => {
+      let node = sceneManager.selectionManager.getSingleSelectedNode();
+      setState(
+        !!node &&
+          node.type !== `page` &&
+          node.type !== `variants` &&
+          !sceneManager.scenegraph.isReadonly,
+      );
+    };
+    sceneManager.eventEmitter.on(`selectionChangeDebounced`, handleAction);
+    handleAction();
+    return () => {
+      sceneManager.eventEmitter.off(`selectionChangeDebounced`, handleAction);
+    };
+  }, [sceneManager]);
+  return state;
+}
+function ElementIconSection() {
+  let intl = useIntl(),
+    sceneManager = useSceneManager(),
+    [family, setFamily] = React.useState(`lucide`);
+  return (
+    <PropertyGroup>
+      <PropertyRow
+        title={intl.formatMessage({
+          id: `properties.icon.title`,
+          defaultMessage: `Icon`,
+        })}
+      />
+      <Popover>
+        <PropertyLabel>
+          {intl.formatMessage({
+            id: `properties.icon.selectIcon`,
+            defaultMessage: `Select icon...`,
+          })}
+        </PropertyLabel>
+        <PropertyPopover className="w-auto p-0" side="right">
+          <IconPicker
+            manager={sceneManager}
+            family={family}
+            onClick={(iconName) =>
+              addIconToElement(
+                sceneManager,
+                sceneManager.selectionManager.getSingleSelectedNode(),
+                family,
+                iconName,
+              )
+            }
+            selectedIconName=""
+          />
+        </PropertyPopover>
+      </Popover>
+      <PropertySelect
+        placeholder={intl.formatMessage({
+          id: `properties.icon.font`,
+          defaultMessage: `Font`,
+          description: `Icon font family`,
+        })}
+        value={family}
+        options={ePn}
+        onChange={setFamily}
+      />
+    </PropertyGroup>
+  );
+}
+function IconSectionPanel() {
+  let sceneManager = useSceneManager(),
+    node = sceneManager.selectionManager.getSingleSelectedNode();
+  return node?.type === `icon` ? <IconSection /> : <ElementIconSection />;
+}
 var nPn = {
   name: `Icon`,
   useAvailable() {
-    return zH(J.iconFontName);
+    let iconSupported = zH(J.iconFontName),
+      canGiveElementIcon = useCanGiveElementIcon();
+    return iconSupported || canGiveElementIcon;
   },
-  Panel: IconSection,
+  Panel: IconSectionPanel,
 };
 var rPn = [
   [`top-left`, `top-center`, `top-right`],
