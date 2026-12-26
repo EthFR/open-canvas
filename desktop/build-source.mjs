@@ -71,11 +71,16 @@ await rcedit(exe, {
 });
 
 // 4. Pack the app into app.asar. Programs and native modules stay outside the
-// archive because Windows cannot run them from inside it.
+// archive because Windows cannot run them from inside it. The agent skill
+// files stay outside too: the app reads them from app.asar.unpacked/out/skills.
 await asar.createPackageWithOptions(app, join(resources, "app.asar"), {
   unpack: "{**/*.exe,**/*.dll,**/*.node,**/*.cmd,**/*.bat}",
+  unpackDir: join("out", "skills"),
 });
 await mkdir(resources, { recursive: true });
+if (!existsSync(join(resources, "app.asar.unpacked/out/skills/pen-dev/SKILL.md"))) {
+  throw new Error("The pen-dev skill files are not unpacked. Check backend/desktop/skills.");
+}
 await rm(app, { recursive: true, force: true });
 console.log(`Staged ${relative(root, packaged)} from source`);
 
