@@ -1,6 +1,9 @@
 import { ToolButton } from "../layout/Toolbar.jsx";
 import {
   React,
+  Button,
+  ScanIcon,
+  PropertySelect,
   ColorInput,
   PropertyInput,
   PropertyButton,
@@ -30,6 +33,7 @@ import {
   SendToBackIcon,
   PlusIcon,
   SunMoonIcon,
+  LinkIcon,
 } from "../runtime.js";
 import css from "./SvgEditor.css";
 import { useSvgCamera } from "./svg-camera.js";
@@ -142,6 +146,7 @@ export function SvgEditor({
   const [tool, choose] = React.useState(shapes.length ? "select" : "path");
   const [snap, setSnap] = React.useState(false);
   const [contrast, setContrast] = React.useState(false);
+  const [ratio, setRatio] = React.useState(false);
   const dark = (draft.manager.colorScheme === "dark") !== contrast;
   const [box, setBox] = React.useState(null);
   const [saving, setSaving] = React.useState(false);
@@ -215,7 +220,9 @@ export function SvgEditor({
     commit(shapes.map((item, i) => (i === index ? shape : item)), index, undefined, label);
   }
   function patch(attrs) {
-    replace({ ...selected, attrs: { ...selected.attrs, ...attrs } }, "Change appearance");
+    const next = { ...selected.attrs, ...attrs };
+    for (const [key, value] of Object.entries(attrs)) if (value === undefined) delete next[key];
+    replace({ ...selected, attrs: next }, "Change appearance");
   }
   function arrange(target) {
     const next = shapes.filter((_, i) => i !== index);
@@ -369,7 +376,7 @@ export function SvgEditor({
   function numeric(label, value, change, min, max, disabled = false, suffix) {
     return (
       <PropertyInput
-        letter={label || undefined}
+        letter={suffix ? undefined : label || undefined}
         aria-label={label}
         suffix={suffix}
         value={number(value)}
@@ -383,33 +390,32 @@ export function SvgEditor({
       />
     );
   }
-  function slider(label, value, change, min, max, format) {
-    const shown = clamp(value, min, max);
+  function action(title, Icon, click, disabled = false, active = false) {
     return (
-      <div className="svg-field">
-        <div className="svg-field-head">
-          <span>{label}</span>
-          <span>{format(shown)}</span>
-        </div>
-        <input
-          type="range"
-          className="svg-slider"
-          aria-label={label}
-          min={min}
-          max={max}
-          step={1}
-          value={Math.round(shown)}
-          disabled={saving}
-          onChange={(event) => change(Number(event.target.value))}
-        />
-      </div>
+      <Button
+        variant="ghost"
+        size="icon"
+        className="svg-icon-action"
+        title={title}
+        aria-label={title}
+        aria-pressed={active || undefined}
+        onClick={click}
+        disabled={disabled}
+      >
+        <Icon className="size-3.5" />
+      </Button>
     );
   }
-  function action(title, Icon, click, disabled = false) {
+  function choice(label, value, options, change) {
     return (
-      <PropertyButton className="w-6 px-0" title={title} aria-label={title} onClick={click} disabled={disabled}>
-        <Icon className="size-3.5" />
-      </PropertyButton>
+      <FieldLabel label={label}>
+        <PropertySelect
+          aria-label={label}
+          value={value}
+          options={options.map(([value, label]) => ({ value, label }))}
+          onChange={change}
+        />
+      </FieldLabel>
     );
   }
   function paint(key, label) {
@@ -430,6 +436,16 @@ export function SvgEditor({
     );
   }
   const attrs = selected?.attrs;
+  const strokeWidth = Number(attrs?.strokeWidth ?? 1) || 1;
+  const dash = attrs?.strokeDasharray
+    ? String(attrs.strokeDasharray).trim().split(/[ ,]+/).map(Number)
+    : null;
+  const strokeStyle = !dash ? "solid" : dash[0] <= strokeWidth ? "dotted" : "dashed";
+  function changeStrokeStyle(style) {
+    if (style === "solid") patch({ strokeDasharray: undefined });
+    else if (style === "dashed") patch({ strokeDasharray: round(strokeWidth * 4) + " " + round(strokeWidth * 2) });
+    else patch({ strokeDasharray: "0 " + round(strokeWidth * 2), strokeLinecap: "round" });
+  }
   const handleSize = 8 / zoom;
   return (
     <div
@@ -580,20 +596,18 @@ export function SvgEditor({
                 </div>
               </div>
               <div className="svg-actions">
-                <PropertyButton onClick={fit} aria-label="Fit">Fit</PropertyButton>
-                <PropertyButton disabled={saving} onClick={onCancel}>Cancel</PropertyButton>
+                <div className="svg-inline">
+                  {action("Fit", ScanIcon, fit)}
+                  {action("Landscape preset", ImagePlusIcon, onLandscape, saving)}
+                  {onOpenAgent && action("Ask agent", SparklesIcon, () => onOpenAgent())}
+                </div>
+                <Button size="sm" variant="ghost" className="svg-cancel" disabled={saving} onClick={onCancel}>
+                  Cancel
+                </Button>
                 <PropertyButton variant={1} disabled={!shapes.length || saving} onClick={save}>
                   {saving ? "Saving…" : "Done"}
                 </PropertyButton>
               </div>
-              <PropertyButton onClick={onLandscape} disabled={saving} title="Create a 64 × 64 landscape with five editable layers">
-                <ImagePlusIcon className="size-3.5" /> Landscape preset
-              </PropertyButton>
-              {onOpenAgent && (
-                <PropertyButton onClick={() => onOpenAgent()} title="Open chat with this drawing in context">
-                  <SparklesIcon className="size-3.5" /> Ask agent
-                </PropertyButton>
-              )}
               <ToggleGroup>
                 <ToolbarToggle tooltip="Properties" active={!historyOpen} onClick={() => showHistory(false)}>
                   Properties
@@ -635,6 +649,13 @@ export function SvgEditor({
                 <PropertyGroup>
                   <PropertyRow title="Transform">
                     <div className="svg-inline">
+                      {action(
+                        ratio ? "Unlock aspect ratio" : "Lock aspect ratio",
+                        LinkIcon,
+                        () => setRatio(!ratio),
+                        false,
+                        ratio,
+                      )}
                       {action("Duplicate", CopyIcon, duplicate)}
                       {action("Delete", TrashIcon, remove)}
                     </div>
@@ -645,7 +666,15 @@ export function SvgEditor({
                     {numeric(
                       "W",
                       box.width,
-                      (v) => replace(resized(selected, box, v, box.height)),
+                      (v) =>
+                        replace(
+                          resized(
+                            selected,
+                            box,
+                            v,
+                            ratio && box.width ? (box.height * v) / box.width : box.height,
+                          ),
+                        ),
                       0.001,
                       undefined,
                       !box.width,
@@ -653,7 +682,15 @@ export function SvgEditor({
                     {numeric(
                       "H",
                       box.height,
-                      (v) => replace(resized(selected, box, box.width, v)),
+                      (v) =>
+                        replace(
+                          resized(
+                            selected,
+                            box,
+                            ratio && box.height ? (box.width * v) / box.height : box.width,
+                            v,
+                          ),
+                        ),
                       0.001,
                       undefined,
                       !box.height,
@@ -664,46 +701,50 @@ export function SvgEditor({
                   <PropertyRow title="Appearance" />
                   {paint("fill", "Fill")}
                   {paint("stroke", "Stroke")}
-                  {attrs.stroke !== "none" && (
-                    <FieldLabel label="Weight">
-                      {numeric(
-                        "Weight",
-                        Number(attrs.strokeWidth ?? 1),
-                        (v) => patch({ strokeWidth: v }),
-                        0,
-                        undefined,
-                        false,
-                        "px",
+                  {attrs.stroke && attrs.stroke !== "none" && (
+                    <React.Fragment>
+                      <FieldLabel label="Weight">
+                        {numeric(
+                          "Weight",
+                          Number(attrs.strokeWidth ?? 1),
+                          (v) => patch({ strokeWidth: v }),
+                          0,
+                          undefined,
+                          false,
+                          "px",
+                        )}
+                      </FieldLabel>
+                      {choice(
+                        "Cap",
+                        attrs.strokeLinecap ?? "butt",
+                        [["butt", "Flat"], ["round", "Round"], ["square", "Square"]],
+                        (v) => patch({ strokeLinecap: v }),
                       )}
-                    </FieldLabel>
+                      {choice(
+                        "Join",
+                        attrs.strokeLinejoin ?? "miter",
+                        [["miter", "Miter"], ["round", "Round"], ["bevel", "Bevel"]],
+                        (v) => patch({ strokeLinejoin: v }),
+                      )}
+                      {choice(
+                        "Line",
+                        strokeStyle,
+                        [["solid", "Solid"], ["dashed", "Dashed"], ["dotted", "Dotted"]],
+                        changeStrokeStyle,
+                      )}
+                    </React.Fragment>
                   )}
-                  {slider(
-                    "Opacity",
-                    Number(attrs.opacity ?? 1) * 100,
-                    (v) => patch({ opacity: v / 100 }),
-                    0,
-                    100,
-                    (v) => Math.round(v) + "%",
-                  )}
-                  {selected.type === "path" && (
-                    <div className="svg-field">
-                      <div className="svg-field-head"><span>Fill rule</span></div>
-                      <ToggleGroup>
-                        <ToolbarToggle
-                          active={attrs.fillRule !== "evenodd"}
-                          onClick={() => patch({ fillRule: "nonzero" })}
-                        >
-                          Nonzero
-                        </ToolbarToggle>
-                        <ToolbarToggle
-                          active={attrs.fillRule === "evenodd"}
-                          onClick={() => patch({ fillRule: "evenodd" })}
-                        >
-                          Even-odd
-                        </ToolbarToggle>
-                      </ToggleGroup>
-                    </div>
-                  )}
+                  <FieldLabel label="Opacity">
+                    {numeric("Opacity", Number(attrs.opacity ?? 1) * 100,
+                      (v) => patch({ opacity: v / 100 }), 0, 100, false, "%")}
+                  </FieldLabel>
+                  {selected.type === "path" &&
+                    choice(
+                      "Fill rule",
+                      attrs.fillRule === "evenodd" ? "evenodd" : "nonzero",
+                      [["nonzero", "Nonzero"], ["evenodd", "Even-odd"]],
+                      (v) => patch({ fillRule: v }),
+                    )}
                 </PropertyGroup>
               </React.Fragment>
             )}
@@ -719,7 +760,7 @@ export function SvgEditor({
                   )}
                 </div>
               </PropertyRow>
-              {!shapes.length && <p className="svg-empty">Drag on the dotted canvas to draw your first shape.</p>}
+
               {shapes
                 .map(({ type, attrs: shapeAttrs }, i) => {
                   const [, label, , Icon] = tools.find(([id]) => type === id);
@@ -733,7 +774,7 @@ export function SvgEditor({
                     <PropertyButton
                       key={i}
                       className="svg-layer"
-                      variant={i === index ? 1 : 0}
+                      variant={0}
                       onClick={() => {
                         select(i);
                         choose("select");
@@ -747,7 +788,7 @@ export function SvgEditor({
                       <span
                         className="svg-swatch"
                         style={{ background: color || "transparent" }}
-                        title={color ? "Fill " + color : "No fill"}
+                        title={color ? color : "No fill"}
                       />
                     </PropertyButton>
                   );
