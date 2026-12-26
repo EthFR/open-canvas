@@ -5,6 +5,7 @@ import {
   CheckIcon,
   ChevronRightIcon,
   CloudIcon,
+  CopyIcon,
   Di,
   FolderPlusIcon,
   GiftIcon,
@@ -29,6 +30,7 @@ import {
   MenuSeparator,
   MenuTrigger,
   MessageCircleIcon,
+  MinusIcon,
   PanelLeftIcon,
   PenLogo,
   PlayIcon,
@@ -40,6 +42,7 @@ import {
   SettingsIcon,
   ShareIcon,
   Si,
+  SquareIcon,
   SquareDashedMousePointerIcon,
   SubmenuRoot,
   SubmenuTrigger,
@@ -505,15 +508,18 @@ function DesktopTabBar({ state, browserLogo, browserActions }) {
               </MenuRoot>
             )}
           </div>
-          {browserActions ?? (
-            <div className="flex min-w-max justify-end @max-[500px]/titlebar:w-[55px] @max-[500px]/titlebar:min-w-0 @max-[500px]/titlebar:justify-start @max-[500px]/titlebar:overflow-x-auto @max-[500px]/titlebar:[scrollbar-width:none]">
-              {value2 ? (
-                <TabActions state={state.titlebar} />
-              ) : (
-                state.titlebar && <AddToIdeButton state={state.titlebar} tabId={state.activeTabId} />
-              )}
-            </div>
-          )}
+          <div className="flex min-w-0 items-center justify-end">
+            {browserActions ?? (
+              <div className="flex min-w-max justify-end @max-[500px]/titlebar:w-[55px] @max-[500px]/titlebar:min-w-0 @max-[500px]/titlebar:justify-start @max-[500px]/titlebar:overflow-x-auto @max-[500px]/titlebar:[scrollbar-width:none]">
+                {value2 ? (
+                  <TabActions state={state.titlebar} />
+                ) : (
+                  state.titlebar && <AddToIdeButton state={state.titlebar} tabId={state.activeTabId} />
+                )}
+              </div>
+            )}
+            {platform.isElectronWindows && <WindowControls maximized={state.isMaximized} />}
+          </div>
         </div>
       </div>
       {value5 && <TabBarCover cover={value4} />}
@@ -837,6 +843,53 @@ function TabActions({ state }) {
       )}
     </div>
   ) : null;
+}
+
+function WindowControls({ maximized }) {
+  let iPC = IpcSingleton.getIPC(),
+    buttonClass = `grid size-7 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors`;
+  return (
+    <div
+      data-window-controls
+      className={classNames(ak, `no-drag ml-1 flex shrink-0 items-center gap-px px-1`)}
+      style={{
+        height: 40,
+        marginTop: -2,
+      }}
+    >
+      <button
+        type="button"
+        aria-label="Minimize"
+        title="Minimize"
+        className={classNames(buttonClass, `hover:bg-foreground/10 hover:text-foreground`)}
+        onClick={() => iPC.notify(`window:minimize`)}
+      >
+        <MinusIcon className="size-3.5" />
+      </button>
+      <button
+        type="button"
+        aria-label={maximized ? `Restore` : `Maximize`}
+        title={maximized ? `Restore` : `Maximize`}
+        className={classNames(buttonClass, `hover:bg-foreground/10 hover:text-foreground`)}
+        onClick={() => iPC.notify(`window:toggle-maximize`)}
+      >
+        {maximized ? (
+          <CopyIcon className="size-3 -scale-x-100" />
+        ) : (
+          <SquareIcon className="size-3" />
+        )}
+      </button>
+      <button
+        type="button"
+        aria-label="Close"
+        title="Close"
+        className={classNames(buttonClass, `hover:bg-red-500 hover:text-white`)}
+        onClick={() => iPC.notify(`window:close`)}
+      >
+        <XIcon className="size-3.5" />
+      </button>
+    </div>
+  );
 }
 
 function TabBarMenu({ state, ...rest }) {

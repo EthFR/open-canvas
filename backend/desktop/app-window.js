@@ -867,6 +867,7 @@ class AppWindow {
             tabs: this.tabs.map((tab) => this.tabInfo(tab)),
             activeTabId: (_a = this.active) === null || _a === void 0 ? void 0 : _a.id,
             isFullscreen: this.window.isFullScreen(),
+            isMaximized: this.window.isMaximized(),
             isPopout: this.isPopout(),
             titlebar: this.active ? (_b = this.active.loaded) === null || _b === void 0 ? void 0 : _b.titlebar : this.homeTitlebar,
             workspace: this.tabBarWorkspace(),
@@ -1186,7 +1187,7 @@ class AppWindow {
             show: false,
             title: "OpenCanvas",
             autoHideMenuBar: process.platform === "linux",
-            frame: !constants_1.IS_MAC,
+            frame: !constants_1.IS_MAC && process.platform !== "win32",
             backgroundColor: (0, config_1.getWindowBackgroundColor)(electron_1.nativeTheme.shouldUseDarkColors),
             webPreferences: {
                 nodeIntegration: false,
@@ -1252,6 +1253,8 @@ class AppWindow {
         window.on("restore", () => this.updateShown());
         window.on("enter-full-screen", () => this.onFullscreenChanged(true));
         window.on("leave-full-screen", () => this.onFullscreenChanged(false));
+        window.on("maximize", () => this.pushState());
+        window.on("unmaximize", () => this.pushState());
         window.on("close", (event) => {
             if ((0, quit_state_1.isQuitApproved)()) {
                 return;
@@ -1368,6 +1371,27 @@ class AppWindow {
             }
         });
         ipc.on("tabs:focus", () => this.focusActive());
+        ipc.on("window:minimize", () => {
+            if (!this.window.isDestroyed()) {
+                this.window.minimize();
+            }
+        });
+        ipc.on("window:toggle-maximize", () => {
+            if (this.window.isDestroyed() || this.window.isFullScreen()) {
+                return;
+            }
+            if (this.window.isMaximized()) {
+                this.window.unmaximize();
+            }
+            else {
+                this.window.maximize();
+            }
+        });
+        ipc.on("window:close", () => {
+            if (!this.window.isDestroyed()) {
+                this.window.close();
+            }
+        });
         ipc.on("tabs:dismiss-dialog", () => {
             var _a, _b;
             var _c;
