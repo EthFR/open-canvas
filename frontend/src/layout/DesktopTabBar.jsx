@@ -57,7 +57,6 @@ import {
   classNames,
   jsxRuntime,
   la,
-  mF,
   platform,
   qP,
   qxr,
@@ -69,10 +68,9 @@ import {
   zxr,
 } from "../runtime.js";
 
-function SetWorkspaceButton() {
+function SetWorkspaceButton({ workspace }) {
   let intl = useIntl(),
-    workspace = mF(),
-    folder = workspace.folder,
+    folder = workspace?.folder,
     name = folder ? folder.split(/[\\/]/).filter(Boolean).pop() ?? folder : void 0,
     label = name ?? intl.formatMessage({
       id: `titlebar.workspace.setButton`,
@@ -102,7 +100,7 @@ function SetWorkspaceButton() {
             : `bg-blue-500 text-white hover:bg-blue-600`,
         )}
         onClick={() =>
-          IpcSingleton.getIPC().notify(`change-workspace-folder`, {
+          IpcSingleton.getIPC().notify(`tabs:change-workspace-folder`, {
             kind: Di.Choose,
           })
         }
@@ -344,7 +342,7 @@ function DesktopTabBar({ state, browserLogo, browserActions }) {
               >
                 <PenLogo className={`[&_img]:h-[26px] @max-[900px]/titlebar:[&_img]:h-[22px]`} />
               </button>
-              {platform.isElectron && <SetWorkspaceButton />}
+              {platform.isElectron && <SetWorkspaceButton workspace={state.workspace} />}
             </div>
           )}
           <div

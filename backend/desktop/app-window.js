@@ -869,7 +869,21 @@ class AppWindow {
             isFullscreen: this.window.isFullScreen(),
             isPopout: this.isPopout(),
             titlebar: this.active ? (_b = this.active.loaded) === null || _b === void 0 ? void 0 : _b.titlebar : this.homeTitlebar,
+            workspace: this.tabBarWorkspace(),
         };
+    }
+    // The tab bar shows the active document's workspace. Home has none, so it
+    // shows the folder the next chat starts in.
+    tabBarWorkspace() {
+        var _a;
+        const device = (_a = this.getActiveTab()) === null || _a === void 0 ? void 0 : _a.device;
+        if (device) {
+            return device.getAgentWorkspace();
+        }
+        const folder = config_1.desktopConfig.get("lastWorkspaceFolder");
+        return folder == null
+            ? { folder: undefined, chosen: false, cwd: "", key: "home" }
+            : { folder, chosen: true, cwd: folder, key: "home" };
     }
     getPresenceInfo() {
         var _a;

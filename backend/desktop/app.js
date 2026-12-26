@@ -1322,6 +1322,53 @@ class PenApp {
     addTabBarPage(window) {
         const removeTabBarPage = this.ipcDeviceManager.addAppPage(window.getTabBarIPC(), this.appHost);
         window.getWindow().once("closed", removeTabBarPage);
+        window.getTabBarIPC().on("tabs:change-workspace-folder", (change) => {
+            void this.changeWorkspaceFolderFromTabBar(window, change).catch((e) => {
+                logger_1.logger.error("Failed to change the workspace folder from the tab bar", e);
+            });
+        });
+    }
+    async changeWorkspaceFolderFromTabBar(window, change) {
+        var _a, _b;
+        const device = (_a = window.getActiveTab()) === null || _a === void 0 ? void 0 : _a.device;
+        let folder;
+        switch (change.kind) {
+            case shared_1.WorkspaceFolderChangeKind.Choose: {
+                const result = await (0, file_dialog_1.showOpenDialog)(window.getWindow(), {
+                    title: (0, i18n_1.getIntl)().formatMessage({
+                        id: "desktop.fileDialog.selectWorkspaceFolder",
+                        defaultMessage: "Select Workspace Folder",
+                    }),
+                    properties: ["openDirectory"],
+                    defaultPath: device != null
+                        ? device.getAgentWorkspace().folder
+                        : config_1.desktopConfig.get("lastWorkspaceFolder"),
+                });
+                if (result.canceled || result.filePaths.length === 0) {
+                    return;
+                }
+                folder = result.filePaths[0];
+                break;
+            }
+            case shared_1.WorkspaceFolderChangeKind.Clear: {
+                break;
+            }
+            default: {
+                return;
+            }
+        }
+        if (device != null) {
+            device.setWorkspaceFolder(folder);
+            return;
+        }
+        // Home has no document, so remember the folder for the next chat.
+        if (folder == null) {
+            config_1.desktopConfig.delete("lastWorkspaceFolder");
+        }
+        else {
+            config_1.desktopConfig.set("lastWorkspaceFolder", folder);
+        }
+        (_b = window.refreshTabs) === null || _b === void 0 ? void 0 : _b.call(window);
     }
     // An auto-save can be seconds behind, and previews come from the files.
     async refreshPreviews() {
