@@ -151,6 +151,73 @@
 .svg-menu-item:hover:not(:disabled) {
   background: var(--control);
 }
+.svg-tool-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.svg-tool-group + .svg-tool-group {
+  margin-top: 2px;
+  padding-top: 2px;
+  border-top: 1px solid color-mix(in srgb, currentColor 8%, transparent);
+}
+.svg-tool-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 10px;
+  height: 26px;
+  margin-left: -3px;
+  color: var(--muted-foreground);
+  opacity: 0.55;
+  border-radius: 0 6px 6px 0;
+  outline: none;
+}
+.svg-tool-group:hover .svg-tool-more,
+.svg-tool-more[aria-expanded="true"] {
+  opacity: 1;
+}
+.svg-tool-more:hover,
+.svg-tool-more:focus-visible,
+.svg-tool-more[aria-expanded="true"] {
+  color: var(--foreground);
+  background: var(--control-hover);
+}
+.svg-flyout {
+  position: fixed;
+  z-index: 1000;
+  display: grid;
+  gap: 1px;
+  width: 184px;
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.24);
+}
+.svg-flyout-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  color: var(--foreground);
+  outline: none;
+}
+.svg-flyout-item:hover,
+.svg-flyout-item:focus-visible {
+  background: var(--control);
+}
+.svg-flyout-item.is-active {
+  color: var(--accent-active);
+  background: color-mix(in srgb, var(--accent-active) 12%, transparent);
+}
+.svg-flyout-item kbd {
+  font-size: 10px;
+  color: var(--muted-foreground);
+}
 .svg-hint {
   position: absolute;
   left: 50%;

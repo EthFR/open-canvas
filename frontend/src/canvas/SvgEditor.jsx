@@ -49,6 +49,7 @@ import css from "./SvgEditor.css";
 import { useSvgCamera } from "./svg-camera.js";
 import { useVectorTools, vectorTools } from "./use-vector-tools.jsx";
 import { vectorAction } from "./vector-actions.js";
+import { serializeSvg, boundsOfShape, transformBox, boxesIntersect } from "../../../engine/own/svg.mjs";
 
 const tools = [
   ["select", "Select", "V", SquareMousePointerIcon],
@@ -58,6 +59,14 @@ const tools = [
   ["ellipse", "Ellipse", "O", CircleIcon],
 ];
 const allTools = [...tools, ...vectorTools];
+const toolGroups = [
+  { id: "select", label: "Select", tools: ["select"] },
+  { id: "draw", label: "Draw", tools: ["path", "pen", "line", "rect", "ellipse", "polygon", "star"] },
+  { id: "refine", label: "Refine", tools: ["node", "scissors", "eraser"] },
+  { id: "text", label: "Text", tools: ["text"] },
+  { id: "color", label: "Color", tools: ["eyedropper", "gradient"] },
+];
+const toolInfo = (id) => allTools.find(([tid]) => tid === id);
 const attributes = {
   d: "d",
   transform: "transform",
@@ -119,43 +128,9 @@ function readDraft(source) {
   return { x, y, width, height, shapes };
 }
 
-function writeDraft({ x, y, width, height }, shapes) {
-  const ns = "http://www.w3.org/2000/svg";
-  const svg = document.createElementNS(ns, "svg");
-  svg.setAttribute("viewBox", [x, y, width, height].join(" "));
-  svg.setAttribute("width", width);
-  svg.setAttribute("height", height);
-  const defs = document.createElementNS(ns, "defs");
-  let gradientCount = 0;
-  shapes.forEach(({ type, attrs, gradient }, i) => {
-    const shape = document.createElementNS(ns, type);
-    let fill = attrs.fill;
-    if (gradient?.type === "linear") {
-      const id = "grad-" + gradientCount++;
-      const gradientNode = document.createElementNS(ns, "linearGradient");
-      gradientNode.setAttribute("id", id);
-      gradientNode.setAttribute("gradientUnits", "userSpaceOnUse");
-      gradientNode.setAttribute("x1", gradient.from[0]);
-      gradientNode.setAttribute("y1", gradient.from[1]);
-      gradientNode.setAttribute("x2", gradient.to[0]);
-      gradientNode.setAttribute("y2", gradient.to[1]);
-      for (const stop of gradient.stops) {
-        const stopNode = document.createElementNS(ns, "stop");
-        stopNode.setAttribute("offset", String(stop.offset));
-        stopNode.setAttribute("stop-color", stop.color);
-        gradientNode.append(stopNode);
-      }
-      defs.append(gradientNode);
-      fill = "url(#" + id + ")";
-    }
-    for (const [key, value] of Object.entries(attrs)) {
-      if (value === undefined || value === null) continue;
-      shape.setAttribute(attributes[key] || key, key === "fill" && fill ? fill : value);
-    }
-    svg.append(shape);
-  });
-  if (defs.childNodes.length) svg.prepend(defs);
-  return new XMLSerializer().serializeToString(svg);
+// The own SVG engine writes the markup. Hidden layers are left out.
+function writeDraft(doc, shapes) {
+  return serializeSvg(doc, shapes);
 }
 
 function transformed(shape, matrix) {
@@ -221,6 +196,9 @@ export function SvgEditor({
   const [versions, setVersions] = React.useState(() => draft.versions ?? []);
   const [notice, setNotice] = React.useState("");
   const [presetOpen, setPresetOpen] = React.useState(false);
+  const [flyout, setFlyout] = React.useState(null);
+  const [flyoutPos, setFlyoutPos] = React.useState(null);
+  const lastTools = React.useRef({});
   const [saving, setSaving] = React.useState(false);
   const [error, setError] = React.useState("");
   const board = React.useRef(null),
@@ -241,6 +219,26 @@ export function SvgEditor({
     const next = [...new Set(nextIndices)].filter((i) => Number.isInteger(i) && i >= 0 && i < shapes.length);
     setIndices(next);
   }
+  function pickTool(id) {
+    const group = toolGroups.find((item) => item.tools.includes(id));
+    if (group) lastTools.current[group.id] = id;
+    choose(id);
+    setFlyout(null);
+  }
+  React.useEffect(() => {
+    if (!flyout) return;
+    const close = (event) => {
+      if (event.type === "keydown" && event.key !== "Escape") return;
+      if (event.type === "pointerdown" && event.target.closest?.(".svg-tool-group, .svg-flyout")) return;
+      setFlyout(null);
+    };
+    window.addEventListener("pointerdown", close, true);
+    window.addEventListener("keydown", close, true);
+    return () => {
+      window.removeEventListener("pointerdown", close, true);
+      window.removeEventListener("keydown", close, true);
+    };
+  }, [flyout]);
 
   const vector = useVectorTools({
     tool, choose, shapes, indices, index,
@@ -707,13 +705,13 @@ export function SvgEditor({
       setMarquee(null);
       if (accepted && action.box && action.box.width + action.box.height > 0) {
         const b = action.box;
-        const hit = Object.entries(bounds.current)
-          .filter(([i, box]) =>
-            !shapes[i]?.locked &&
-            box.x < b.x + b.width && box.x + box.width > b.x &&
-            box.y < b.y + b.height && box.y + box.height > b.y,
-          )
-          .map(([i]) => Number(i));
+        const hit = shapes
+          .map((shape, i) => {
+            // The SVG engine box covers shapes the DOM box does not know yet.
+            const box = bounds.current[i] ?? transformBox(boundsOfShape(shape), shape.attrs?.transform);
+            return !shape.locked && !shape.hidden && boxesIntersect(box, b) ? i : -1;
+          })
+          .filter((i) => i >= 0);
         if (action.base.length) setIndices([...new Set([...action.base, ...hit])]);
         else setIndices(hit);
       }
@@ -779,7 +777,7 @@ export function SvgEditor({
       } else if (key === "escape") {
         if (indices.length) setIndices([]);
         else onCancel();
-      } else if (shortcut) choose(shortcut[0]);
+      } else if (shortcut) pickTool(shortcut[0]);
       else if (selected && ["delete", "backspace"].includes(key)) remove();
       else if (indices.length && key.startsWith("arrow")) {
         const delta = (snap ? step : 1) * (event.shiftKey ? 10 : 1);
@@ -909,16 +907,68 @@ export function SvgEditor({
         {toolbarHost &&
           Dh.createPortal(
             <React.Fragment>
-              {allTools.map(([id, label, shortcut, icon]) => (
-                <ToolButton
-                  key={id}
-                  label={label}
-                  shortcut={shortcut}
-                  icon={icon}
-                  active={tool === id}
-                  onAction={() => choose(id)}
-                />
-              ))}
+              {toolGroups.map((group) => {
+                const members = group.tools.map((id) => toolInfo(id)).filter(Boolean);
+                if (!members.length) return null;
+                const active = members.some(([id]) => id === tool);
+                const currentId = active ? tool : lastTools.current[group.id] ?? members[0][0];
+                const [, label, shortcut, icon] = toolInfo(currentId) ?? members[0];
+                return (
+                  <div className="svg-tool-group" key={group.id}>
+                    <ToolButton
+                      label={label}
+                      shortcut={shortcut}
+                      icon={icon}
+                      active={active}
+                      onAction={() => pickTool(currentId)}
+                    />
+                    {members.length > 1 && (
+                      <button
+                        type="button"
+                        className="svg-tool-more"
+                        title={group.label + " tools"}
+                        aria-label={group.label + " tools"}
+                        aria-haspopup="menu"
+                        aria-expanded={flyout === group.id}
+                        onClick={(event) => {
+                          if (flyout === group.id) {
+                            setFlyout(null);
+                            return;
+                          }
+                          const rect = event.currentTarget.getBoundingClientRect();
+                          setFlyoutPos({
+                            left: Math.min(rect.right + 10, window.innerWidth - 196),
+                            top: Math.max(8, Math.min(rect.top - 4, window.innerHeight - 236)),
+                          });
+                          setFlyout(group.id);
+                        }}
+                      >
+                        <ChevronDownIcon className="size-2" />
+                      </button>
+                    )}
+                    {flyout === group.id && flyoutPos && Dh.createPortal(
+                      <div className="svg-flyout" role="menu" aria-label={group.label + " tools"}
+                        style={{ left: flyoutPos.left, top: flyoutPos.top }}>
+                        {members.map(([id, name, key, Icon]) => (
+                          <button
+                            key={id}
+                            type="button"
+                            role="menuitemradio"
+                            aria-checked={tool === id}
+                            className={"svg-flyout-item" + (tool === id ? " is-active" : "")}
+                            onClick={() => pickTool(id)}
+                          >
+                            <Icon className="size-3.5 shrink-0" />
+                            <span className="min-w-0 flex-1 truncate text-left">{name}</span>
+                            <kbd>{key}</kbd>
+                          </button>
+                        ))}
+                      </div>,
+                      document.body,
+                    )}
+                  </div>
+                );
+              })}
               <ToolButton
                 label="Undo"
                 shortcut="Ctrl+Z"
